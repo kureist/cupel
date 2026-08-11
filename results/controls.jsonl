@@ -7,7 +7,7 @@
 {"control_id":"WIT-2","note":"3 witness file(s) declared, 2 of them hand-recorded rather than regenerable; every recorded row joins to a constructed candidate","passed":true,"schema":"control/1","skipped":false,"title":"every witness file declares how it was produced"}
 {"control_id":"MAN-1","note":"3 function(s) compared, 0 disagree","passed":true,"schema":"control/1","skipped":false,"title":"the generator's enums implement the mandated taxonomy"}
 {"control_id":"ID-1","note":"18 distinct ids in use, 0 not registered","passed":true,"schema":"control/1","skipped":false,"title":"every clause id in use is a registered id"}
-{"control_id":"PRED-1","note":"121 clause-release predictions checked, 0 failed; 1 have no verdict: ['mldsa-native:fips204.alg08.z-inf-norm:strengthen']","passed":false,"schema":"control/1","skipped":true,"title":"every registered prediction matches its recorded verdict"}
+{"control_id":"PRED-1","note":"130 clause-release predictions checked, 0 failed","passed":true,"schema":"control/1","skipped":false,"title":"every registered prediction matches its recorded verdict"}
 {"control_id":"MUT-6","note":"17 records checked","passed":true,"schema":"control/1","skipped":false,"title":"every mutation's declared postcondition matches its direction"}
 {"control_id":"BND-1","note":"18 clause-release pairs joined, 0 disagreeing; boundaries exercised: reached, unreached","passed":true,"schema":"control/1","skipped":false,"title":"the boundary census agrees with the strengthening verdicts"}
 {"control_id":"SER-1","note":"96 directory-releases measured, 14 recorded absent, across 11 release(s)","passed":true,"schema":"control/1","skipped":false,"title":"absent upstream and measured-empty are never confused"}
