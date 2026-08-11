@@ -704,6 +704,15 @@ def section_verdicts() -> dict:
         other = [c for c in per if c not in killed and c not in survived]
         print(f"\n  {release}")
         print("    " + Rate(len(killed), len(per), "exercised (killed in some substrate)").render())
+        # A sentinel is chosen because we expect it to die, so it inflates every
+        # rate it sits in. The paper quotes the sentinel-free rate beside the
+        # raw one and both have to be regenerable, not arithmetic done by hand
+        # against a printed table.
+        sentinels = {r["clause_id"] for r in permissive
+                     if r["release"] == release and r.get("is_sentinel")}
+        real = {c: vs for c, vs in per.items() if c not in sentinels}
+        print("    " + Rate(len([c for c, vs in real.items() if "KILLED" in vs]),
+                            len(real), "exercised, excluding sentinels").render())
         for c in sorted(survived):
             mark = "witnessed" if c in witnessed else "no witness yet"
             print(f"      not exercised: {c}  ({mark})")
@@ -954,7 +963,15 @@ def headline(state: dict) -> int:
     if orphans:
         print(f"  WARNING: {len(orphans)} measured clause(s) are not reachable from the "
               f"candidate set: {orphans}")
-    print(f"  Against ACVP-Server @{pins.get('acvp_server', '?')[:12]}, over those measured:")
+    # A single ACVP-Server commit is what this printed before the series existed,
+    # and pins.toml has held a list of releases ever since, so `.get` missed and
+    # the headline said "@?" in a line whose whole job is to say what was
+    # measured against what. Name the span instead: it is what the rows below
+    # are, and it cannot silently degrade to a punctuation mark.
+    rels = sorted(v["per_release"])
+    span = f"{rels[0]} to {rels[-1]}" if rels else "?"
+    print(f"  Against ACVP-Server, {len(rels)} release(s) from {span}, "
+          f"over those measured:")
     for release, per in sorted(v["per_release"].items()):
         print(f"    {release}: " + Rate(per["n_killed"], per["n_clauses"],
                                         "exercised of those measured").render())
