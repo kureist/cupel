@@ -304,6 +304,16 @@ def _man1():
     from it, and either is worth stopping for.
     """
     d3 = list(jsonl.read(DATA / "clauses" / "generated" / "derivation_d3.jsonl"))
+    # Scoped to one release. D3 is now derived at every pinned release and the
+    # enums are not release-invariant: upstream renamed the decapsulation labels
+    # at v1.1.0.38 and added the two ML-KEM key-check enums at v1.1.0.40. Pooling
+    # eleven releases compares a union against a mandate that describes one
+    # state, which is how this control first went red. The newest release is the
+    # right comparison point because the mandate documents are pinned by
+    # retrieval date and not by release.
+    if any(r.get("release") for r in d3):
+        newest = max(r.get("release", "") for r in d3)
+        d3 = [r for r in d3 if r.get("release") == newest]
     d4 = list(jsonl.read(DATA / "clauses" / "generated" / "derivation_d4.jsonl"))
     if not d3 or not d4:
         return None, "D3 or D4 not yet derived"

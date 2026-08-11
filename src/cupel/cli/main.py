@@ -173,38 +173,53 @@ def cmd_clauses_disposition(args) -> int:
     from ..clauses import derive_disposition as d3
 
     entries = lockmod.load()
-    release_id = _only_release(args, "clauses disposition")
-    members = []
-    for path in pinsmod.disposition_files():
-        src = lockmod.ensure(release_id, path, entries).decode("utf-8-sig")
-        members += d3.parse(src, path.split("/")[-1])
-    lockmod.save(entries)
+    # Looped over releases, where it used to take one. The enums were treated as
+    # release-invariant and that is false: MLKEMEncapsulationKeyDisposition.cs
+    # and MLKEMDecapsulationKeyDisposition.cs do not exist at v1.1.0.38 at all,
+    # so the vocabulary of negative cases the generator can emit for the ML-KEM
+    # key checks was added partway through the series. An enum absent at a
+    # release is a harder bound than an enum with no negative members, and
+    # collapsing the two would hide the growth entirely.
+    all_members, all_bounds = [], []
+    for release_id in _release_ids(args):
+        members, absent = [], []
+        for path in pinsmod.disposition_files():
+            raw = lockmod.ensure_optional(release_id, path, entries)
+            if raw is None:
+                absent.append(path.split("/")[-1])
+                continue
+            members += d3.parse(raw.decode("utf-8-sig"), path.split("/")[-1],
+                                release_id)
+        bounds = d3.bounds(members)
+        all_members += members
+        all_bounds += bounds
+        _report_disposition(release_id, members, bounds, absent)
 
-    bounds = d3.bounds(members)
-    print(f"release {release_id}\n")
+    out = pinsmod.REPO / "data" / "clauses" / "generated" / "derivation_d3.jsonl"
+    jsonl.write(out, [m.as_record() for m in all_members])
+    jsonl.write(RESULTS / "disposition_bounds.jsonl", [b.as_record() for b in all_bounds])
+    print(f"\nwrote {out.relative_to(pinsmod.REPO)} ({len(all_members)} rows), "
+          f"results/disposition_bounds.jsonl ({len(all_bounds)} rows)")
+    return 0
+
+
+def _report_disposition(release_id, members, bounds, absent) -> None:
+    """Print one release's enum bound, naming the enums upstream did not have."""
+    print(f"\nrelease {release_id}")
+    if absent:
+        print(f"  {len(absent)} enum(s) do not exist at this release: "
+              f"{', '.join(sorted(absent))}")
+        print("  A negative case kind has no enum member to select it here, which "
+              "is a\n  harder bound than an enum whose members are all positive.")
     print(f"  {'enum':38s} {'algorithm':10s} {'function':24s} {'members':>8s} {'negative':>9s}")
     for b in bounds:
         print(f"  {b.enum:38s} {b.algorithm:10s} {b.function:24s} "
               f"{b.n_members:>8d} {b.n_negative:>9d}")
-    print()
-    print("  Upper bound on distinct negative case kinds, per vector-set function.")
-    print("  A function whose standard mandates more separable checks than its enum")
-    print("  has negative members has clauses no generated set can exercise alone.\n")
-    for b in bounds:
-        for label in b.labels:
-            print(f"    {b.function:24s} {label}")
-
     planned = [m for m in members if m.planned_but_absent]
-    print()
-    print(Rate(len(planned), len(members), "enum members named but not implemented").render())
+    print("  " + Rate(len(planned), len(members),
+                      "enum members named but not implemented").render())
     for m in planned:
         print(f"    {m.enum}::{m.name}  {m.note}")
-
-    out = pinsmod.REPO / "data" / "clauses" / "generated" / "derivation_d3.jsonl"
-    jsonl.write(out, [m.as_record() for m in members])
-    jsonl.write(RESULTS / "disposition_bounds.jsonl", [b.as_record() for b in bounds])
-    print(f"\nwrote {out.relative_to(pinsmod.REPO)} ({len(members)} rows)")
-    return 0
 
 
 def cmd_clauses_mandate(args) -> int:

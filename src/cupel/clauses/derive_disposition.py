@@ -43,9 +43,25 @@ ENUM_SCOPE = {
 
 VALID_PREFIXES = ("valid ",)
 
+# Labels that name the unmodified case without saying "valid". Upstream renamed
+# this one to "valid decapsulation" at v1.1.0.38, and the prefix rule alone reads
+# the older spelling as a negative disposition: at the four releases before that
+# rename, MLKEMDecapsulationDisposition reported two negative members where it
+# has one. That inflates the enum bound, which is the number this project uses to
+# argue the mandated side is the larger one, so it inflates it in our own favour.
+#
+# Matched exactly rather than by pattern. A rule loose enough to catch every way
+# of writing "unmodified" would eventually swallow a real negative, and the whole
+# point of this derivation is that the negative vocabulary is enumerable.
+VALID_EXACT = frozenset({"no modification"})
+
 
 @dataclass(frozen=True)
 class Member:
+    # Which pinned release this enum was read at. The enums are not
+    # release-invariant: two ML-KEM key-check enums do not exist at v1.1.0.38,
+    # so a record without a release cannot say which upstream state it describes.
+    release: str
     enum: str
     name: str
     label: str
@@ -59,6 +75,7 @@ class Member:
         return {
             "schema": "disposition/1",
             "derivation": "D3",
+            "release": self.release,
             "enum": self.enum,
             "name": self.name,
             "label": self.label,
@@ -70,7 +87,7 @@ class Member:
         }
 
 
-def parse(source: str, filename: str) -> list[Member]:
+def parse(source: str, filename: str, release: str = "") -> list[Member]:
     m = ENUM_RE.search(source)
     if not m:
         raise ValueError(f"{filename}: no enum declaration found")
@@ -83,6 +100,7 @@ def parse(source: str, filename: str) -> list[Member]:
         note = (todo.group(2) or "").strip()
         for name in names:
             planned.append(Member(
+                release=release,
                 enum=enum_name, name=name, label="", algorithm=algorithm,
                 function=function, is_valid=False, planned_but_absent=True,
                 note=f"named in an upstream TODO; upstream states: {note}" if note else
@@ -92,9 +110,10 @@ def parse(source: str, filename: str) -> list[Member]:
     members = []
     for label, name in MEMBER_RE.findall(source):
         members.append(Member(
+            release=release,
             enum=enum_name, name=name, label=label, algorithm=algorithm,
             function=function,
-            is_valid=label.startswith(VALID_PREFIXES),
+            is_valid=label.startswith(VALID_PREFIXES) or label in VALID_EXACT,
             planned_but_absent=False, note="",
         ))
     if not members:
@@ -104,6 +123,7 @@ def parse(source: str, filename: str) -> list[Member]:
 
 @dataclass
 class Bound:
+    release: str
     enum: str
     algorithm: str
     function: str
@@ -115,6 +135,7 @@ class Bound:
     def as_record(self) -> dict:
         return {
             "schema": "bound/1",
+            "release": self.release,
             "enum": self.enum,
             "algorithm": self.algorithm,
             "function": self.function,
@@ -134,6 +155,7 @@ def bounds(members: list[Member]) -> list[Bound]:
         real = [m for m in ms if not m.planned_but_absent]
         negative = [m for m in real if not m.is_valid]
         out.append(Bound(
+            release=(members[0].release if members else ""),
             enum=enum,
             algorithm=ms[0].algorithm,
             function=ms[0].function,
