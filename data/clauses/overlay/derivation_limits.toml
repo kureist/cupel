@@ -100,3 +100,30 @@ skCodingInverts at ML-DSA line 878 places Algorithm 25 in Section 7.3, while
 line 853 places it in Section 7.2.
 """
 consequence = "Not defects in cupel. Worth reporting upstream, and worth not silently inheriting."
+
+[[limit]]
+id = "LIMIT-05"
+severity = "material"
+title = "D2 reads C sources only, so absence from D2 is not absence of a check"
+evidence = """
+src/cupel/clauses/derive_sites.py globs `*.c` and matches an `ML[KD]_ERR_` return
+pattern, C comment and CBMC contract filters, and a C function header shape. Every
+part of it is C-specific, and `cmd_clauses_sites` hardcodes the two native targets
+and their source directories.
+
+That was accurate while every substrate was C. It stopped being accurate when
+py-acvp-pqc was wired as a second lineage: its rejections are raised exceptions
+and returned sentinels, which this extractor cannot see at all.
+"""
+consequence = """
+The reconciliation legend reads a clause present in D1b and absent from D2 as
+"specified but this implementation does not check it". Under a Python lineage that
+reading is unsound: the clause may be absent because the extractor cannot see the
+language. The cell is unchanged and its interpretation is narrowed to "not found
+in a C target".
+
+`cupel clauses reconcile` now prints this limit with its output, rather than
+leaving it in a file, because the whole risk here is that the number keeps
+printing while quietly meaning something weaker. A Python site extractor would
+close it properly and is not built.
+"""

@@ -28,7 +28,7 @@ before the run.
 
 # The prediction above is left exactly as registered. It was wrong, and editing
 # it after the fact would destroy the only thing that makes it a prediction.
-outcome = "SURVIVED"
+outcome = "SURVIVED at r2026-07-31, KILLED at r2026-07-24 and r2026-07-28"
 outcome_note = """
 The prediction failed and the failure is the finding. "Isolated" means isolated
 among the clauses the battery MODELS, and the FIPS 204 commitment hash is
@@ -42,4 +42,26 @@ moves where they are rejected.
 So a COVERED column predicts death only conditionally, while an ABSENT column
 predicts survival soundly. See the note at the top of
 src/cupel/analysis/violation_matrix.py.
+"""
+
+# Added after measuring this arm at all three pins rather than at the newest one
+# alone, which is how the release-dependence below stayed invisible.
+outcome_note_2 = """
+The account above is right about r2026-07-31 and was incomplete about the corpus.
+This mutant is KILLED at r2026-07-24 and at r2026-07-28 and survives only at
+r2026-07-31, so the vectors did detect removal of the trailing-zeros check and
+then stopped.
+
+That changes what the survival licenses. It is not, as first written, a standing
+property of ML-DSA verification in which the commitment hash always backstops
+this clause: if that were so the mutant would have survived at every pin. Some
+case present in the two earlier releases rejected the mutant before the
+commitment comparison could, and the newest release no longer contains it.
+
+The backstop reading still explains r2026-07-31 and no longer explains the clause.
+This is a second coverage regression across pinned releases, alongside the trade
+at ACVP-Server #460, and it was found only because the arm was measured at every
+pin rather than at the newest. The per-release measurement is the finding-bearing
+one; a single-pin measurement of this clause would have supported a claim that is
+false at two thirds of the corpus states.
 """

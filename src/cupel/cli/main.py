@@ -453,6 +453,15 @@ def cmd_clauses_reconcile(args) -> int:
     agree = [c for c in cells if not c.needs_decision]
     print()
     print("  " + Rate(len(agree), len(cells), "cells where all three agree").render())
+    # D2 reads C only, and the cell legend says a clause absent from D2 is one
+    # this implementation does not check. That reading stopped being safe when a
+    # Python lineage was wired: the clause may be absent because the extractor
+    # cannot see the language. Saying so here rather than in a file nobody opens,
+    # because a silently degraded reconciliation is the failure mode.
+    print("  D2 is extracted from C sources only (derive_sites.py globs *.c), so")
+    print("  a clause absent from D2 means 'not found in a C target', which is not")
+    print("  the same as 'not checked'. See data/clauses/overlay/derivation_limits.toml,")
+    print("  LIMIT-05.")
     RESULTS.mkdir(parents=True, exist_ok=True)
     jsonl.write(RESULTS / "reconciliation.jsonl", [c.as_record() for c in cells])
     print(f"wrote results/reconciliation.jsonl ({len(cells)} rows)")
@@ -964,9 +973,16 @@ def cmd_percase(args) -> int:
     if not tree.exists():
         print(f"cupel: {tree} not present; clone the pinned target first", file=sys.stderr)
         return 1
-    if native.kind(target) != "python":
-        print(f"cupel: per-case measurement is wired for python-kind targets only. "
-              f"{target} needs its BINARIES map filled in first.", file=sys.stderr)
+    # Both kinds are driven, and the difference is entirely in what a mutation
+    # costs. An interpreted substrate picks the edit up on the next import; a
+    # compiled one does not exist until it is rebuilt, so applying a mutation and
+    # running immediately would measure the previous binary and report the
+    # pristine build's verdicts under the mutant's name. Every case would look
+    # unflipped and every mutant would survive.
+    is_make = native.kind(target) != "python"
+    if is_make and not any(vd.algorithm == "ML-DSA" for vd in pinsmod.vector_dirs()):
+        print(f"cupel: {target} is compiled and this path drives ML-DSA "
+              f"verification only.", file=sys.stderr)
         return 1
 
     # The same lock `measure` takes, for the same reason: this applies and
@@ -985,12 +1001,23 @@ def cmd_percase(args) -> int:
         print(f"cupel: {len(drifted)} anchor(s) drifted: {drifted}", file=sys.stderr)
         return 2
 
+    def _rebuild():
+        built = native.build(target)
+        if built.returncode:
+            print(f"cupel: rebuilding {target} failed:\n"
+                  f"{built.stderr.strip()[-400:]}", file=sys.stderr)
+            raise SystemExit(4)
+
     entries = lockmod.load()
     rows = []
     for release_id in _release_ids(args):
-        native.build(target)
-        native.export_corpus(target, release_id, entries)
-        before = pc.run_sigver_for(target)
+        _rebuild()
+        doc = None
+        if is_make:
+            doc = pc.load_sigver(release_id, entries)
+        else:
+            native.export_corpus(target, release_id, entries)
+        before = pc.run_sigver_for(target, doc)
         n_wrong = sum(1 for c in before if not c.correct)
         print(f"\n  {release_id}: baseline {len(before)} verification cases, "
               f"{n_wrong} disagreeing with their expected result")
@@ -1003,7 +1030,9 @@ def cmd_percase(args) -> int:
             direction = _direction(m.cls)
             originals = anchormod.apply(m, tree)
             try:
-                after = pc.run_sigver_for(target)
+                if is_make:
+                    _rebuild()
+                after = pc.run_sigver_for(target, doc)
             finally:
                 anchormod.restore(originals, tree)
             rep = pc.compare(before, after, direction)
@@ -1021,6 +1050,12 @@ def cmd_percase(args) -> int:
                 **rep.as_record(),
             })
 
+    if is_make:
+        # Leave the tree holding the pristine binary. The sources were restored
+        # in the loop above, but the last mutant's object files were not, and a
+        # later command reading that binary would be reading a mutant.
+        _rebuild()
+
     lockmod.save(entries)
     if not rows:
         print("cupel: no mutations to measure", file=sys.stderr)
@@ -1029,9 +1064,20 @@ def cmd_percase(args) -> int:
     print()
     print("  " + Rate(len(malformed), len(rows),
                       "mutant runs voided by a flip in the forbidden direction").render())
+
+    # Merged per target, the way cmd_measure merges its verdicts. Overwriting
+    # would mean the file always described whichever substrate ran last, and
+    # PC-2 would report full coverage of a single lineage while the rows it
+    # checked yesterday were gone.
     RESULTS.mkdir(parents=True, exist_ok=True)
-    jsonl.write(RESULTS / "percase.jsonl", rows)
-    print(f"\nwrote results/percase.jsonl ({len(rows)} rows)")
+    existing = [r for r in jsonl.read(RESULTS / "percase.jsonl")
+                if r.get("target") != target]
+    merged = sorted(existing + rows,
+                    key=lambda r: (r.get("target", ""), r.get("release", ""),
+                                   r.get("clause_id", ""), r.get("mutation_id", "")))
+    jsonl.write(RESULTS / "percase.jsonl", merged)
+    print(f"\nwrote results/percase.jsonl ({len(merged)} rows, "
+          f"{len(rows)} of them from {target})")
     return 4 if malformed else 0
 
 

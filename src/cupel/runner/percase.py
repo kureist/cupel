@@ -169,12 +169,25 @@ def run_sigver_python(target: str) -> list[CaseOutcome]:
 
 
 def run_sigver_for(target: str, doc: dict | None = None) -> list[CaseOutcome]:
-    """Dispatch on target kind, so a caller need not know which substrate it has."""
+    """Dispatch on target kind, so a caller need not know which substrate it has.
+
+    The two paths do not have the same denominator and their case counts must
+    never be compared. The compiled path drives the external interface only,
+    because the pre-hash, external-mu and internal groups take different argument
+    lists and driving them through the wrong one made eighteen valid cases look
+    rejected at baseline. The interpreted path dispatches all four, the way the
+    substrate itself does.
+    """
     if native.kind(target) == "python":
         return run_sigver_python(target)
     if doc is None:
         raise ValueError(f"{target} is a make-kind target and needs its vector document")
-    return run_sigver(target, doc)
+    out = run_sigver(target, doc)
+    if not out:
+        raise RuntimeError(
+            f"{target} produced no per-case outcomes; its BINARIES map names "
+            f"{sorted(BINARIES)} and none matched a parameter set in the corpus")
+    return out
 
 
 def compare(before: list[CaseOutcome], after: list[CaseOutcome],

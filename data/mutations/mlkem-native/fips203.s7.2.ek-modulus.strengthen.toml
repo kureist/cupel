@@ -1,0 +1,43 @@
+schema = "mutation/1"
+mutation_id = "mlkem-native:fips203.s7.2.ek-modulus:strengthen"
+clause_id = "fips203.s7.2.ek-modulus"
+target = "mlkem-native"
+target_commit = "c4f993c3f1d20b77a7c3f0144c7ffaadc9943b0d"
+state = "located"
+class = "strengthen_predicate"
+intent = "Give the strict direction a positive control. Every strengthening verdict recorded so far is SURVIVED, and a direction that has only ever survived is indistinguishable from one that is silently not running: the harness could be replaying no valid case at all and the results would look the same. This mutant refuses every encapsulation key, so it must die."
+kill_mode = "accept_flip"
+located_by = "the same guard the neutralising record edits, driven the other way"
+
+# The dual of the neutralising record beside this one, and deliberately the
+# crudest strengthening available. That one is `0 ?`, so the check never fires;
+# this is `1 ?`, so it always does. The idiom exists to satisfy the project's
+# warnings-as-errors build, exactly as in the neutralising record.
+#
+# This is a sentinel and not a finding. It probes no boundary and licenses no
+# claim about coverage; it establishes only that a strengthening mutant CAN be
+# killed on this substrate, which is the precondition for reading any strict
+# SURVIVED as evidence.
+[[edit]]
+path = "mlkem/src/kem.c"
+anchor = """
+  ret = mlk_ct_memcmp(pk, p_reencoded, MLKEM_POLYVECBYTES) ? MLK_ERR_INVALID_PK
+"""
+replacement = """
+  ret = 1 ? MLK_ERR_INVALID_PK
+"""
+occurrences = 1
+
+[postcondition]
+positive_vectors_must_pass = false
+is_sentinel = true
+prediction = """
+DIES at all three pins. mlk_kem_check_pk is reached both by the
+encapsulationKeyCheck groups and by ordinary encapsulation, so refusing every key
+turns every valid case in those groups into a rejection.
+
+If this SURVIVES, no strict verdict anywhere in results/verdicts.jsonl is
+evidence of anything, because the harness would be reaching no valid
+encapsulation key at all and every strengthening mutant would survive for that
+reason rather than because a boundary is unreached. Registered before the run.
+"""

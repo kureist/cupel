@@ -1,0 +1,39 @@
+schema = "mutation/1"
+mutation_id = "py-acvp-pqc:fips204.alg21.hint-weight:neutralize"
+clause_id = "fips204.alg21.hint-weight"
+target = "py-acvp-pqc"
+target_commit = "1c859956c0217b04fa5ae76e338e5570aba622c5"
+state = "located"
+class = "neutralize_predicate"
+intent = "Put the hint weight bound on a second lineage. It is the other single-lineage survivor, and a survival is the claim this project is least entitled to make from one implementation."
+kill_mode = "whole_corpus"
+located_by = "read fips204.py hint_bit_unpack; the tally guard is Algorithm 21 lines 3 and 4"
+
+# The monotone tally and the omega bound, both removed, matching the neutralising
+# record on mldsa-native. The ordering check below is untouched and still refuses
+# a decreasing index, so this isolates the weight clause rather than the whole
+# decode.
+[[edit]]
+path = "fips204.py"
+anchor = """
+            if y[self.omega + i] < idx or y[self.omega + i] > self.omega:
+                return None
+"""
+replacement = """
+            if False:
+                return None
+"""
+occurrences = 1
+
+[postcondition]
+positive_vectors_must_pass = true
+prediction = """
+SURVIVES at all three pins. mldsa-native survives at all three, and the reason
+given there is the commitment hash: a signature whose hint region is malformed
+recovers a different w1 and fails the comparison whether or not the weight bound
+was checked. That argument is about FIPS 204 rather than about any implementation,
+so it should hold here too.
+
+If this is KILLED at any pin, the backstop argument is wrong for this clause and
+the mldsa-native survival needs another explanation. Registered before the run.
+"""

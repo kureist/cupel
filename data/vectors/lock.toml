@@ -65,10 +65,26 @@ fetched_utc = "2026-08-11T02:25:30Z"
 [[entry]]
 release     = "r2026-07-24"
 commit      = "c924096a71e5d050742e31efa6846d1e2d6fb3bd"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204-tr1/expectedResults.json"
+sha256      = "sha256:8d86d120d128d2f2d29afb7843b7351677ac0f1bf649295d85b7bf3dd533949c"
+bytes       = 5023936
+fetched_utc = "2026-08-11T02:51:18Z"
+
+[[entry]]
+release     = "r2026-07-24"
+commit      = "c924096a71e5d050742e31efa6846d1e2d6fb3bd"
 path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204-tr1/internalProjection.json"
 sha256      = "sha256:b61576c765b1eb0e6a667a67a68380df944592be8740f9c020c9ea5a89136f18"
 bytes       = 17939006
 fetched_utc = "2026-08-10T03:06:19Z"
+
+[[entry]]
+release     = "r2026-07-24"
+commit      = "c924096a71e5d050742e31efa6846d1e2d6fb3bd"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204-tr1/prompt.json"
+sha256      = "sha256:0a81a213fb4825f0a9d8893a20445a3fed88a6f1832703548120b9588c74a08e"
+bytes       = 7288994
+fetched_utc = "2026-08-11T02:51:17Z"
 
 [[entry]]
 release     = "r2026-07-24"
@@ -265,10 +281,26 @@ fetched_utc = "2026-08-11T02:26:20Z"
 [[entry]]
 release     = "r2026-07-28"
 commit      = "ad33b3d9504491767f1aa76382464f3b3fa2359e"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204-tr1/expectedResults.json"
+sha256      = "sha256:8d86d120d128d2f2d29afb7843b7351677ac0f1bf649295d85b7bf3dd533949c"
+bytes       = 5023936
+fetched_utc = "2026-08-11T02:51:21Z"
+
+[[entry]]
+release     = "r2026-07-28"
+commit      = "ad33b3d9504491767f1aa76382464f3b3fa2359e"
 path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204-tr1/internalProjection.json"
 sha256      = "sha256:b61576c765b1eb0e6a667a67a68380df944592be8740f9c020c9ea5a89136f18"
 bytes       = 17939006
 fetched_utc = "2026-08-10T03:06:44Z"
+
+[[entry]]
+release     = "r2026-07-28"
+commit      = "ad33b3d9504491767f1aa76382464f3b3fa2359e"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204-tr1/prompt.json"
+sha256      = "sha256:0a81a213fb4825f0a9d8893a20445a3fed88a6f1832703548120b9588c74a08e"
+bytes       = 7288994
+fetched_utc = "2026-08-11T02:51:20Z"
 
 [[entry]]
 release     = "r2026-07-28"

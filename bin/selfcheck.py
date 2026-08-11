@@ -61,6 +61,56 @@ def _pc1():
     return not bad, f"{len(bad)} of {len(valid)} valid cases violate something"
 
 
+@control("PC-2", "no mutant changes a verdict in the direction it cannot")
+def _pc2():
+    """The dual of PC-1, and the check that keeps the second oracle direction honest.
+
+    PC-1 says a well-formed predicate cannot fire on a valid case, because
+    deleting a check only ever widens acceptance. The same argument constrains
+    the mutants themselves, once in each direction.
+
+    A permissive mutant accepts at least everything the pristine build accepts,
+    so no valid case may turn unacceptable under it. A strict mutant accepts at
+    most what the pristine build accepts, so no negative case may turn acceptable
+    under it. Either flip means the mutant is not doing what its record says, and
+    its verdict is not evidence about coverage however loudly the harness failed.
+
+    This reads results/percase.jsonl, which is the only artifact that records
+    which cases moved. `measure` alone cannot support this check: a whole-corpus
+    pass or fail cannot distinguish a mutant killed by the case it was aimed at
+    from one killed by breaking something it should not have touched.
+    """
+    rows = list(jsonl.read(RESULTS / "percase.jsonl"))
+    if not rows:
+        return None, "no per-case measurement recorded"
+    bad = [r for r in rows if r.get("n_voiding_witnesses")]
+    by_direction = {}
+    for r in rows:
+        by_direction.setdefault(r.get("direction", "?"), []).append(r)
+    covered = ", ".join(f"{k} {len(v)}" for k, v in sorted(by_direction.items()))
+    if bad:
+        detail = "; ".join(
+            f"{r['clause_id']}@{r['release']} ({r['direction']}): "
+            f"{r['n_voiding_witnesses']} case(s)" for r in bad[:4])
+        return False, f"{len(bad)} of {len(rows)} mutant runs flipped a forbidden case: {detail}"
+    # Name the substrates rather than only the count. Per-case measurement runs
+    # on python-kind targets only, because the C path needs its compiled-driver
+    # map filled in, so a bare "18 runs, none forbidden" would read as covering
+    # every mutant when it covers one lineage.
+    targets = sorted({r.get("target", "?") for r in rows})
+    missing = sorted({t for t in _declared_targets() if t not in targets})
+    msg = (f"{len(rows)} mutant runs, none flipped a forbidden case ({covered}); "
+           f"measured on {', '.join(targets)}")
+    if missing:
+        return None, msg + (f"; no per-case measurement for {', '.join(missing)}, "
+                            f"so those mutants are unchecked here")
+    return True, msg
+
+
+def _declared_targets() -> list[str]:
+    return sorted(d.name for d in (DATA / "mutations").glob("*") if d.is_dir())
+
+
 @control("PC-3", "ground-truth replay of ACVP-Server #460")
 def _pc3():
     """The instrument must flag the defect pre-fix and clear it post-fix.
@@ -89,21 +139,42 @@ def _pc3():
 
 @control("MUT-1", "every mutation anchor matches its pinned source")
 def _mut1():
-    """Runs with no build, so drift surfaces the moment a pin moves."""
+    """Runs with no build, so drift surfaces the moment a pin moves.
+
+    A target whose tree is not cloned cannot be checked, and this used to skip
+    it in silence: with one substrate of three missing it printed a green pass
+    over the other two and named nothing. That is worse than a red, because it
+    is a control reporting success about records it never read. It now names
+    every unchecked target, and returns indeterminate rather than pass whenever
+    one exists, so a partially cloned checkout cannot look complete.
+
+    That is also why this stays indeterminate rather than failing: CI does not
+    clone the substrates, and a control that is red by construction there would
+    be routed around within a week.
+    """
     checked = problems = 0
+    uncloned = []
     for target_dir in sorted((DATA / "mutations").glob("*")):
         if not target_dir.is_dir():
             continue
         tree = REPO / "vendor" / target_dir.name
         if not tree.exists():
+            uncloned.append(target_dir.name)
             continue
         for m in anchormod.load_for(target_dir.name):
             checked += 1
             if anchormod.check(m, tree):
                 problems += 1
     if not checked:
-        return None, "no vendored target trees present"
-    return problems == 0, f"{problems} of {checked} anchors drifted"
+        return None, (f"no vendored target trees present; {len(uncloned)} target(s) "
+                      f"unchecked: {uncloned}. Run: python -m cupel targets clone")
+    if problems:
+        return False, f"{problems} of {checked} anchors drifted"
+    if uncloned:
+        return None, (f"{checked} anchors checked and none drifted, but "
+                      f"{len(uncloned)} target(s) were not cloned and so were not "
+                      f"checked at all: {uncloned}. Run: python -m cupel targets clone")
+    return True, f"{problems} of {checked} anchors drifted, across every declared target"
 
 
 @control("MUT-5", "every declared sentinel was killed")

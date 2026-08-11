@@ -1,0 +1,46 @@
+schema = "mutation/1"
+mutation_id = "py-acvp-pqc:fips204.alg21.hint-trailing-zeros:neutralize"
+clause_id = "fips204.alg21.hint-trailing-zeros"
+target = "py-acvp-pqc"
+target_commit = "1c859956c0217b04fa5ae76e338e5570aba622c5"
+state = "located"
+class = "neutralize_predicate"
+intent = "Put the trailing-zeros clause on a second lineage. It is currently a single-lineage survivor, and measuring the mldsa-native arm at every pin showed its verdict is release-dependent, which is a stronger claim than one implementation should carry alone."
+kill_mode = "whole_corpus"
+located_by = "read fips204.py hint_bit_unpack; the final loop is Algorithm 21 lines 10 to 12"
+
+# The guard over the unused slots, removed. Every other check in the function
+# stays, so a signature is refused for any other malformation exactly as before.
+[[edit]]
+path = "fips204.py"
+anchor = """
+        for i in range(idx, self.omega):
+            if y[i] != 0:
+                return None
+"""
+replacement = """
+        for i in range(idx, self.omega):
+            if False:
+                return None
+"""
+occurrences = 1
+
+[postcondition]
+positive_vectors_must_pass = true
+prediction = """
+DIES at r2026-07-24 and r2026-07-28, SURVIVES at r2026-07-31. That is the pattern
+mldsa-native shows, and this arm is an independent implementation of the same
+standard replaying the same three corpora, so if the pattern is a property of the
+vectors rather than of pq-code-package's code it must reproduce here.
+
+This is the strongest form of prediction this project makes, across a lineage and
+across a version at once, and it is the one most able to embarrass us. Three ways
+it can fail and what each would mean. All three KILLED: the r2026-07-31 survival
+on mldsa-native is a fact about that implementation and not about the corpus, and
+the regression claim must be withdrawn. All three SURVIVED: the kills at the
+older pins are likewise implementation-specific and the same claim goes. Any
+other pattern: the two arms disagree about which corpus detects what, and neither
+is usable until that is explained.
+
+Registered before the run.
+"""

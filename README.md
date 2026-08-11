@@ -59,10 +59,16 @@ never taken and removing it cannot change a verdict. A `COVERED` column predicts
 conditionally, because "isolated" means isolated among the clauses the battery *models*. If an
 unmodelled check rejects the same case, removing the modelled one moves the rejection site without
 changing the verdict. This is not hypothetical: the registered prediction for
-`fips204.alg21.hint-trailing-zeros` was `DIES`, the mutant survived, and the reason is the FIPS 204
-commitment hash, a near-universal backstop the battery deliberately does not model. The failed
-prediction is left in `data/mutations/mldsa-native/` verbatim, with its `outcome` recorded beside
-it. Editing it would have destroyed the only property that made it a prediction.
+`fips204.alg21.hint-trailing-zeros` was `DIES` and the mutant survived at `r2026-07-31`, because
+the FIPS 204 commitment hash is a near-universal backstop the battery deliberately does not model.
+The failed prediction is left in `data/mutations/mldsa-native/` verbatim, with its `outcome`
+recorded beside it. Editing it would have destroyed the only property that made it a prediction.
+
+Measuring that arm at every pin rather than only the newest then narrowed the account. The same
+mutant is **killed** at `r2026-07-24` and `r2026-07-28`. So the backstop explains that release and
+does not explain the clause: some case in the two earlier corpora rejected the mutant first, and the
+newest release no longer contains it. That is a second coverage regression across releases, and it
+was invisible while the arm was measured at one pin.
 
 A clause counts as exercised if it is killed in **any** substrate, which maximises the numerator
 and so minimises the claimed gap.
@@ -154,11 +160,18 @@ python -m cupel diff --from r2026-07-24 --to r2026-07-28    # results/diff_*.jso
 python -m cupel diff --from r2026-07-28 --to r2026-07-31
 python -m cupel boundary --release all                       # results/boundary_margins.jsonl
 python -m cupel forms --release all                         # results/violation_forms.jsonl
-python -m cupel measure --target mldsa-native --release r2026-07-31   # results/verdicts.jsonl
+python -m cupel measure --target mldsa-native --release all  # results/verdicts.jsonl
 python -m cupel measure --target mlkem-native --release all
 python -m cupel measure --target py-acvp-pqc --release all
-python -m cupel percase --target py-acvp-pqc --release all  # results/percase.jsonl
+python -m cupel percase --target mldsa-native --release all # results/percase.jsonl
+python -m cupel percase --target py-acvp-pqc --release all
 ```
+
+`mldsa-native` used to be measured at the newest pin alone, which left the
+per-release table reporting two of its three rows from a single substrate while
+looking like a comparison across three. Both `measure` and `percase` merge on the
+target, so the arms can be run separately, and a target left out simply keeps its
+previous rows rather than silently clearing them.
 
 The `--release all` on `boundary` and `forms` is load bearing and not a
 convenience. Both default to the newest pin, control BND-1 joins their output to
