@@ -1,0 +1,56 @@
+schema = "mutation/1"
+mutation_id = "mldsa-native:fips204.alg08.z-inf-norm:strengthen"
+clause_id = "fips204.alg08.z-inf-norm"
+target = "mldsa-native"
+target_commit = "41c00dac3f3ce4f578f16aee9f9cd25e6bc05add"
+state = "located"
+class = "strengthen_predicate"
+intent = "Put the strict direction on a second lineage. Both strengthening results so far come from py-acvp-pqc alone, and a survival is the claim this project is least entitled to make from one implementation: whether a valid case is refused depends on how that implementation decodes and orders its checks."
+kill_mode = "accept_flip"
+located_by = "read sign.c verify_internal; the norm guard is the same condition the neutralising record on this target edits, one constant away from refusing a conformant signature"
+
+# The bound tightened by one. A signature whose peak coefficient is exactly
+# gamma1 - beta - 1, which FIPS 204 permits and rejection sampling makes the
+# largest a conformant signer can emit, is now refused. Every other input is
+# treated exactly as before.
+[[edit]]
+path = "mldsa/src/sign.c"
+anchor = """
+  if (mld_polyvecl_chknorm(z, MLDSA_GAMMA1 - MLDSA_BETA))
+"""
+replacement = """
+  if (mld_polyvecl_chknorm(z, MLDSA_GAMMA1 - MLDSA_BETA - 1))
+"""
+occurrences = 1
+
+[postcondition]
+positive_vectors_must_pass = false
+prediction = """
+SURVIVES at every release this arm reproduces. results/boundary_margins.jsonl
+reports the closest any valid verification case comes to the norm bound as at
+least two units at every release and parameter set, so no case sits at
+gamma1 - beta - 1 and none would be refused by a verifier one unit stricter.
+
+The point of running it is the lineage and not the number. py-acvp-pqc already
+survives this mutation at all eleven states, and the census that predicts it is
+computed from the vectors alone, so it is substrate-independent by construction.
+If this arm agrees, the claim that the mandated set cannot detect an over-strict
+norm check stops resting on one reading of FIPS 204. If it is KILLED anywhere,
+the census is wrong or the two implementations decode z differently, and both
+would need explaining before either arm's strict verdicts are usable.
+
+Registered before the run.
+"""
+
+# Restates the prose above for a control to check, over the releases this arm
+# reproduces. It is measured nowhere else, so nothing is claimed there.
+[postcondition.expected]
+"r2025-02-21" = "SURVIVED"
+"r2025-04-24" = "SURVIVED"
+"r2025-07-22" = "SURVIVED"
+"r2025-11-03" = "SURVIVED"
+"r2026-04-16" = "SURVIVED"
+"r2026-07-20" = "SURVIVED"
+"r2026-07-24" = "SURVIVED"
+"r2026-07-28" = "SURVIVED"
+"r2026-07-31" = "SURVIVED"
