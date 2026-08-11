@@ -38,8 +38,19 @@ trailing-zeros arc, both of which persist. Nothing in the upstream record
 mentions it. What it is not yet is explained: the column stays COVERED across the
 lapse, so the cases that violate the clause are still present and something else
 about that release stops them separating the mutant from the pristine build.
-Establishing what, and filing it if it is a defect, is outstanding work and is
-recorded here rather than in someone's memory.
+A lead, established after the fact and short of an explanation. That release
+ships DUPLICATED decapsulation test groups in ML-KEM-encapDecap-FIPS203: two per
+parameter set where every other release has one, which is why its case count is
+3048 against 3018 four days later. The duplicates are gone at r2026-07-24, the
+release where detection returns. The coincidence is exact and the mechanism is
+not yet shown, since the clause's own violating population is 30 isolated cases
+at both releases and the modified-H cases that carry it are unchanged.
+
+So the honest statement is that the lapse coincides with a corpus defect in the
+same file at the same release, and that we have not demonstrated the defect
+causes it. Confirming the mechanism needs per-case replay on this arm, which the
+compiled ML-KEM harness cannot yet do because it has no per-parameter-set driver
+map. That is the next step and it is written here rather than left in memory.
 """
 
 positive_vectors_must_pass = true
