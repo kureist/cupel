@@ -781,6 +781,13 @@ def cmd_measure(args) -> int:
         return 4
 
     rows, sentinels = [], []
+    # Releases where a declared sentinel survived. Their verdicts are not
+    # evidence and are dropped, while the releases whose sentinel died keep
+    # theirs. Voiding the whole run was right when the three pins were a week
+    # apart and every sentinel died at all of them; over a series of eleven it
+    # means the two oldest releases, where the corpus is thin enough that the
+    # commitment-hash mutant is not caught, cost the other nine.
+    voided: set[str] = set()
     print()
     # How many cases each replay actually covers, from the committed census, so
     # the scope of a verdict travels with the verdict.
@@ -846,10 +853,23 @@ def cmd_measure(args) -> int:
                     "exercised": {"verdict": v, "kill_mode": m.kill_mode},
                 })
             if m.is_sentinel:
+                # Per release, not pooled. A sentinel proves the harness reaches
+                # the corpus at the release it was run against, and says nothing
+                # about any other. Pooling made one release void ten.
+                for rel, v in verdicts.items():
+                    if v != "KILLED":
+                        voided.add(rel)
                 sentinels.append(all(v == "KILLED" for v in verdicts.values()))
         finally:
             anchormod.restore(originals, tree)
     native.build(target)
+
+    if voided:
+        print(f"\n  SENTINEL SURVIVED at {', '.join(sorted(voided))}. Those "
+              f"releases are void:\n  the harness did not demonstrably reach the "
+              f"corpus there, so no verdict from them is\n  evidence. They are "
+              f"dropped; the remaining releases stand.", file=sys.stderr)
+        rows = [r for r in rows if r["release"] not in voided]
 
     RESULTS.mkdir(parents=True, exist_ok=True)
     # Keyed on (target, release), so measuring one pin adds to the file instead
@@ -857,7 +877,7 @@ def cmd_measure(args) -> int:
     # an eleven-release sweep a single unresumable process: a per-release
     # invocation deleted the other ten, and rows landed only after the final
     # loop, so an interrupt at release ten lost everything.
-    measured = {(target, rel) for rel in releases}   # excludes voided baselines
+    measured = {(target, rel) for rel in releases if rel not in voided}
     existing = [r for r in jsonl.read(RESULTS / "verdicts.jsonl")
                 if (r.get("target"), r.get("release")) not in measured]
     # Sorted, because the file is committed. Appending per target made the bytes
@@ -869,11 +889,8 @@ def cmd_measure(args) -> int:
                                    r.get("release", "")))
     jsonl.write(RESULTS / "verdicts.jsonl", merged)
     print()
-    if sentinels and not all(sentinels):
-        print("  SENTINEL SURVIVED. This run is void; no verdict above may be believed.",
-              file=sys.stderr)
-        return 4
-    print("  " + Rate(sum(sentinels), len(sentinels), "sentinels killed as required").render())
+    print("  " + Rate(sum(sentinels), len(sentinels),
+                      "sentinels killed at every release measured").render())
     print(f"wrote results/verdicts.jsonl ({len(existing) + len(rows)} rows)")
     return 0
 

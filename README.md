@@ -149,7 +149,7 @@ by reading `src/cupel/cli/main.py`. It is the artifact's central claim, so it
 belongs here.
 
 ```
-python -m cupel vectors fetch --release all --disposition   # ~108 MB, hash-verified
+python -m cupel vectors fetch --release all --disposition   # ~1.5 GB over 11 releases, hash-verified
 python -m cupel vectors census --release all                # results/census.jsonl, reason_histogram.jsonl
 python -m cupel clauses spec                                # data/clauses/generated/clauses.jsonl      (D1)
 python -m cupel clauses defs                                # ...candidates.jsonl                       (D1b)
@@ -161,7 +161,17 @@ python -m cupel mechanics                                   # results/mechanism_
 python -m cupel matrix --release all                        # results/violation_matrix.jsonl, columns, misattribution
 python -m cupel witness                                     # witness/direct.jsonl
 python -m cupel divergence                                  # results/divergence*.jsonl, z_margins.jsonl
-python -m cupel diff --from r2026-07-24 --to r2026-07-28    # results/diff_*.jsonl
+# One diff per consecutive pair, so ten files rather than the fifty-five that
+# all-pairs would give. The tool imposes no pairing policy, so the policy is here:
+python -m cupel diff --from r2024-10-07 --to r2024-11-05    # results/diff_*.jsonl
+python -m cupel diff --from r2024-11-05 --to r2025-02-21
+python -m cupel diff --from r2025-02-21 --to r2025-04-24
+python -m cupel diff --from r2025-04-24 --to r2025-07-22
+python -m cupel diff --from r2025-07-22 --to r2025-11-03
+python -m cupel diff --from r2025-11-03 --to r2026-04-16
+python -m cupel diff --from r2026-04-16 --to r2026-07-20
+python -m cupel diff --from r2026-07-20 --to r2026-07-24
+python -m cupel diff --from r2026-07-24 --to r2026-07-28
 python -m cupel diff --from r2026-07-28 --to r2026-07-31
 python -m cupel boundary --release all                       # results/boundary_margins.jsonl
 python -m cupel forms --release all                         # results/violation_forms.jsonl
@@ -186,7 +196,9 @@ check one third of the pairs and report success. The committed
 
 `clauses sites` and every `measure` command need the vendored substrates. The two
 C arms additionally need `make` and a compiler; they build each target once per
-mutation and replay the corpus, so budget ten to twenty minutes per arm. The
+mutation and replay the corpus. Across eleven pinned releases the two C arms take
+about a minute each warm; the python arm replays 615 cases nine times per release
+and takes forty to sixty minutes, which is most of the spine. The
 python arm needs no compiler and creates its own virtual environment on first
 use, but replays in Python, so budget about the same. `percase` replays once more
 per mutation. Everything else runs from the cache alone.
