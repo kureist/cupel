@@ -41,6 +41,15 @@ def _applies(group: dict, functions: tuple[str, ...]) -> bool:
     return group.get("function") in functions
 
 
+def applies_to_ek(group: dict) -> bool:
+    """Whether this group puts the Section 7.2 encapsulation key check under test.
+
+    Public because the boundary census needs the same answer and reaching across
+    modules for a private helper is how two copies of this rule start drifting.
+    """
+    return _applies(group, EK_FUNCTIONS)
+
+
 def k_of(group: dict) -> int:
     ps = group.get("parameterSet")
     if ps not in PARAMS:

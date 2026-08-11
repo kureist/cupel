@@ -135,7 +135,7 @@ def mlkem_margins(case: dict, group: dict, release: str, vdir: str) -> list[Marg
     ps = group.get("parameterSet", "")
     if not ek_hex or ps not in K_BY_PARAM_SET:
         return []
-    if not mlkem_p._applies(group, mlkem_p.EK_FUNCTIONS):
+    if not mlkem_p.applies_to_ek(group):
         return []
     k = K_BY_PARAM_SET[ps]
     ek = bytes.fromhex(ek_hex)

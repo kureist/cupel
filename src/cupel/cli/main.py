@@ -886,9 +886,11 @@ def cmd_boundary(args) -> int:
     import json
 
     from ..analysis import boundary as bd
+    from ..predicates import mlkem as mlkem_p
 
     entries = lockmod.load()
     rows = []
+    n_inapplicable = 0
     for release_id in _release_ids(args):
         for vd in pinsmod.vector_dirs():
             if vd.algorithm not in ("ML-DSA", "ML-KEM"):
@@ -907,6 +909,16 @@ def cmd_boundary(args) -> int:
                     if reason and not reason.startswith("valid"):
                         continue
                     if case.get("testPassed") is False:
+                        continue
+                    # Counted rather than dropped. A case carrying an ek under a
+                    # decapsulation group is not measurable against the Section
+                    # 7.2 check, and letting it disappear would leave the
+                    # excluded-population line below describing only the
+                    # generation directories while a second, larger exclusion
+                    # went unmentioned.
+                    if (vd.algorithm == "ML-KEM" and case.get("ek")
+                            and not mlkem_p.applies_to_ek(group)):
+                        n_inapplicable += 1
                         continue
                     rows += fn(case, group, release_id, vd.dir)
     lockmod.save(entries)
@@ -930,6 +942,9 @@ def cmd_boundary(args) -> int:
     print(f"\n  {n_gen} further case-clause pairs come from generation "
           f"directories and are excluded:\n  the module produces the signature "
           f"there, so no verifier decision is taken.")
+    print(f"  {n_inapplicable} ML-KEM case(s) carry an encapsulation key under a "
+          f"function that does\n  not check one, so the Section 7.2 boundary is "
+          f"not theirs to reach and they\n  are excluded before measurement.")
 
     unreached = [s for s in verifying if s["boundary_unreached"]]
     print()
