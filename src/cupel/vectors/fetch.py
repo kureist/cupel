@@ -43,6 +43,18 @@ class HashMismatch(RuntimeError):
     """A fetched blob did not match the hash recorded in the lock."""
 
 
+class NotPresent(RuntimeError):
+    """The path does not exist at that commit.
+
+    A distinct outcome because it is a fact about upstream rather than a failure
+    of ours, and because a longitudinal series needs it as data: the vector
+    directory set grew from five to ten between November 2025 and July 2026, so
+    an older release genuinely does not carry paths a newer one does. Reported as
+    an ordinary error before this existed, which meant a 404 anywhere in a run
+    aborted it and discarded every byte already fetched.
+    """
+
+
 def offline() -> bool:
     return os.environ.get("CUPEL_OFFLINE", "") not in ("", "0")
 
@@ -101,6 +113,10 @@ def _get(url: str) -> bytes:
             with urllib.request.urlopen(req, timeout=120) as resp:
                 return resp.read()
         except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                # Not retried and not an error. Absence at a pinned commit is
+                # immutable, so a second request cannot change the answer.
+                raise NotPresent(url) from exc
             if exc.code in (403, 429, 500, 502, 503, 504) and attempt < _RETRIES - 1:
                 last_error = exc
                 time.sleep(_BACKOFF_S * (2 ** attempt))

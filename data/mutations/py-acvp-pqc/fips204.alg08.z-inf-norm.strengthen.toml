@@ -26,3 +26,14 @@ SURVIVES. results/boundary_margins.jsonl reports the closest any valid
 verification case comes to the bound as 22, 57 and 19 for the three parameter
 sets, so tightening by one refuses nothing. Registered before the run.
 """
+
+# Restates the prose above for a control to check. The prose is unchanged and
+# remains the registered claim. Scope is deliberately narrow: it names only the
+# pins that had been measured when the sentence was written, because a bare
+# "DIES" says nothing about releases pinned later. PRED-1 used to spread a single
+# unqualified verb across every release ever measured, which registers a
+# prediction the author did not make and fails on the first pin that differs.
+[postcondition.expected]
+"r2026-07-24" = "SURVIVED"
+"r2026-07-28" = "SURVIVED"
+"r2026-07-31" = "SURVIVED"

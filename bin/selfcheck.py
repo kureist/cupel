@@ -461,22 +461,28 @@ def _expected_by_release(text: str, releases: list[str]) -> dict[str, str]:
     the caller names those rather than counting them as passing.
 
     The rule. With two or more verbs the text is per release, so each verb governs
-    the releases named between it and the next. With exactly one verb, it governs
-    every release only if the text names no release at all; if it names one, the
-    author was qualifying the claim and this cannot tell which way. That last case
-    is not hypothetical: "DIES at this release ... at r2026-07-24 the same mutant
-    would survive" has one verb and two release names, and reading it as DIES
-    everywhere reported a correct prediction as a failure.
+    the releases named between it and the next. A single verb governs nothing,
+    because prose written against the pins that existed at the time says nothing
+    about pins added later, and guessing produced two distinct failures: "DIES at
+    this release ... at r2026-07-24 the same mutant would survive" was read as
+    DIES everywhere and reported a correct prediction as failed, and a bare
+    "SURVIVES" was silently spread across every release ever measured.
     """
     verbs = list(_VERB.finditer(text))
     if not verbs:
         return {}
-    mentions_a_release = any(r in text for r in releases)
     if len(verbs) == 1:
-        if mentions_a_release:
-            return {}
-        want = "KILLED" if verbs[0].group(1).upper() == "DIES" else "SURVIVED"
-        return {r: want for r in releases}
+        # A single bare verb used to be spread over every release measured, which
+        # is a prediction the author did not write. It was harmless while three
+        # pins existed and the prose was composed against exactly those three.
+        # Extending a series turns it into a claim about pins that did not exist
+        # when the sentence was written, and the first pin where behaviour
+        # differs fails a prediction nobody registered.
+        #
+        # So it is unscored, and named, and the record's author is asked for an
+        # explicit table. That is the same answer this function already gives to
+        # prose it cannot parse, and for the same reason.
+        return {}
     out: dict[str, str] = {}
     for i, m in enumerate(verbs):
         want = "KILLED" if m.group(1).upper() == "DIES" else "SURVIVED"

@@ -8,6 +8,8 @@ fails loudly instead of quietly changing a measurement.
 
 from __future__ import annotations
 
+import contextlib
+
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -32,14 +34,54 @@ class Entry:
         return (self.release, self.path)
 
 
+class EntryMap(dict):
+    """The lock, in memory, remembering where it came from.
+
+    A plain dict would do for the reading, and the reason this exists is the
+    writing. Every command loads the lock, fetches, and saves at the end, so any
+    exception in between discarded the whole invocation's downloads: the bytes
+    sat in the content-addressed cache with nothing recording which
+    (release, path) they answered, so the next run paid for them again. Survivable
+    at three releases, not at eleven, where a single absent path mid-sweep throws
+    away hundreds of megabytes.
+
+    Every map handed out by `load` registers here, and `main` flushes them all in
+    a finally. Saving on the way out is safe because an entry is added only after
+    its digest is verified, so a partial lock is a smaller true lock and never a
+    wrong one.
+    """
+
+    def __init__(self, path: Path):
+        super().__init__()
+        self.path = path
+
+
+_OPEN: list[EntryMap] = []
+
+
+def save_all() -> int:
+    """Write every lock loaded in this process. Returns how many files were written."""
+    written = 0
+    for entries in _OPEN:
+        try:
+            save(entries, entries.path)
+            written += 1
+        except OSError:
+            # A failure to save must not mask the error that is already on its
+            # way out of main().
+            pass
+    return written
+
+
 def load(path: str | Path = LOCK) -> dict[tuple[str, str], Entry]:
     import tomllib
 
     p = Path(path)
+    out = EntryMap(p)
+    _OPEN.append(out)
     if not p.exists():
-        return {}
+        return out
     data = tomllib.loads(p.read_text(encoding="utf-8"))
-    out = {}
     for row in data.get("entry", []):
         e = Entry(
             release=row["release"],
@@ -88,6 +130,28 @@ def save(entries: dict[tuple[str, str], Entry], path: str | Path = LOCK) -> int:
 
 def now_utc() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+@contextlib.contextmanager
+def session(path: str | Path = LOCK):
+    """Load the lock, yield it, and save it even if the body raises.
+
+    Every command that fetches used to load, work, and save at the end, so any
+    exception in between discarded the whole invocation's downloads: the bytes
+    were in the content-addressed cache but nothing recorded which
+    (release, path) they answered, so the next run fetched them again. That was
+    survivable at three releases and is not at eleven, where one absent path in
+    the middle of a sweep would throw away hundreds of megabytes of work.
+
+    Saving on the way out is safe because an entry is only added after its digest
+    has been verified; a partial lock is a smaller true lock and never a wrong
+    one.
+    """
+    entries = load(path)
+    try:
+        yield entries
+    finally:
+        save(entries, path)
 
 
 def ensure(release_id: str, path: str, entries: dict, repo: str | None = None) -> bytes:

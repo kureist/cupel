@@ -751,8 +751,14 @@ def cmd_measure(args) -> int:
     native.build(target)
 
     RESULTS.mkdir(parents=True, exist_ok=True)
+    # Keyed on (target, release), so measuring one pin adds to the file instead
+    # of replacing the target's whole history. Filtering on the target alone made
+    # an eleven-release sweep a single unresumable process: a per-release
+    # invocation deleted the other ten, and rows landed only after the final
+    # loop, so an interrupt at release ten lost everything.
+    measured = {(target, rel) for rel in releases}
     existing = [r for r in jsonl.read(RESULTS / "verdicts.jsonl")
-                if r.get("target") != target]
+                if (r.get("target"), r.get("release")) not in measured]
     # Sorted, because the file is committed. Appending per target made the bytes
     # depend on which target was measured first, so re-running the same
     # measurement produced a diff with no change in it. A committed result whose
@@ -1086,8 +1092,10 @@ def cmd_percase(args) -> int:
     # PC-2 would report full coverage of a single lineage while the rows it
     # checked yesterday were gone.
     RESULTS.mkdir(parents=True, exist_ok=True)
+    # Same key as cmd_measure, for the same reason.
+    measured = {(target, r["release"]) for r in rows}
     existing = [r for r in jsonl.read(RESULTS / "percase.jsonl")
-                if r.get("target") != target]
+                if (r.get("target"), r.get("release")) not in measured]
     merged = sorted(existing + rows,
                     key=lambda r: (r.get("target", ""), r.get("release", ""),
                                    r.get("clause_id", ""), r.get("mutation_id", "")))
@@ -1270,7 +1278,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--disposition", action="store_true", help="also fetch the C# disposition enums")
     p.set_defaults(func=cmd_vectors_fetch)
 
-    p = vsub.add_parser("verify", parents=[common], help="re-verify locked blobs")
+    # No `common` parent for these two: neither reads --release. `verify`
+    # re-hashes every entry in the lock and `mechanics` resolves the producer
+    # source, which carries no release dimension at all. Accepting a flag and
+    # ignoring it reads as a scoped run that is not scoped, and at eleven pins
+    # that is a real invitation to misread the output.
+    p = vsub.add_parser("verify", help="re-verify every locked blob")
     p.set_defaults(func=cmd_vectors_verify)
 
     p = vsub.add_parser("census", parents=[common], help="count groups, cases, negatives, reasons")
@@ -1295,7 +1308,7 @@ def build_parser() -> argparse.ArgumentParser:
                         help="derivation D3: parse the generator disposition enums")
     p.set_defaults(func=cmd_clauses_disposition)
 
-    p = sub.add_parser("mechanics", parents=[common],
+    p = sub.add_parser("mechanics",
                        help="what a disposition can detect, not what its label claims")
     p.set_defaults(func=cmd_mechanics)
 
@@ -1355,9 +1368,23 @@ def main(argv: list[str] | None = None) -> int:
     except fetchmod.HashMismatch as exc:
         print(f"cupel: hash mismatch\n{exc}", file=sys.stderr)
         return 2
+    except fetchmod.NotPresent as exc:
+        # A path that does not exist at a pinned commit is a fact about upstream
+        # and the series depends on being able to see it. Reaching this handler
+        # means a command asked for one without being prepared for the answer,
+        # which is a defect in that command rather than in the pin.
+        print(f"cupel: not present at that commit: {exc}\n"
+              "  The vector directory set changes across releases, so this is "
+              "expected for older pins.\n  The command that asked for it should "
+              "record the absence instead of failing.", file=sys.stderr)
+        return 3
     except KeyError as exc:
         print(f"cupel: {exc}", file=sys.stderr)
         return 3
+    finally:
+        # Whatever happened, keep the fetches already paid for. See
+        # cupel.vectors.lock.EntryMap for why this is not left to each command.
+        lockmod.save_all()
 
 
 if __name__ == "__main__":

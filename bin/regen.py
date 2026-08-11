@@ -49,6 +49,18 @@ def _toml(path: Path) -> dict:
     return tomllib.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
+def _short_release(release_id: str) -> str:
+    """A column label for a release id, without assuming the year.
+
+    This stripped the literal prefix "r2026-", which is right for exactly one
+    year of pins and produces a ragged table the moment a series reaches back
+    into 2025 or forward into 2027. Keeps the year's last two digits, so
+    r2026-07-24 reads 26-07-24 and sorts the way the ids do.
+    """
+    body = release_id[1:] if release_id.startswith("r") else release_id
+    return body[2:] if len(body) >= 8 and body[:4].isdigit() else body
+
+
 def _rule(title: str) -> None:
     print(f"\n{title}")
     print("-" * len(title))
@@ -399,7 +411,7 @@ def section_columns() -> dict:
     SHORT = {"COVERED": "CO", "MASKED": "MA", "ABSENT": "--"}
     head = "  {:38s} {:>6s}".format("clause", "appl.")
     for rel in releases:
-        head += " {:>10s}".format(rel.replace("r2026-", ""))
+        head += " {:>10s}".format(_short_release(rel))
     print(head)
 
     ragged = []

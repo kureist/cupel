@@ -7,7 +7,7 @@
 {"control_id":"WIT-2","note":"3 witness file(s) declared, 2 of them hand-recorded rather than regenerable; every recorded row joins to a constructed candidate","passed":true,"schema":"control/1","skipped":false,"title":"every witness file declares how it was produced"}
 {"control_id":"MAN-1","note":"3 function(s) compared, 0 disagree","passed":true,"schema":"control/1","skipped":false,"title":"the generator's enums implement the mandated taxonomy"}
 {"control_id":"ID-1","note":"18 distinct ids in use, 0 not registered","passed":true,"schema":"control/1","skipped":false,"title":"every clause id in use is a registered id"}
-{"control_id":"PRED-1","note":"43 clause-release predictions checked, 0 failed","passed":true,"schema":"control/1","skipped":false,"title":"every registered prediction matches its recorded verdict"}
+{"control_id":"PRED-1","note":"37 clause-release predictions checked, 0 failed","passed":true,"schema":"control/1","skipped":false,"title":"every registered prediction matches its recorded verdict"}
 {"control_id":"MUT-6","note":"16 records checked","passed":true,"schema":"control/1","skipped":false,"title":"every mutation's declared postcondition matches its direction"}
 {"control_id":"BND-1","note":"6 clause-release pairs joined, 0 disagreeing; boundaries exercised: unreached","passed":true,"schema":"control/1","skipped":false,"title":"the boundary census agrees with the strengthening verdicts"}
 {"control_id":"NA-1","note":"Rate and mean distinguish undefined from zero","passed":true,"schema":"control/1","skipped":false,"title":"an empty aggregation prints NA rather than 0"}
