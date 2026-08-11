@@ -138,6 +138,23 @@ BINARY_SUFFIXES = {".pdf", ".png", ".jpg", ".gz", ".zip", ".pyc"}
 SKIP_DIRS = {".git", "vendor", ".venv", "__pycache__", ".pytest_cache",
              ".mypy_cache", "paper", "node_modules"}
 
+# Files that are tracked on purpose and must not reach a reviewer.
+#
+# HISTORY-REWRITE.md is the sharpest of them. It is a good document and it
+# belongs in the public repository, but it tells a reviewer that this tree has a
+# public GitHub home whose history was rewritten on a named date to remove a
+# vocabulary list, which is a strong pointer for anyone inclined to search and
+# is about the very apparatus that keeps a separate submission anonymous. The
+# review copy is the one place it does harm.
+#
+# The logs are build residue from a failed run, tracked by accident. A reviewer
+# reading a TeX emergency stop learns nothing except that we ship our mistakes.
+SKIP_FILES = {
+    "HISTORY-REWRITE.md": "names a public repository and a history rewrite",
+    "build.log": "build residue from a failed run",
+    "texput.log": "build residue from a failed run",
+}
+
 
 def _export(dest: Path) -> int:
     """Copy the tracked files at HEAD into dest. No .git, no vendor, no caches."""
@@ -149,6 +166,9 @@ def _export(dest: Path) -> int:
             continue
         rel = Path(raw.decode())
         if rel.parts and rel.parts[0] in SKIP_DIRS:
+            continue
+        if rel.name in SKIP_FILES:
+            print(f"  dropped {rel}: {SKIP_FILES[rel.name]}")
             continue
         src = REPO / rel
         if not src.is_file():
