@@ -84,3 +84,38 @@ than a check. That is an observation about this substrate, established by
 reading it, and it is not a coverage measurement; the paper must not present it
 as one.
 """
+
+[[limit]]
+id = "SUB-03"
+substrate = "mlkem-native"
+clause_ids = ["fips203.s7.3.ct-length", "fips203.s7.3.dk-length"]
+severity = "blocking"
+title = "The C API discharges the length checks in its type, so there is no guard to remove"
+evidence = """
+mlkem/src/kem.c declares `int mlk_kem_dec(uint8_t ss[MLKEM_SSBYTES], const uint8_t
+ct[MLKEM_INDCCA_CIPHERTEXTBYTES], const uint8_t sk[...])`. The ciphertext parameter
+is a fixed-size array and the function takes no length, so a ciphertext of the
+wrong length cannot be passed to it. The same holds for the decapsulation key.
+There is no runtime comparison anywhere in the file to neutralise.
+"""
+consequence = """
+Review asked, correctly, why the structural claim rests on a document reading and
+an empty matrix column when this project insists elsewhere that mutation is the
+oracle. This is the answer, and it is not a shortage of effort: on this substrate
+the clause is not representable, so no mutation verdict is obtainable and none
+should be manufactured. A mutant that first wrote the missing check and then
+removed it would be measuring code cupel authored.
+
+The paper must say this where it makes the claim, and it is worth more than a
+concession. FIPS 203 requires the ciphertext length check on every decapsulation.
+A C implementation with a fixed-size parameter satisfies it by construction and a
+library exposing a byte-slice API has to perform it at runtime, so the check is
+real for some implementations and vacuous for others. An empty column at all
+eleven pinned states means the mandated sample vectors would not catch the ones
+for which it is real.
+
+What would settle it is a third substrate whose decapsulation entry point takes a
+length, which no wired target does. Recorded here rather than left as an open
+question in someone's memory.
+"""
+
