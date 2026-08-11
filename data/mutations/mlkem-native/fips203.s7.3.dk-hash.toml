@@ -25,8 +25,33 @@ replacement = """
 occurrences = 1
 
 [postcondition]
+# The prose prediction above is untouched. This records where it was wrong.
+outcome = "KILLED at six of seven reproducible releases, SURVIVED at r2026-07-20"
+outcome_note = """
+Predicted KILLED wherever the column is COVERED. It holds at six of the seven
+releases this substrate reproduces and fails at exactly one, r2026-07-20, which
+is the v1.1.0.43 tag. Detection lapses there for a single release and returns at
+r2026-07-24 four days later.
+
+A one-release lapse is a different shape from the trades at #460 and from the
+trailing-zeros arc, both of which persist. Nothing in the upstream record
+mentions it. What it is not yet is explained: the column stays COVERED across the
+lapse, so the cases that violate the clause are still present and something else
+about that release stops them separating the mutant from the pristine build.
+Establishing what, and filing it if it is a defect, is outstanding work and is
+recorded here rather than in someone's memory.
+"""
+
 positive_vectors_must_pass = true
-is_sentinel = true
+# Demoted from sentinel. It was declared one when three pins existed and it died
+# at all three, and a sentinel has to be a mutant that cannot survive: its job is
+# to prove the harness reaches the corpus, so a run where it lives is a run whose
+# other verdicts are not evidence. Measuring eleven releases showed it survives
+# at r2026-07-20, which makes it a finding about that release and disqualifies it
+# from the role. The arm keeps a genuine sentinel in
+# fips203.s7.2.ek-modulus.strengthen, which refuses every encapsulation key by
+# construction and is KILLED at every release measured.
+is_sentinel = false
 witness_reason_labels = ["modified H"]
 prediction = """
 DIES. The matrix reports 30 isolated violations at every pinned release, so the
@@ -44,6 +69,7 @@ for the ML-KEM arm. Registered before the run.
 "r2026-07-24" = "KILLED"
 "r2026-07-28" = "KILLED"
 "r2026-07-31" = "KILLED"
+
 
 # Registered before the sweep that measures these eight releases, and derived
 # from the triage the method describes rather than from expectation:

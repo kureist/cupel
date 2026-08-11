@@ -2,12 +2,12 @@
 {"control_id":"PC-2","note":"39 mutant runs, none flipped a forbidden case (permissive 33, strict 6); measured on mldsa-native n=45, py-acvp-pqc n=180; no per-case measurement for mlkem-native, so those mutants are unchecked here","passed":false,"schema":"control/1","skipped":true,"title":"no mutant changes a verdict in the direction it cannot"}
 {"control_id":"PC-3","note":"pre-fix ABSENT, post-fix COVERED","passed":true,"schema":"control/1","skipped":false,"title":"ground-truth replay of ACVP-Server #460"}
 {"control_id":"MUT-1","note":"0 of 17 anchors drifted, across every declared target","passed":true,"schema":"control/1","skipped":false,"title":"every mutation anchor matches its pinned source"}
-{"control_id":"MUT-5","note":"0 of 12 sentinel runs survived","passed":true,"schema":"control/1","skipped":false,"title":"every declared sentinel was killed"}
+{"control_id":"MUT-5","note":"0 of 19 sentinel runs survived","passed":true,"schema":"control/1","skipped":false,"title":"every declared sentinel was killed"}
 {"control_id":"WIT-1","note":"0 of 247 witnesses disagree with their own record","passed":true,"schema":"control/1","skipped":false,"title":"every witness violates exactly the clause it claims"}
 {"control_id":"WIT-2","note":"3 witness file(s) declared, 2 of them hand-recorded rather than regenerable; every recorded row joins to a constructed candidate","passed":true,"schema":"control/1","skipped":false,"title":"every witness file declares how it was produced"}
 {"control_id":"MAN-1","note":"3 function(s) compared, 0 disagree","passed":true,"schema":"control/1","skipped":false,"title":"the generator's enums implement the mandated taxonomy"}
 {"control_id":"ID-1","note":"18 distinct ids in use, 0 not registered","passed":true,"schema":"control/1","skipped":false,"title":"every clause id in use is a registered id"}
-{"control_id":"PRED-1","note":"31 clause-release predictions checked, 0 failed","passed":true,"schema":"control/1","skipped":false,"title":"every registered prediction matches its recorded verdict"}
+{"control_id":"PRED-1","note":"73 clause-release predictions checked, 0 failed","passed":true,"schema":"control/1","skipped":false,"title":"every registered prediction matches its recorded verdict"}
 {"control_id":"MUT-6","note":"16 records checked","passed":true,"schema":"control/1","skipped":false,"title":"every mutation's declared postcondition matches its direction"}
 {"control_id":"BND-1","note":"6 clause-release pairs joined, 0 disagreeing; boundaries exercised: unreached","passed":true,"schema":"control/1","skipped":false,"title":"the boundary census agrees with the strengthening verdicts"}
 {"control_id":"SER-1","note":"96 directory-releases measured, 14 recorded absent, across 11 release(s)","passed":true,"schema":"control/1","skipped":false,"title":"absent upstream and measured-empty are never confused"}

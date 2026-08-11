@@ -104,6 +104,25 @@ def harness_files(target: str) -> tuple:
     return tuple(TARGETS[target].get("harness_files", HARNESS_FILES))
 
 
+def harness_version(release_id: str) -> str:
+    """What to call this release when talking to the substrate's own harness.
+
+    The upstream tag where the pin is one, and the release id otherwise. Both
+    harnesses decide for themselves whether a release ships the `-tr1` vectors,
+    by parsing the version as a dotted number and comparing against v1.1.0.43,
+    and both assume the vectors are present for any ref they cannot parse. Our
+    rYYYY-MM-DD ids are unparseable, so the harness looked for a directory that
+    does not exist at the older releases and tried to fetch it from the network,
+    which failed the baseline and looked exactly like substrate staleness.
+
+    Passing the tag makes the harness's own rule correct, and the three pins
+    taken at bare commits keep the id and are all newer than v1.1.0.43, where
+    assuming the vectors are present is right.
+    """
+    rel = pinsmod.release(release_id)
+    return rel.tag or rel.id
+
+
 def export_corpus(target: str, release_id: str, entries: dict) -> tuple[Path, int]:
     """Materialise the pinned corpus where the harness will find it."""
     spec = TARGETS[target]
@@ -113,13 +132,28 @@ def export_corpus(target: str, release_id: str, entries: dict) -> tuple[Path, in
         # caller replays one release at a time, which cmd_measure already does.
         dest = tree(target) / spec["corpus_subdir"]
     else:
-        dest = tree(target) / "test" / "acvp" / ".acvp-data" / release_id / "files"
+        dest = tree(target) / "test" / "acvp" / ".acvp-data" / harness_version(release_id) / "files"
     n = 0
     for vdir in spec["dirs"]:
+        # A directory upstream does not have at this release is skipped, and the
+        # harness then replays whatever the release actually shipped. That is the
+        # honest scope: the two `-tr1` directories first appear at v1.1.0.43, and
+        # exporting an empty directory for the eight releases before it would
+        # have the harness replay zero cases from a vector set that did not
+        # exist. `n_cases_replayed` in the verdict records what was really read.
+        files = {}
+        for name in harness_files(target):
+            data = lockmod.ensure_optional(
+                release_id, pinsmod.vector_path(vdir, name), entries)
+            if data is None:
+                files = {}
+                break
+            files[name] = data
+        if not files:
+            continue
         out = dest / vdir
         out.mkdir(parents=True, exist_ok=True)
-        for name in harness_files(target):
-            data = lockmod.ensure(release_id, pinsmod.vector_path(vdir, name), entries)
+        for name, data in files.items():
             (out / name).write_bytes(data)
             n += 1
     return dest, n
@@ -181,7 +215,8 @@ def run_acvp(target: str, release_id: str, jobs: int = 16, timeout: int = 3600) 
         # oracle; the per-function testers it wraps do return fail counts.
         argv = [str(interpreter(target)), spec["driver"]]
     else:
-        argv = ["make", spec["make_target"], f"ACVP_VERSION={release_id}", f"-j{jobs}"]
+        argv = ["make", spec["make_target"],
+                f"ACVP_VERSION={harness_version(release_id)}", f"-j{jobs}"]
     proc = subprocess.run(argv, cwd=tree(target), capture_output=True,
                           text=True, timeout=timeout)
     return RunResult(target, release_id, proc.returncode, proc.stdout, proc.stderr)

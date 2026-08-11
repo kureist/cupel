@@ -19,6 +19,20 @@ replacement = """
 occurrences = 1
 
 [postcondition]
+# The prose prediction above is untouched. This records where it was wrong.
+outcome = "KILLED at eight of the nine reproducible releases, SURVIVED at r2025-02-21"
+outcome_note = """
+Predicted KILLED at every release on the strength of a COVERED column, and that
+is the conditional half of the asymmetry rather than the sound half. At
+r2025-02-21 the column reports 17 isolated violations and the mutant survives
+anyway, so at that release every ordering-violating case was also rejected by
+something the battery does not model.
+
+Detection starts at r2025-04-24, which is v1.1.0.39. The column was COVERED
+before that and the corpus still could not tell an implementation that enforces
+the ordering condition from one that does not.
+"""
+
 positive_vectors_must_pass = true
 witness_reason_labels = ["modified signature - hint"]
 prediction = """
@@ -33,6 +47,7 @@ r2026-07-31. Registered before the run.
 # not already make: where the prose names one release, only that release appears.
 [postcondition.expected]
 "r2026-07-31" = "KILLED"
+
 
 # Registered before the sweep that measures these eight releases, and derived
 # from the triage the method describes rather than from expectation:

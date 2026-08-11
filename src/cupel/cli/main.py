@@ -756,8 +756,27 @@ def cmd_measure(args) -> int:
             native.export_corpus(target, rel, entries)
         baseline[rel] = native.run_acvp(target, rel).passed
         print(f"  baseline {rel}: {'PASS' if baseline[rel] else 'FAIL'}")
-    if not all(baseline.values()):
-        print("cupel: a baseline failed; no mutant verdict from this run is meaningful",
+    # A release whose baseline fails is dropped from this run, and the rest
+    # proceed. The gate's purpose is that no verdict is recorded against a
+    # corpus the pristine substrate does not already reproduce, and excluding
+    # the release serves that exactly. Voiding the whole invocation served it
+    # too while there were three consecutive pins a week apart; across a series
+    # of eleven spanning two years it means one release outside a substrate's
+    # compatibility window silently costs the other ten.
+    #
+    # The two arms have different windows, which is itself the evidence that
+    # this is about substrate compatibility and not about one bug: mlkem-native
+    # reproduces from v1.1.0.40 and mldsa-native from v1.1.0.38.
+    excluded = sorted(r for r, ok in baseline.items() if not ok)
+    releases = [r for r in releases if baseline[r]]
+    if excluded:
+        print(f"\n  {len(excluded)} release(s) excluded, baseline does not "
+              f"reproduce: {', '.join(excluded)}", file=sys.stderr)
+        print("  That is a fact about this substrate's compatibility window and "
+              "not about the\n  vector set. No verdict is recorded for them.",
+              file=sys.stderr)
+    if not releases:
+        print("cupel: no release has a clean baseline; nothing measurable here",
               file=sys.stderr)
         return 4
 
@@ -838,7 +857,7 @@ def cmd_measure(args) -> int:
     # an eleven-release sweep a single unresumable process: a per-release
     # invocation deleted the other ten, and rows landed only after the final
     # loop, so an interrupt at release ten lost everything.
-    measured = {(target, rel) for rel in releases}
+    measured = {(target, rel) for rel in releases}   # excludes voided baselines
     existing = [r for r in jsonl.read(RESULTS / "verdicts.jsonl")
                 if (r.get("target"), r.get("release")) not in measured]
     # Sorted, because the file is committed. Appending per target made the bytes
