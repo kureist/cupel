@@ -146,13 +146,21 @@ def build(candidates: list[dict], sites: list[dict], dispositions: list[dict]) -
         clause = clause_for_site(s)
         if clause:
             impl.setdefault(clause, []).append(f"{s['source']['path']}:{s['source']['line']}")
-    disp = {}
+    # Deduplicated, because D3 is now derived at every pinned release and the
+    # same enum member appears once per release. Whether a clause has a
+    # disposition is a statement about the taxonomy and not a count, so eleven
+    # copies of one label is noise that also made this file fail to reproduce.
+    # Where a label differs across releases, upstream renamed it, and both
+    # spellings belong here: that rename is itself a fact about the series.
+    disp: dict[str, list[str]] = {}
     for d in dispositions:
         if d.get("planned_but_absent"):
             continue
         clause = DISPOSITION_TO_CLAUSE.get((d.get("algorithm"), d.get("name")))
-        if clause:
-            disp.setdefault(clause, []).append(d.get("label"))
+        if clause and d.get("label") not in disp.setdefault(clause, []):
+            disp[clause].append(d.get("label"))
+    for labels in disp.values():
+        labels.sort()
 
     clauses = set(impl) | set(disp) | spec
     out = []
