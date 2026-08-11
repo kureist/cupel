@@ -45,6 +45,22 @@ is usable until that is explained.
 Registered before the run.
 """
 
+# The prose prediction above is untouched. This records where it was wrong.
+outcome = "SURVIVED at r2025-02-21, KILLED from r2025-04-24 to r2026-07-28, SURVIVED at r2026-07-31"
+outcome_note = """
+The cross-lineage prediction it was written for held: this arm reproduces
+mldsa-native pin for pin, including both edges of the detection window. Where it
+was wrong is the same place mldsa-native was wrong, at r2025-02-21, and it was
+wrong for the same reason: a COVERED column predicts death only conditionally,
+and at that release every case violating the clause was also rejected by
+something the battery does not model.
+
+Two independent implementations agreeing on where detection starts and stops,
+and agreeing on the release where a COVERED column fails to predict it, is a
+stronger result than either arm alone. It says the window is a property of the
+vectors and not of anyone's code.
+"""
+
 # Registered before the sweep that measures these eight releases, and derived
 # from the triage the method describes rather than from expectation:
 #

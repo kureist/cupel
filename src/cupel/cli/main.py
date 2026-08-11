@@ -853,13 +853,15 @@ def cmd_measure(args) -> int:
                     "exercised": {"verdict": v, "kill_mode": m.kill_mode},
                 })
             if m.is_sentinel:
-                # Per release, not pooled. A sentinel proves the harness reaches
-                # the corpus at the release it was run against, and says nothing
-                # about any other. Pooling made one release void ten.
+                # Counted per release, not pooled into one boolean. A sentinel
+                # proves the harness reaches the corpus at the release it ran
+                # against and says nothing about any other, so pooling both made
+                # one release void ten and reported the survivor as 0 of 1 when
+                # it had died at nine.
                 for rel, v in verdicts.items():
+                    sentinels.append(v == "KILLED")
                     if v != "KILLED":
                         voided.add(rel)
-                sentinels.append(all(v == "KILLED" for v in verdicts.values()))
         finally:
             anchormod.restore(originals, tree)
     native.build(target)
@@ -877,7 +879,11 @@ def cmd_measure(args) -> int:
     # an eleven-release sweep a single unresumable process: a per-release
     # invocation deleted the other ten, and rows landed only after the final
     # loop, so an interrupt at release ten lost everything.
-    measured = {(target, rel) for rel in releases if rel not in voided}
+    # Every release attempted, including the voided ones. Excluding them
+    # protected exactly the rows that must go: a voided release's verdicts are
+    # not evidence, so the file must end with none for it, and leaving it out of
+    # this set let a stale row from an earlier run survive as `existing`.
+    measured = {(target, rel) for rel in releases}
     existing = [r for r in jsonl.read(RESULTS / "verdicts.jsonl")
                 if (r.get("target"), r.get("release")) not in measured]
     # Sorted, because the file is committed. Appending per target made the bytes
@@ -890,7 +896,7 @@ def cmd_measure(args) -> int:
     jsonl.write(RESULTS / "verdicts.jsonl", merged)
     print()
     print("  " + Rate(sum(sentinels), len(sentinels),
-                      "sentinels killed at every release measured").render())
+                      "sentinel runs killed, counted per release").render())
     print(f"wrote results/verdicts.jsonl ({len(existing) + len(rows)} rows)")
     return 0
 

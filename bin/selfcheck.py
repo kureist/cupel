@@ -130,9 +130,29 @@ def _pc3():
     cols = list(jsonl.read(RESULTS / "columns.jsonl"))
     if not cols:
         return None, "columns not built"
-    want = {("r2026-07-24", "fips203.s7.2.ek-modulus"): "ABSENT",
-            ("r2026-07-28", "fips203.s7.2.ek-modulus"): "COVERED",
-            ("r2026-07-31", "fips203.s7.2.ek-modulus"): "COVERED"}
+    # The whole series, not three of eleven. Asserting only about the pins that
+    # existed when this control was written left it green while covering a
+    # shrinking fraction of the corpus, and the two clauses now have a shape that
+    # is far more specific than a single before-and-after: the modulus check is
+    # ABSENT at every release for twenty-one months and turns COVERED only at
+    # r2026-07-28, while the length check is ABSENT until v1.1.0.40, COVERED for
+    # a year, and ABSENT again from the same release that fixes the modulus. A
+    # ground truth this shaped is much harder to reproduce by accident.
+    want = {}
+    for rel, status in (("r2024-10-07", "ABSENT"), ("r2024-11-05", "ABSENT"),
+                        ("r2025-02-21", "ABSENT"), ("r2025-04-24", "ABSENT"),
+                        ("r2025-07-22", "ABSENT"), ("r2025-11-03", "ABSENT"),
+                        ("r2026-04-16", "ABSENT"), ("r2026-07-20", "ABSENT"),
+                        ("r2026-07-24", "ABSENT"), ("r2026-07-28", "COVERED"),
+                        ("r2026-07-31", "COVERED")):
+        want[(rel, "fips203.s7.2.ek-modulus")] = status
+    for rel, status in (("r2024-10-07", "ABSENT"), ("r2024-11-05", "ABSENT"),
+                        ("r2025-02-21", "ABSENT"), ("r2025-04-24", "ABSENT"),
+                        ("r2025-07-22", "COVERED"), ("r2025-11-03", "COVERED"),
+                        ("r2026-04-16", "COVERED"), ("r2026-07-20", "COVERED"),
+                        ("r2026-07-24", "COVERED"), ("r2026-07-28", "ABSENT"),
+                        ("r2026-07-31", "ABSENT")):
+        want[(rel, "fips203.s7.2.ek-length")] = status
     got, misses = {}, []
     for c in cols:
         key = (c.get("release"), c.get("clause_id"))
@@ -143,7 +163,9 @@ def _pc3():
             misses.append(f"{key[0]} not measured")
         elif got[key] != expected:
             misses.append(f"{key[0]} is {got[key]}, expected {expected}")
-    return not misses, "; ".join(misses) or "pre-fix ABSENT, post-fix COVERED"
+    return not misses, ("; ".join(misses)
+                        or f"{len(want)} clause-release cells match the recorded "
+                           f"upstream history exactly")
 
 
 @control("MUT-1", "every mutation anchor matches its pinned source")
