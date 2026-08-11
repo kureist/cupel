@@ -361,22 +361,65 @@ def _man1():
     if not d3 or not d4:
         return None, "D3 or D4 not yet derived"
 
-    def by_fn(rows, valid_key):
+    # Keyed on (algorithm, function), and both parts are load bearing.
+    #
+    # Function alone silently dropped ML-DSA, which is half of the claim this
+    # control exists to check. D3 names the ACVP function, `sigVer`, and D4 names
+    # the specification's modification list, `signature`, so the two never
+    # joined and the intersection quietly held only the three ML-KEM functions.
+    # The paper's LargeZNorm argument was therefore unverified against the
+    # documents while this control reported that it had compared everything it
+    # found.
+    #
+    # Algorithm is needed because `sigVer` is the ACVP function name for both
+    # ML-DSA and SLH-DSA, so keying on the function alone pools their
+    # disposition labels and compares a nine-label union against a four-label
+    # ML-DSA list. D4 carries no algorithm field, so it is read off the document.
+    FN_ALIAS = {"sigver": "signature"}
+    DOC_ALGO = {"ml-dsa": "ML-DSA", "ml-kem": "ML-KEM", "slh-dsa": "SLH-DSA"}
+
+    def norm(fn):
+        fn = (fn or "").lower().replace(" ", "")
+        return FN_ALIAS.get(fn, fn)
+
+    def d4_algo(row):
+        doc = (row.get("document") or "").lower()
+        for key, algo in DOC_ALGO.items():
+            if key in doc:
+                return algo
+        return "?"
+
+    def by_key(rows, algo_of):
         out = {}
         for r in rows:
-            if r.get(valid_key) or r.get("planned_but_absent"):
+            if r.get("is_valid") or r.get("planned_but_absent"):
                 continue
-            fn = (r.get("function") or "").lower().replace(" ", "")
-            out.setdefault(fn, set()).add((r.get("label") or "").strip().lower())
+            out.setdefault((algo_of(r), norm(r.get("function"))), set()).add(
+                (r.get("label") or "").strip().lower())
         return out
 
-    impl, mandated = by_fn(d3, "is_valid"), by_fn(d4, "is_valid")
+    impl = by_key(d3, lambda r: r.get("algorithm") or "?")
+    mandated = by_key(d4, d4_algo)
+
+    # An unjoined key is the failure this control had, so it is reported rather
+    # than intersected away. D3 covers algorithms D4 has no document for, and
+    # those are named instead of silently passing.
     shared = sorted(set(impl) & set(mandated))
     if not shared:
-        return False, "no function name is common to D3 and D4"
-    bad = [f for f in shared if impl[f] != mandated[f]]
-    return not bad, (f"{len(shared)} function(s) compared, {len(bad)} disagree"
-                     + (f": {bad}" if bad else ""))
+        return False, "no (algorithm, function) is common to D3 and D4"
+    bad = [k for k in shared if impl[k] != mandated[k]]
+    unjoined = sorted(set(mandated) - set(impl))
+    note = (f"{len(shared)} (algorithm, function) pair(s) compared, "
+            f"{len(bad)} disagree")
+    if bad:
+        detail = "; ".join(f"{a}/{f}: implemented {sorted(impl[(a, f)])} against "
+                           f"mandated {sorted(mandated[(a, f)])}" for a, f in bad)
+        return False, note + ": " + detail
+    if unjoined:
+        return False, (note + f"; {len(unjoined)} mandated pair(s) join nothing "
+                              f"in the generator: {unjoined}")
+    covered = sorted({a for a, _ in shared})
+    return True, note + f", covering {', '.join(covered)}"
 
 
 @control("ID-1", "every clause id in use is a registered id")
@@ -456,6 +499,13 @@ def _pred1():
                 r.get("exercised", {}).get("verdict")
     checked = unacknowledged = 0
     unmeasured, unscored, failures = [], [], []
+    # Cells that were measured and never predicted. This control scored 130 of
+    # the 147 live verdict cells and said nothing about the other 17, which is
+    # the shape of the MUT-5 defect: a denominator that quietly excludes what it
+    # cannot answer for. Some of the 17 are legitimate, being releases added to a
+    # substrate's window after a record was written, but a control cannot tell
+    # the difference and must not decide it silently. They are counted and named.
+    predicted_cells = set()
     # A prediction's record is worth what the prediction risked. A strengthening
     # mutant's SURVIVES is entailed by the boundary census: if no valid case
     # sits within the tightened margin, no verdict can change, and control
@@ -489,6 +539,7 @@ def _pred1():
             continue
         for release, want in sorted(expected.items()):
             actual = got.get(release)
+            predicted_cells.add((mid, release))
             if actual is None or want is None:
                 continue
             checked += 1
@@ -510,7 +561,18 @@ def _pred1():
         msg += ": " + "; ".join(failures[:4])
     if unacknowledged:
         return False, msg + " without an outcome field acknowledging it"
+    live = {(r["mutation_id"], r["release"])
+            for r in jsonl.read(RESULTS / "verdicts.jsonl")
+            if not r.get("voided") and r.get("mutation_id") and r.get("release")}
+    unpredicted = sorted(live - predicted_cells)
     gaps = []
+    if unpredicted:
+        by_mut = {}
+        for mid, rel in unpredicted:
+            by_mut.setdefault(mid, []).append(rel)
+        gaps.append(f"{len(unpredicted)} measured cell(s) carry no registered "
+                    f"prediction, so nothing here scores them: "
+                    + "; ".join(f"{m} at {sorted(v)}" for m, v in sorted(by_mut.items())))
     if unmeasured:
         gaps.append(f"{len(unmeasured)} have no verdict: {sorted(unmeasured)}")
     if unscored:
