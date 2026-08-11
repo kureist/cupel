@@ -221,24 +221,67 @@ def _scrub_paths(dest: Path) -> list[str]:
 
 
 def scan(root: Path) -> list[tuple[str, str, str]]:
-    """Every residue hit, as (file, why, the matching text)."""
+    """Every residue hit, as (file, why, the matching text).
+
+    Skips are decided on the path RELATIVE to root, and getting this wrong made
+    the scanner useless in the one mode where it matters most. It tested every
+    component of the absolute path against SKIP_DIRS, which contains "paper", so
+    `--check paper/usenix` skipped all 26 files and reported a clean scan over an
+    empty population. Any destination whose absolute path contained a skipped
+    component behaved the same way, including a checkout under a directory
+    someone happened to call `vendor`.
+
+    A scanner that reports success having examined nothing is worse than no
+    scanner, because it is believed. The count of files examined is printed
+    beside the result for the same reason.
+    """
+    root = root.resolve()
     patterns = residue_patterns()
     hits = []
     for path in sorted(root.rglob("*")):
         if not path.is_file():
             continue
-        if any(part in SKIP_DIRS for part in path.parts):
+        rel = path.relative_to(root)
+        if any(part in SKIP_DIRS for part in rel.parts):
             continue
         try:
             blob = path.read_bytes()
         except OSError:
             continue
-        # Scanned as bytes so a PDF or a compiled file cannot slip through by
-        # not being valid UTF-8.
-        text = blob.decode("utf-8", errors="replace")
-        for pattern, why in patterns:
+
+        # Text and binary are scanned differently, and running them together
+        # made this tool worse than useless on the file that matters most. A
+        # discovered token can be two characters, and against the compressed
+        # streams inside a PDF a two-character pattern matches constantly: the
+        # submitted manuscript produced six hits on a family name, every one of
+        # them random bytes, while the extracted text and the document metadata
+        # contained no occurrence of it at all. Six false positives on the one
+        # artifact a reviewer receives teaches the reader to skip the output.
+        #
+        # So a file that is not valid UTF-8 is scanned only for the generic
+        # patterns, which are long and distinctive enough to mean something in
+        # binary, plus its PDF document-information dictionary, which is where a
+        # PDF actually carries an author.
+        try:
+            text = blob.decode("utf-8")
+            binary = False
+        except UnicodeDecodeError:
+            text = blob.decode("utf-8", errors="replace")
+            binary = True
+
+        active = [(p_, w) for p_, w in patterns
+                  if not binary or any(w == gw for _, gw in GENERIC)]
+        for pattern, why in active:
             for m in re.finditer(pattern, text, re.IGNORECASE):
                 hits.append((str(path.relative_to(root)), why, m.group(0)))
+
+        if binary and path.suffix.lower() == ".pdf":
+            for key in (b"/Author", b"/Title", b"/Keywords", b"/Subject"):
+                for m in re.finditer(re.escape(key) + rb"\s*\((.*?)\)", blob, re.S):
+                    value = m.group(1).decode("utf-8", errors="replace").strip()
+                    if value:
+                        hits.append((str(path.relative_to(root)),
+                                     f"PDF {key.decode()} metadata", value[:120]))
     return hits
 
 
@@ -286,7 +329,18 @@ def main() -> int:
         hits = scan(target)
         for f, why, text in hits:
             print(f"  RESIDUE {f}: {why}: {text!r}")
-        print(f"\n{len(hits)} residue hit(s) in {target}")
+        # The denominator is printed because its absence is what made the
+        # previous version of this mode dangerous: a skip rule matched the
+        # target's own path, nothing was examined, and "0 residue hits" was
+        # reported and believed. A scan of nothing now says so, and refuses.
+        n = sum(1 for path in target.rglob("*") if path.is_file()
+                and not any(part in SKIP_DIRS
+                            for part in path.relative_to(target).parts))
+        print(f"\n{len(hits)} residue hit(s) over {n} file(s) in {target}")
+        if not n:
+            print("cupel: examined no files, so this is not a clean result",
+                  file=sys.stderr)
+            return 4
         return 4 if hits else 0
 
     if not args.outdir:
