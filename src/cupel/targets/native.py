@@ -72,6 +72,11 @@ TARGETS = {
         "corpus_subdir": "json-copy",
         "driver": "cupel_driver.py",
         "driver_source": "py_acvp_pqc.py",
+        # The per-case driver, which answers a different question: not whether
+        # the run broke but which cases changed decision and in which
+        # direction. Shipped and installed the same way.
+        "percase_driver": "cupel_percase.py",
+        "percase_source": "py_acvp_pqc_percase.py",
         "venv": ".venv",
         "requires": ("pycryptodome",),
     },
@@ -128,17 +133,24 @@ class RunResult:
         return " | ".join(tail) if tail else self.stderr.strip()[-200:]
 
 
-def install_driver(target: str) -> Path:
-    """Copy cupel's replay driver into the vendored tree.
+def install_driver(target: str) -> list[Path]:
+    """Copy cupel's drivers into the vendored tree.
 
     Shipped from cupel rather than written into the substrate by hand, so a
     fresh clone at the pin plus this command reproduces the harness exactly.
     """
     spec = TARGETS[target]
-    src = Path(__file__).resolve().parent / "drivers" / spec["driver_source"]
-    dest = tree(target) / spec["driver"]
-    dest.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
-    return dest
+    here = Path(__file__).resolve().parent / "drivers"
+    out = []
+    for source_key, dest_key in (("driver_source", "driver"),
+                                 ("percase_source", "percase_driver")):
+        if source_key not in spec:
+            continue
+        dest = tree(target) / spec[dest_key]
+        dest.write_text((here / spec[source_key]).read_text(encoding="utf-8"),
+                        encoding="utf-8")
+        out.append(dest)
+    return out
 
 
 def interpreter(target: str) -> Path:
@@ -176,6 +188,13 @@ def build(target: str, jobs: int = 16, timeout: int = 1800) -> subprocess.Comple
     """
     if kind(target) == "python":
         if interpreter(target).exists():
+            # Reinstall the drivers even when there is nothing to build. They
+            # were installed only when the environment was first created, so a
+            # tree that already existed kept whatever driver it was given and a
+            # fresh clone got the current one. Two machines then run different
+            # code from the same commit, which is the failure this project's
+            # whole pinning discipline exists to prevent.
+            install_driver(target)
             return subprocess.CompletedProcess(["(no build)"], 0, "", "")
         venv = tree(target) / TARGETS[target].get("venv", ".venv")
         made = subprocess.run([sys.executable, "-m", "venv", str(venv)],

@@ -12,6 +12,7 @@ Exit codes are contractual:
 from __future__ import annotations
 
 import argparse
+import subprocess
 import sys
 
 from ..util import jsonl
@@ -546,6 +547,29 @@ def cmd_matrix(args) -> int:
     return 0
 
 
+# Which way each mutation class moves the set of inputs the implementation
+# accepts. This is a table rather than a comparison against one class name
+# because getting it wrong is invisible: a mutant filed in the wrong direction
+# is reported with its survival meaning inverted, and nothing downstream can
+# tell. An unknown class is refused for the same reason.
+_DIRECTION_BY_CLASS = {
+    "neutralize_predicate": "permissive",   # the guard is gone
+    "wrong_constant": "permissive",         # the guard is present and too loose
+    "wrong_operator": "permissive",         # the guard is present and admits one form too many
+    "strengthen_predicate": "strict",       # the guard is present and refuses what the standard permits
+}
+
+
+def _direction(cls: str) -> str:
+    try:
+        return _DIRECTION_BY_CLASS[cls]
+    except KeyError:
+        raise SystemExit(
+            f"cupel: mutation class {cls!r} has no declared direction. Add it to "
+            "_DIRECTION_BY_CLASS; defaulting would report its survival as meaning "
+            "the opposite of what it means.")
+
+
 def cmd_measure(args) -> int:
     """Run every mutation for a target and persist the verdicts.
 
@@ -563,6 +587,24 @@ def cmd_measure(args) -> int:
     if not tree.exists():
         print(f"cupel: {tree} not present; clone the pinned target first", file=sys.stderr)
         return 1
+
+    # One measurement per substrate at a time, enforced rather than remembered.
+    # This command mutates files in the vendored tree and restores them after
+    # each verdict, so two runs sharing a tree interleave each other's mutations
+    # and every verdict either produces is a measurement of the other one's
+    # edits. Observed: a second run read the first run's applied mutant as a
+    # failing baseline. The baseline gate caught it and no verdict was written,
+    # which is the gate working, but a gate that fires after the fact is a worse
+    # answer than a lock that makes the state unreachable.
+    import fcntl
+    lockpath = tree.parent / f".{target}.measure.lock"
+    lockfile = open(lockpath, "w")
+    try:
+        fcntl.flock(lockfile, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print(f"cupel: another measurement holds {lockpath}. Two runs sharing a "
+              f"tree measure each other, so this one refuses.", file=sys.stderr)
+        return 2
 
     entries = lockmod.load()
     releases = _release_ids(args)
@@ -594,6 +636,24 @@ def cmd_measure(args) -> int:
         # selfcheck afterwards.
         print(f"cupel: {len(bad)} of {len(muts)} anchors drifted; refusing to "
               f"measure against a moved target", file=sys.stderr)
+        # Drift has two causes and they need different fixes. Upstream moved,
+        # which means the pin and the records need revisiting. Or a previous
+        # run of this command was interrupted before it could restore the tree:
+        # the restore sits in a `finally`, which a kill signal does not honour.
+        # Saying which costs one subprocess and saves a confused half hour.
+        dirty = subprocess.run(
+            ["git", "-C", str(tree), "diff", "--name-only"],
+            capture_output=True, text=True).stdout.split()
+        if dirty:
+            print(f"\n  {len(dirty)} tracked file(s) in {tree} are modified: "
+                  f"{', '.join(dirty[:4])}", file=sys.stderr)
+            print("  That is this command's own mutation left behind by an "
+                  "interrupted run,\n  not upstream drift. Restore with:\n"
+                  f"    git -C {tree} checkout -- .", file=sys.stderr)
+        else:
+            print(f"\n  {tree} has no local modifications, so the pin has "
+                  "moved under the records.\n  Re-locate the anchors against "
+                  "the new upstream state.", file=sys.stderr)
         return 2
     muts = [m for m in muts if not drift[m.mutation_id]]
 
@@ -620,7 +680,8 @@ def cmd_measure(args) -> int:
         if c.get("dir") in dirs and c.get("release") in releases:
             replay_scope[c["release"]] = replay_scope.get(c["release"], 0) + c["n_cases"]
 
-    print(f"  {'clause':34s} " + " ".join(f"{r:>13s}" for r in releases))
+    print(f"  {'clause':34s} {'direction':11s} {'class':12s} "
+          + " ".join(f"{r:>13s}" for r in releases))
     for m in sorted(muts, key=lambda m: not m.is_sentinel):
         originals = anchormod.apply(m, tree)
         try:
@@ -638,7 +699,14 @@ def cmd_measure(args) -> int:
                 run = native.run_acvp(target, rel)
                 verdicts[rel] = "SURVIVED" if run.passed else "KILLED"
                 scope[rel] = run.returncode
-            print(f"  {m.clause_id:34s} " + " ".join(f"{verdicts[r]:>13s}" for r in releases))
+            # The class is printed as well as the direction. A clause can
+            # carry several mutations in one direction, and two rows reading
+            # `z-inf-norm permissive` tell a reader nothing about which is the
+            # neutralisation and which the wrong constant.
+            arrow = _direction(m.cls)
+            label = m.cls.replace("_predicate", "")
+            print(f"  {m.clause_id:34s} {arrow:11s} {label:12s} "
+                  + " ".join(f"{verdicts[r]:>13s}" for r in releases))
             for rel, v in verdicts.items():
                 rows.append({
                     "schema": "verdict/1", "clause_id": m.clause_id, "target": target,
@@ -650,6 +718,21 @@ def cmd_measure(args) -> int:
                     # and "we replayed all 1260 cases" is unverifiable prose.
                     "n_cases_replayed": replay_scope.get(rel, 0),
                     "harness_returncode": scope[rel],
+                    # Which way the mutant moves the accepted set, because
+                    # SURVIVED means opposite things either way. Permissive: the
+                    # mutant accepts more than the standard, so surviving means
+                    # no case exercises the difference and the suite cannot
+                    # detect a check that is absent or too weak. Strict: the
+                    # mutant accepts less, so surviving means no valid case sits
+                    # near the boundary and the suite cannot detect a check that
+                    # is too strong. A reader who sees only the verdict would
+                    # take the second for the first.
+                    #
+                    # Named for the direction rather than for the edit, because
+                    # neutralising a guard and mis-stating its constant are the
+                    # same direction and differ only in degree; `class` is where
+                    # that difference is recorded.
+                    "direction": _direction(m.cls),
                     "exercised": {"verdict": v, "kill_mode": m.kill_mode},
                 })
             if m.is_sentinel:
@@ -857,6 +940,154 @@ def cmd_boundary(args) -> int:
     return 0
 
 
+def cmd_percase(args) -> int:
+    """Which cases each mutant flips, rather than whether the run broke.
+
+    `measure` records a binary per (clause, release). That is enough to say a
+    mutant died and not enough for a reader to check why, and the backstop
+    account behind this project's ABSENT/COVERED asymmetry is exactly a claim
+    about which cases do the killing. This records them.
+
+    It also enforces `positive_vectors_must_pass`, which was parsed into
+    `Mutation` and read by nothing: a flip in the direction the record forbids
+    makes the mutant MALFORMED_MUTANT and not KILLED, however loudly the harness
+    failed.
+    """
+    import fcntl
+
+    from ..mutate import anchor as anchormod
+    from ..runner import percase as pc
+    from ..targets import native
+
+    target = args.target
+    tree = native.tree(target)
+    if not tree.exists():
+        print(f"cupel: {tree} not present; clone the pinned target first", file=sys.stderr)
+        return 1
+    if native.kind(target) != "python":
+        print(f"cupel: per-case measurement is wired for python-kind targets only. "
+              f"{target} needs its BINARIES map filled in first.", file=sys.stderr)
+        return 1
+
+    # The same lock `measure` takes, for the same reason: this applies and
+    # restores mutations in the vendored tree.
+    lockpath = tree.parent / f".{target}.measure.lock"
+    lockfile = open(lockpath, "w")
+    try:
+        fcntl.flock(lockfile, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print(f"cupel: another run holds {lockpath}.", file=sys.stderr)
+        return 2
+
+    muts = [m for m in anchormod.load_for(target) if m.cls != "dual_producer"]
+    drifted = [m.mutation_id for m in muts if anchormod.check(m, tree)]
+    if drifted:
+        print(f"cupel: {len(drifted)} anchor(s) drifted: {drifted}", file=sys.stderr)
+        return 2
+
+    entries = lockmod.load()
+    rows = []
+    for release_id in _release_ids(args):
+        native.build(target)
+        native.export_corpus(target, release_id, entries)
+        before = pc.run_sigver_for(target)
+        n_wrong = sum(1 for c in before if not c.correct)
+        print(f"\n  {release_id}: baseline {len(before)} verification cases, "
+              f"{n_wrong} disagreeing with their expected result")
+        if n_wrong:
+            print("  cupel: the baseline does not reproduce the expected results, so "
+                  "no flip\n  measured against it means anything.", file=sys.stderr)
+            return 4
+
+        for m in muts:
+            direction = _direction(m.cls)
+            originals = anchormod.apply(m, tree)
+            try:
+                after = pc.run_sigver_for(target)
+            finally:
+                anchormod.restore(originals, tree)
+            rep = pc.compare(before, after, direction)
+            print(f"    {m.clause_id:34s} {direction:11s} {rep.verdict:17s} "
+                  f"{len(rep.kill_witnesses):>4d} kill, "
+                  f"{len(rep.voiding_witnesses):>4d} voiding")
+            for w in rep.kill_witnesses[:3]:
+                print(f"        killed by tcId {w['tc_id']} {w['param_set']}: "
+                      f"{w['reason']}")
+            rows.append({
+                "schema": "percase/1", "clause_id": m.clause_id,
+                "mutation_id": m.mutation_id, "target": target,
+                "release": release_id, "class": m.cls,
+                "positive_vectors_must_pass": m.positive_must_pass,
+                **rep.as_record(),
+            })
+
+    lockmod.save(entries)
+    if not rows:
+        print("cupel: no mutations to measure", file=sys.stderr)
+        return 3
+    malformed = [r for r in rows if r["verdict"] == "MALFORMED_MUTANT"]
+    print()
+    print("  " + Rate(len(malformed), len(rows),
+                      "mutant runs voided by a flip in the forbidden direction").render())
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    jsonl.write(RESULTS / "percase.jsonl", rows)
+    print(f"\nwrote results/percase.jsonl ({len(rows)} rows)")
+    return 4 if malformed else 0
+
+
+def cmd_forms(args) -> int:
+    """Decompose each violation into the sub-forms a mis-stated guard separates.
+
+    The matrix says a clause is violated. A guard usually has more than one way
+    to fail, and a mutant that mis-states rather than omits it stops rejecting
+    only one of them. This says which forms the corpus contains, so a prediction
+    about such a mutant rests on the corpus rather than on an expectation.
+    """
+    import json
+
+    from ..analysis import forms as fm
+
+    entries = lockmod.load()
+    rows = []
+    for release_id in _release_ids(args):
+        for vd in pinsmod.vector_dirs():
+            if vd.algorithm != "ML-DSA":
+                continue
+            doc = json.loads(lockmod.ensure(
+                release_id, pinsmod.vector_path(vd.dir, pinsmod.REASON_FILE),
+                entries).decode("utf-8-sig"))
+            for group in doc.get("testGroups", []):
+                for case in group.get("tests", []):
+                    rows += fm.hint_ordering_forms(case, group, release_id, vd.dir)
+    lockmod.save(entries)
+
+    if not rows:
+        print("cupel: no case violates a clause this decomposition covers",
+              file=sys.stderr)
+        return 3
+
+    summary = fm.summarise(rows)
+    print(f"  {'release':12s} {'clause':34s} {'form':18s} "
+          f"{'carrying':>9s} {'of':>5s}")
+    for s in summary:
+        print(f"  {s['release']:12s} {s['clause_id']:34s} {s['form']:18s} "
+              f"{s['n_carrying_form']:9d} {s['n_violating_cases']:5d}")
+    absent = [s for s in summary if s["form_absent"]]
+    print()
+    print(count("  forms no violating case carries", len(absent)))
+    for s in absent:
+        print(f"      {s['release']} {s['clause_id']}: {s['form']}")
+    print("  A form nothing carries is one a guard could stop rejecting without")
+    print("  any case noticing, unless a later check refuses it anyway. The")
+    print("  mutation decides that; this only says where to spend one.")
+
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    jsonl.write(RESULTS / "violation_forms.jsonl", summary)
+    print(f"\nwrote results/violation_forms.jsonl ({len(summary)} rows "
+          f"over {len(rows)} violating cases)")
+    return 0
+
+
 def cmd_divergence(args) -> int:
     """Compare the published producer source against the vectors it should produce."""
     import json
@@ -1029,6 +1260,15 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("boundary", parents=[common],
                        help="how close valid cases come to each clause boundary")
     p.set_defaults(func=cmd_boundary)
+
+    p = sub.add_parser("forms", parents=[common],
+                       help="which sub-forms of a violation the corpus contains")
+    p.set_defaults(func=cmd_forms)
+
+    p = sub.add_parser("percase", parents=[common],
+                       help="which cases each mutant flips, and in which direction")
+    p.add_argument("--target", required=True, help="a python-kind target name")
+    p.set_defaults(func=cmd_percase)
 
     p = sub.add_parser("divergence",
                        help="compare the producer source against the vectors it should produce")

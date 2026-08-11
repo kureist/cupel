@@ -1,11 +1,13 @@
 {"control_id":"PC-1","note":"0 of 639 valid cases violate something","passed":true,"schema":"control/1","skipped":false,"title":"no valid case violates any clause"}
 {"control_id":"PC-3","note":"pre-fix ABSENT, post-fix COVERED","passed":true,"schema":"control/1","skipped":false,"title":"ground-truth replay of ACVP-Server #460"}
-{"control_id":"MUT-1","note":"0 of 10 anchors drifted","passed":true,"schema":"control/1","skipped":false,"title":"every mutation anchor matches its pinned source"}
+{"control_id":"MUT-1","note":"0 of 14 anchors drifted","passed":true,"schema":"control/1","skipped":false,"title":"every mutation anchor matches its pinned source"}
 {"control_id":"MUT-5","note":"0 of 7 sentinel runs survived","passed":true,"schema":"control/1","skipped":false,"title":"every declared sentinel was killed"}
 {"control_id":"WIT-1","note":"0 of 247 witnesses disagree with their own record","passed":true,"schema":"control/1","skipped":false,"title":"every witness violates exactly the clause it claims"}
 {"control_id":"WIT-2","note":"3 witness file(s) declared, 2 of them hand-recorded rather than regenerable; every recorded row joins to a constructed candidate","passed":true,"schema":"control/1","skipped":false,"title":"every witness file declares how it was produced"}
 {"control_id":"MAN-1","note":"3 function(s) compared, 0 disagree","passed":true,"schema":"control/1","skipped":false,"title":"the generator's enums implement the mandated taxonomy"}
 {"control_id":"ID-1","note":"18 distinct ids in use, 0 not registered","passed":true,"schema":"control/1","skipped":false,"title":"every clause id in use is a registered id"}
-{"control_id":"PRED-1","note":"9 predictions checked, 0 failed without an outcome field acknowledging it","passed":true,"schema":"control/1","skipped":false,"title":"every registered prediction matches its recorded verdict"}
+{"control_id":"PRED-1","note":"13 predictions checked, 0 failed without an outcome field acknowledging it","passed":true,"schema":"control/1","skipped":false,"title":"every registered prediction matches its recorded verdict"}
+{"control_id":"MUT-6","note":"13 records checked","passed":true,"schema":"control/1","skipped":false,"title":"every mutation's declared postcondition matches its direction"}
+{"control_id":"BND-1","note":"6 clause-release pairs joined, 0 disagreeing","passed":true,"schema":"control/1","skipped":false,"title":"the boundary census agrees with the strengthening verdicts"}
 {"control_id":"NA-1","note":"Rate and mean distinguish undefined from zero","passed":true,"schema":"control/1","skipped":false,"title":"an empty aggregation prints NA rather than 0"}
 {"control_id":"BAT-1","note":"batteries cover ['ML-DSA', 'ML-KEM', 'SLH-DSA']","passed":true,"schema":"control/1","skipped":false,"title":"every algorithm measured has a battery registered"}

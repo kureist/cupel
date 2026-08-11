@@ -659,8 +659,23 @@ def section_verdicts() -> dict:
                     and w["pristine_verdict"] != w["mutant_verdict"]):
                 witnessed.add(w["clause_id"])
 
+    # Split on direction before anything else. "SURVIVED" names opposite facts
+    # in the two directions, and a clause can now carry a record in each: pooling
+    # them would let a killed strengthening mutant turn a surviving clause's set
+    # into {KILLED, SURVIVED} and drop a headline survivor out of the count.
+    # This section reports the permissive direction, which is what "exercised"
+    # has always meant here; the strict direction is reported below on its own
+    # terms.
+    # Every permissive class pools safely into one "exercised" answer, and the
+    # reason is worth stating rather than rediscovering. A mutant that mis-states
+    # a guard accepts a subset of what deleting the guard accepts, so any case
+    # that kills the weaker mutant kills the stronger one too. The classes can
+    # therefore never disagree in the direction that would matter.
+    permissive = [r for r in rows if r.get("direction", "permissive") == "permissive"]
+    strict = [r for r in rows if r.get("direction") == "strict"]
+
     by_release: dict[str, dict[str, set]] = {}
-    for r in rows:
+    for r in permissive:
         v = r.get("exercised", {}).get("verdict", "UNKNOWN")
         by_release.setdefault(r["release"], {}).setdefault(r["clause_id"], set()).add(v)
 
@@ -684,14 +699,68 @@ def section_verdicts() -> dict:
     # across releases. Unioning is the aggregation this section's docstring
     # forbids: a clause that survives at one release and dies at another is not
     # a survivor of the corpus, it is a survivor of that release.
+    # The lineage rule, which README has stated as the intent since the first
+    # release and nothing enforced. A clause counts as unexercised only if it
+    # survives across substrates spanning at least two distinct code lineages;
+    # mlkem-native and mldsa-native share one, so until a second existed every
+    # survival rested on a single reading of the standard.
+    lineage_of = {name: spec.get("lineage", "?")
+                  for name, spec in _toml(DATA / "pins.toml").get("targets", {}).items()}
+    by_clause_lineage: dict[str, set] = {}
+    for r in rows:
+        if r.get("direction", "permissive") != "permissive":
+            continue
+        by_clause_lineage.setdefault(r["clause_id"], set()).add(
+            lineage_of.get(r.get("target", ""), "?"))
+
     newest = max(by_release)
     surv_newest = {c for c, vs in by_release[newest].items() if vs <= {"SURVIVED"}}
     print()
     print("  " + Rate(len(surv_newest & witnessed), len(surv_newest),
                       f"survivors at {newest} carrying a constructed witness").render())
+
+    two_lineage = {c for c in surv_newest if len(by_clause_lineage.get(c, set())) >= 2}
+    print("  " + Rate(len(two_lineage), len(surv_newest),
+                      "survivors measured across two distinct lineages").render())
+    for c in sorted(surv_newest):
+        lin = sorted(by_clause_lineage.get(c, set()))
+        mark = "two lineages" if len(lin) >= 2 else "SINGLE LINEAGE"
+        print(f"      {c}  {mark}: {', '.join(lin)}")
+    if len(two_lineage) < len(surv_newest):
+        print("  A single-lineage survival is evidence about one reading of the")
+        print("  standard. Read those accordingly.")
+
+    # The second oracle direction, reported on its own terms and never folded
+    # into the count above. A mutant in the strict direction leaves the check
+    # present and makes it refuse more than the standard permits, so surviving
+    # means no valid case sits near enough to that boundary to be refused, and
+    # the suite cannot detect an implementation that is wrongly strict there.
+    str_release: dict[str, dict[str, set]] = {}
+    for r in strict:
+        v = r.get("exercised", {}).get("verdict", "UNKNOWN")
+        str_release.setdefault(r["release"], {}).setdefault(r["clause_id"], set()).add(v)
+    n_over_strict = None
+    if str_release:
+        print()
+        newest_s = max(str_release)
+        per = str_release[newest_s]
+        undetectable = sorted(c for c, vs in per.items() if vs <= {"SURVIVED"})
+        print(f"  strict direction at {newest_s}")
+        print("    " + Rate(len(undetectable), len(per),
+                            "clauses where over-strictness is undetectable").render())
+        for c in sorted(per):
+            verdicts = str_release[newest_s][c]
+            reading = ("no valid case near the boundary" if verdicts <= {"SURVIVED"}
+                       else "a valid case would be refused")
+            print(f"      {c}: {'/'.join(sorted(verdicts))}  ({reading})")
+        n_over_strict = len(undetectable)
+
     return {"defined": True, "per_release": per_release, "newest": newest,
             "n_survivors": len(surv_newest),
-            "n_witnessed": len(surv_newest & witnessed)}
+            "n_witnessed": len(surv_newest & witnessed),
+            "n_two_lineage": len(two_lineage),
+            "n_over_strict_undetectable": n_over_strict,
+            "lineages_by_clause": {c: sorted(v) for c, v in by_clause_lineage.items()}}
 
 
 def section_misattribution() -> dict:

@@ -1,0 +1,52 @@
+schema = "mutation/1"
+mutation_id = "py-acvp-pqc:fips204.alg21.hint-ordering:wrong-operator"
+clause_id = "fips204.alg21.hint-ordering"
+target = "py-acvp-pqc"
+target_commit = "1c859956c0217b04fa5ae76e338e5570aba622c5"
+state = "located"
+class = "wrong_operator"
+intent = "Relax the hint ordering comparison from strict to non-strict, so a repeated index is accepted and a decreasing one is still refused. This is the shipped shape of the RustCrypto advisory, and it is the smallest edit that separates the two ways an ordering constraint can fail."
+kill_mode = "whole_corpus"
+located_by = "read fips204.py hint_bit_unpack; one comparison rejects both repeats and decreases, and one character separates them"
+
+# `>=` becomes `>`. A decreasing index is still refused. A repeated index, which
+# encodes one fewer hint position than the tally declares, is now accepted.
+[[edit]]
+path = "fips204.py"
+anchor = """
+                    if y[idx - 1] >= y[idx]:
+"""
+replacement = """
+                    if y[idx - 1] > y[idx]:
+"""
+occurrences = 1
+
+[postcondition]
+positive_vectors_must_pass = true
+prediction = """
+SURVIVES at all three pins, and for two different reasons that the run should
+be able to tell apart.
+
+At r2026-07-31 the corpus does not contain the distinguishing form at all.
+results/violation_forms.jsonl records 16 cases violating this clause and 0 of
+them carrying a repeated index, so the mutant and the pristine implementation
+agree on every case that exists.
+
+At r2026-07-24 and r2026-07-28 the form is present, in exactly one case:
+ML-DSA-sigVer tcId 84 at ML-DSA-87. It survives there anyway, because a repeated
+index drops one hint position, so the recovered w1 differs from the signer's and
+the commitment comparison refuses the signature without the ordering guard being
+consulted. That backstop is the same one behind every other survival in this
+project, and this is the cleanest case of it: the corpus holds a case of exactly
+the right shape and still cannot detect the fault.
+
+Note what that one case is, because it weakens any claim built on it. It is
+labelled "modified signature - z", not "modified signature - hint", so the
+repeated index is a byproduct of a perturbation aimed elsewhere, and it is gone
+at the newest pin. Whatever distinguishing power the corpus had here was
+incidental and did not survive one week of upstream change.
+
+If this is KILLED at either older pin, the backstop account is wrong and the
+ABSENT/COVERED asymmetry needs re-examining, not patching. Registered before the
+run.
+"""

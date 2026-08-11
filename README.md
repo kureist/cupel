@@ -28,8 +28,9 @@ is reachable from the public API, read from the exported symbol table and public
 ## Status
 
 The corpus census, the violation matrix, the mutation spine, the witness constructions and the
-three clause derivations all run and write committed results. What is not built: the `reachable`
-column, the second implementation lineage described below, and a FIPS 205 clause source.
+three clause derivations all run and write committed results, on two implementation lineages. What
+is not built: the `reachable` column, a FIPS 205 clause source, and the ML-KEM half of the second
+lineage, whose substrate performs no input validation to measure.
 `bin/regen.py` prints `NA` for everything not yet measured and refuses to print a headline until
 its preconditions hold. That is the intended behaviour and not a gap.
 
@@ -66,13 +67,17 @@ it. Editing it would have destroyed the only property that made it a prediction.
 A clause counts as exercised if it is killed in **any** substrate, which maximises the numerator
 and so minimises the claimed gap.
 
-The intended converse rule is that a clause counts as unexercised only if it survives across
-substrates spanning at least two distinct code lineages, since OpenSSL's ML-KEM is a port of
-BoringSSL's and counting those as independent would be wrong. **That rule is not implemented.**
-Only one substrate family is wired up today, pq-code-package's mlkem-native and mldsa-native, so
-every survival currently rests on a single lineage and `bin/regen.py` applies no lineage test. Read
-the survivals accordingly, and treat this paragraph as a specification of what a second lineage
-must be made to satisfy rather than as a description of what runs.
+The converse rule is that a clause counts as unexercised only if it survives across substrates
+spanning at least two distinct code lineages, since OpenSSL's ML-KEM is a port of BoringSSL's and
+counting those as independent would be wrong. This is now enforced: `bin/regen.py` reads each
+target's `lineage` from `data/pins.toml`, and prints every survivor with the lineages it was
+measured on, marking the single-lineage ones as such.
+
+Two lineages are wired: pq-code-package's mlkem-native and mldsa-native, which share an origin and
+count as one, and py-acvp-pqc, which is independent. It covers ML-DSA only, so the ML-DSA
+survivals are two-lineage and the ML-KEM ones are not. `data/clauses/overlay/substrate_limits.toml`
+records which clauses the second lineage cannot reach and why, since a task closed with nothing
+written is indistinguishable from one that succeeded.
 
 ## Discipline
 
@@ -147,14 +152,26 @@ python -m cupel witness                                     # witness/direct.jso
 python -m cupel divergence                                  # results/divergence*.jsonl, z_margins.jsonl
 python -m cupel diff --from r2026-07-24 --to r2026-07-28    # results/diff_*.jsonl
 python -m cupel diff --from r2026-07-28 --to r2026-07-31
+python -m cupel boundary --release all                       # results/boundary_margins.jsonl
+python -m cupel forms --release all                         # results/violation_forms.jsonl
 python -m cupel measure --target mldsa-native --release r2026-07-31   # results/verdicts.jsonl
 python -m cupel measure --target mlkem-native --release all
+python -m cupel measure --target py-acvp-pqc --release all
+python -m cupel percase --target py-acvp-pqc --release all  # results/percase.jsonl
 ```
 
-`clauses sites` and both `measure` commands need the vendored substrates, and
-`measure` additionally needs `make` and a C compiler; it builds each target once
-per mutation and replays the corpus, so budget ten to twenty minutes per arm.
-Everything else runs from the cache alone.
+The `--release all` on `boundary` and `forms` is load bearing and not a
+convenience. Both default to the newest pin, control BND-1 joins their output to
+the mutation verdicts per release, and a file built from one pin makes BND-1
+check one third of the pairs and report success. The committed
+`boundary_margins.jsonl` was built that way once and did not reproduce.
+
+`clauses sites` and every `measure` command need the vendored substrates. The two
+C arms additionally need `make` and a compiler; they build each target once per
+mutation and replay the corpus, so budget ten to twenty minutes per arm. The
+python arm needs no compiler and creates its own virtual environment on first
+use, but replays in Python, so budget about the same. `percase` replays once more
+per mutation. Everything else runs from the cache alone.
 
 Two things worth knowing. `bin/*.py` run under a bare interpreter with no
 install, since they put `src/` on the path themselves; the `pip install` above is

@@ -1,0 +1,83 @@
+# Why a clause stays unmeasured after a second lineage was added.
+#
+# The Cycle 2 plan expected py-acvp-pqc to unlock five clauses that sit at
+# reconciliation cell 1, specified only, whose witness candidates are all
+# recorded NOT_REPRESENTABLE against the C targets. The reasoning was that a
+# Python implementation takes byte strings where a C one takes fixed-size
+# buffers, so a wrong-length key becomes an ordinary input rather than an
+# impossible one.
+#
+# That reasoning was about the wrong half of the problem. Representability is
+# necessary and not sufficient: a mutation needs a check to remove, and a clause
+# whose check the implementation never performs cannot be measured on it however
+# freely the input can be expressed. Four of the five fail on the first count
+# and the fifth on the second.
+#
+# This file exists so the failure is committed rather than remembered. The plan
+# says do not let it fail quietly, and a task closed with nothing written is
+# exactly quiet.
+#
+# Read alongside data/clauses/overlay/derivation_limits.toml, which records the
+# same kind of thing for a derivation rather than for a substrate.
+
+[[limit]]
+id = "SUB-01"
+substrate = "py-acvp-pqc"
+clause_ids = [
+  "fips203.s7.2.ek-length",
+  "fips203.s7.3.ct-length",
+  "fips203.s7.3.dk-length",
+  "fips203.dk-embedded-ek-modulus",
+]
+severity = "blocking"
+title = "The substrate's ML-KEM half performs no input validation to remove"
+evidence = """
+fips203.py implements the `_internal` functions only. There is no ML-KEM.Encaps
+or ML-KEM.Decaps wrapper, and so no FIPS 203 Section 7.2 encapsulation key check
+and no Section 7.3 decapsulation key check anywhere in the file. The four clauses
+above name conditions those wrappers are required to enforce.
+
+The arm is also not wired for ML-KEM: TARGETS["py-acvp-pqc"]["dirs"] lists three
+ML-DSA directories and no ML-KEM one, because the replay driver drives
+test_mldsa only.
+"""
+consequence = """
+These four clauses remain measured on one lineage. Any survival among them is
+evidence about one reading of the standard, and bin/regen.py now says so per
+clause rather than leaving a reader to assume otherwise.
+
+Two routes out, neither taken here. A third substrate that implements the
+Section 7.2 and 7.3 checks, or a key-check driver written against this
+substrate's primitives, which would make cupel the author of the code under test
+and is therefore not a second lineage at all. The second route is cheaper and
+worth less; prefer the first.
+"""
+
+[[limit]]
+id = "SUB-02"
+substrate = "py-acvp-pqc"
+clause_ids = ["fips204.s3.6.2.sig-length"]
+severity = "blocking"
+title = "The signature length is never checked, only relied upon"
+evidence = """
+fips204.py sig_decode slices the signature at computed offsets and performs no
+length comparison. A short signature yields short slices, and the failure
+surfaces later and incidentally: hint_bit_unpack indexes past the end of its
+argument, or bit_unpack reads a truncated chunk.
+
+So the clause is representable on this substrate, unlike SUB-01, and still has
+no separable check to neutralise. Removing a guard that does not exist is not a
+mutation, and a mutant that manufactured the guard first would be measuring code
+cupel wrote.
+"""
+consequence = """
+The clause identifier is also wrong and is being corrected separately: the
+signature length requirement is FIPS 204 Section 3.6.2, not a step of
+Algorithm 8. Fixing the identifier does not make it measurable here.
+
+Note what this does say. An implementation can pass the entire mandated ML-DSA
+verification set while treating the signature length as an assumption rather
+than a check. That is an observation about this substrate, established by
+reading it, and it is not a coverage measurement; the paper must not present it
+as one.
+"""

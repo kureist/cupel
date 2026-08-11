@@ -1,0 +1,44 @@
+schema = "mutation/1"
+mutation_id = "py-acvp-pqc:fips204.alg08.z-inf-norm:wrong-constant"
+clause_id = "fips204.alg08.z-inf-norm"
+target = "py-acvp-pqc"
+target_commit = "1c859956c0217b04fa5ae76e338e5570aba622c5"
+state = "located"
+class = "wrong_constant"
+intent = "Keep the norm check and state its bound wrongly. Every mutation so far removes a guard, so a killed verdict licenses only the claim that total omission is detected. This asks the narrower question a reviewer asked twice: can the mandated set tell a verifier that omits the bound from one that enforces gamma1 in place of gamma1 - beta, which is the fault shape of the verified library the paper cites."
+kill_mode = "whole_corpus"
+located_by = "read fips204.py verify_internal; the accept expression carries the bound and the commitment comparison together, so replacing the constant leaves the commitment check live"
+
+# The guard stays, the comparison stays, and only the constant moves. The
+# commitment comparison in the same expression is untouched, which is the point:
+# this is a verifier that checks the norm and checks it against the wrong number.
+[[edit]]
+path = "fips204.py"
+anchor = """
+        return z_norm < self.gam1 - self.beta and ct == ctp
+"""
+replacement = """
+        return z_norm < self.gam1 and ct == ctp
+"""
+occurrences = 1
+
+[postcondition]
+positive_vectors_must_pass = true
+prediction = """
+SURVIVES at all three pins. results/z_margins.jsonl records n_violating = 0 in
+all nine (release, parameter set) rows, so no case in the scored population
+reaches gamma1 - beta at all, and the band between gamma1 - beta and gamma1 is
+the only region where this mutant and the pristine verifier disagree.
+
+Say plainly what this run is and is not. The survival is entailed by the
+neutralising mutant on the same clause: that one accepts every input this one
+accepts and more, and it survives at all three pins. So this confirms the wider
+claim operationally rather than establishing an independent fact, and the paper
+must not present it as a second finding. Its value is that "omits the bound" and
+"states the bound wrongly" are different sentences about a verifier, and only one
+of them was measured before.
+
+If this is KILLED while the neutralising mutant survives, the two verdicts
+contradict each other and neither is usable until the contradiction is resolved.
+Registered before the run.
+"""

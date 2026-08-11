@@ -41,10 +41,26 @@ fetched_utc = "2026-08-10T10:00:44Z"
 [[entry]]
 release     = "r2026-07-24"
 commit      = "c924096a71e5d050742e31efa6846d1e2d6fb3bd"
+path        = "gen-val/json-files/ML-DSA-keyGen-FIPS204/expectedResults.json"
+sha256      = "sha256:361f47ca19d592adcc66ff2cb591686ad785fea157b295648738bed6921a68df"
+bytes       = 873632
+fetched_utc = "2026-08-11T02:25:30Z"
+
+[[entry]]
+release     = "r2026-07-24"
+commit      = "c924096a71e5d050742e31efa6846d1e2d6fb3bd"
 path        = "gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json"
 sha256      = "sha256:e67ee6540d40e11506c3c4e3b1f79fc1cefcd49820db99fc61f87cc8ba463baf"
 bytes       = 882437
 fetched_utc = "2026-08-10T03:06:13Z"
+
+[[entry]]
+release     = "r2026-07-24"
+commit      = "c924096a71e5d050742e31efa6846d1e2d6fb3bd"
+path        = "gen-val/json-files/ML-DSA-keyGen-FIPS204/prompt.json"
+sha256      = "sha256:43e81ad820e495dbcad086fe27c1008393a8c32100bbbff77c558c3f06dcefef"
+bytes       = 10062
+fetched_utc = "2026-08-11T02:25:30Z"
 
 [[entry]]
 release     = "r2026-07-24"
@@ -57,6 +73,14 @@ fetched_utc = "2026-08-10T03:06:19Z"
 [[entry]]
 release     = "r2026-07-24"
 commit      = "c924096a71e5d050742e31efa6846d1e2d6fb3bd"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204/expectedResults.json"
+sha256      = "sha256:228d011bbe274aeb93e22eea1e0d57b78f43795cf6a64fb5ef1e626485a0bedb"
+bytes       = 2511972
+fetched_utc = "2026-08-11T02:25:46Z"
+
+[[entry]]
+release     = "r2026-07-24"
+commit      = "c924096a71e5d050742e31efa6846d1e2d6fb3bd"
 path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204/internalProjection.json"
 sha256      = "sha256:72dcaf5f69853ca267ccd16af9cb40949786aca0fcfbf05d1ebeba132b93af22"
 bytes       = 8971659
@@ -65,10 +89,34 @@ fetched_utc = "2026-08-10T03:06:15Z"
 [[entry]]
 release     = "r2026-07-24"
 commit      = "c924096a71e5d050742e31efa6846d1e2d6fb3bd"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204/prompt.json"
+sha256      = "sha256:447749d72817b211160d243311ce32302f3023e59c355b0f70be2bd3e9e7830d"
+bytes       = 5044293
+fetched_utc = "2026-08-11T02:25:45Z"
+
+[[entry]]
+release     = "r2026-07-24"
+commit      = "c924096a71e5d050742e31efa6846d1e2d6fb3bd"
+path        = "gen-val/json-files/ML-DSA-sigVer-FIPS204/expectedResults.json"
+sha256      = "sha256:99c5b82abf37bdf6f7bd11c6976e4d8007d70f9953dc13566232404647865bb8"
+bytes       = 13956
+fetched_utc = "2026-08-11T02:25:47Z"
+
+[[entry]]
+release     = "r2026-07-24"
+commit      = "c924096a71e5d050742e31efa6846d1e2d6fb3bd"
 path        = "gen-val/json-files/ML-DSA-sigVer-FIPS204/internalProjection.json"
 sha256      = "sha256:a41362abd3391b4858cf5d04556b6662881b0ac90eebf886c5c7271b0baf69d5"
 bytes       = 4498843
 fetched_utc = "2026-08-10T03:06:21Z"
+
+[[entry]]
+release     = "r2026-07-24"
+commit      = "c924096a71e5d050742e31efa6846d1e2d6fb3bd"
+path        = "gen-val/json-files/ML-DSA-sigVer-FIPS204/prompt.json"
+sha256      = "sha256:aeba1135e5dbda1681369cc7a7598c3d53e492d1c9881098556ba4dbe067b376"
+bytes       = 3091612
+fetched_utc = "2026-08-11T02:25:47Z"
 
 [[entry]]
 release     = "r2026-07-24"
@@ -193,10 +241,26 @@ fetched_utc = "2026-08-10T14:30:09Z"
 [[entry]]
 release     = "r2026-07-28"
 commit      = "ad33b3d9504491767f1aa76382464f3b3fa2359e"
+path        = "gen-val/json-files/ML-DSA-keyGen-FIPS204/expectedResults.json"
+sha256      = "sha256:361f47ca19d592adcc66ff2cb591686ad785fea157b295648738bed6921a68df"
+bytes       = 873632
+fetched_utc = "2026-08-11T02:26:21Z"
+
+[[entry]]
+release     = "r2026-07-28"
+commit      = "ad33b3d9504491767f1aa76382464f3b3fa2359e"
 path        = "gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json"
 sha256      = "sha256:e67ee6540d40e11506c3c4e3b1f79fc1cefcd49820db99fc61f87cc8ba463baf"
 bytes       = 882437
 fetched_utc = "2026-08-10T03:06:38Z"
+
+[[entry]]
+release     = "r2026-07-28"
+commit      = "ad33b3d9504491767f1aa76382464f3b3fa2359e"
+path        = "gen-val/json-files/ML-DSA-keyGen-FIPS204/prompt.json"
+sha256      = "sha256:43e81ad820e495dbcad086fe27c1008393a8c32100bbbff77c558c3f06dcefef"
+bytes       = 10062
+fetched_utc = "2026-08-11T02:26:20Z"
 
 [[entry]]
 release     = "r2026-07-28"
@@ -209,6 +273,14 @@ fetched_utc = "2026-08-10T03:06:44Z"
 [[entry]]
 release     = "r2026-07-28"
 commit      = "ad33b3d9504491767f1aa76382464f3b3fa2359e"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204/expectedResults.json"
+sha256      = "sha256:228d011bbe274aeb93e22eea1e0d57b78f43795cf6a64fb5ef1e626485a0bedb"
+bytes       = 2511972
+fetched_utc = "2026-08-11T02:26:23Z"
+
+[[entry]]
+release     = "r2026-07-28"
+commit      = "ad33b3d9504491767f1aa76382464f3b3fa2359e"
 path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204/internalProjection.json"
 sha256      = "sha256:72dcaf5f69853ca267ccd16af9cb40949786aca0fcfbf05d1ebeba132b93af22"
 bytes       = 8971659
@@ -217,10 +289,34 @@ fetched_utc = "2026-08-10T03:06:41Z"
 [[entry]]
 release     = "r2026-07-28"
 commit      = "ad33b3d9504491767f1aa76382464f3b3fa2359e"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204/prompt.json"
+sha256      = "sha256:447749d72817b211160d243311ce32302f3023e59c355b0f70be2bd3e9e7830d"
+bytes       = 5044293
+fetched_utc = "2026-08-11T02:26:22Z"
+
+[[entry]]
+release     = "r2026-07-28"
+commit      = "ad33b3d9504491767f1aa76382464f3b3fa2359e"
+path        = "gen-val/json-files/ML-DSA-sigVer-FIPS204/expectedResults.json"
+sha256      = "sha256:99c5b82abf37bdf6f7bd11c6976e4d8007d70f9953dc13566232404647865bb8"
+bytes       = 13956
+fetched_utc = "2026-08-11T02:26:25Z"
+
+[[entry]]
+release     = "r2026-07-28"
+commit      = "ad33b3d9504491767f1aa76382464f3b3fa2359e"
 path        = "gen-val/json-files/ML-DSA-sigVer-FIPS204/internalProjection.json"
 sha256      = "sha256:a41362abd3391b4858cf5d04556b6662881b0ac90eebf886c5c7271b0baf69d5"
 bytes       = 4498843
 fetched_utc = "2026-08-10T03:06:46Z"
+
+[[entry]]
+release     = "r2026-07-28"
+commit      = "ad33b3d9504491767f1aa76382464f3b3fa2359e"
+path        = "gen-val/json-files/ML-DSA-sigVer-FIPS204/prompt.json"
+sha256      = "sha256:aeba1135e5dbda1681369cc7a7598c3d53e492d1c9881098556ba4dbe067b376"
+bytes       = 3091612
+fetched_utc = "2026-08-11T02:26:25Z"
 
 [[entry]]
 release     = "r2026-07-28"

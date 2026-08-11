@@ -1,0 +1,28 @@
+schema = "mutation/1"
+mutation_id = "py-acvp-pqc:fips204.alg08.z-inf-norm:strengthen"
+clause_id = "fips204.alg08.z-inf-norm"
+target = "py-acvp-pqc"
+target_commit = "1c859956c0217b04fa5ae76e338e5570aba622c5"
+state = "located"
+class = "strengthen_predicate"
+intent = "Tighten the Algorithm 8 norm bound by one, so the verifier refuses signatures the standard permits."
+kill_mode = "accept_flip"
+located_by = "same return expression as the neutralising record, tightened rather than dropped"
+
+[[edit]]
+path = "fips204.py"
+anchor = """
+        return z_norm < self.gam1 - self.beta and ct == ctp
+"""
+replacement = """
+        return z_norm < self.gam1 - self.beta - 1 and ct == ctp
+"""
+occurrences = 1
+
+[postcondition]
+positive_vectors_must_pass = false
+prediction = """
+SURVIVES. results/boundary_margins.jsonl reports the closest any valid
+verification case comes to the bound as 22, 57 and 19 for the three parameter
+sets, so tightening by one refuses nothing. Registered before the run.
+"""

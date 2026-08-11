@@ -1,0 +1,35 @@
+schema = "mutation/1"
+mutation_id = "py-acvp-pqc:fips204.alg21.hint-decode:strengthen"
+clause_id = "fips204.alg21.hint-decode"
+target = "py-acvp-pqc"
+target_commit = "1c859956c0217b04fa5ae76e338e5570aba622c5"
+state = "located"
+class = "strengthen_predicate"
+intent = "Reject a polynomial carrying zero hints, which FIPS 204 permits. This is the defect class of ACVP-Server issue #436, where an implementation mishandled exactly this and passed every ACVP test."
+kill_mode = "accept_flip"
+located_by = "read fips204.py hint_bit_unpack; the guard at Algorithm 21 line 4 is one character from refusing an empty polynomial"
+
+# A strengthening mutant, so the direction inverts. `<` becomes `<=`, and the
+# count for polynomial i equalling the running index, which is how the standard
+# encodes "no hints here", now returns bottom instead of proceeding. The
+# implementation stays conformant on every other input.
+[[edit]]
+path = "fips204.py"
+anchor = """
+            if y[self.omega + i] < idx or y[self.omega + i] > self.omega:
+"""
+replacement = """
+            if y[self.omega + i] <= idx or y[self.omega + i] > self.omega:
+"""
+occurrences = 1
+
+[postcondition]
+positive_vectors_must_pass = false
+prediction = """
+SURVIVES. results/boundary_margins.jsonl reports the fewest hints in any
+polynomial across the valid verification cases as 6, 2 and 2 for ML-DSA-44, 65
+and 87, so no valid case the corpus puts to a verifier carries an empty
+polynomial and none would be refused. If this survives, the mandated set cannot
+detect an implementation that mishandles the case #436 reports. Registered
+before the run.
+"""

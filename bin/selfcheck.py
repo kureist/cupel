@@ -308,10 +308,15 @@ def _pred1():
     editing it after the fact destroys what made it a prediction."""
     import tomllib
 
+    # Keyed on the mutation, which is the only key that is actually unique. The
+    # clause is not: one clause now carries a neutralisation, a wrong constant
+    # and a strengthening, and each registers its own prediction. Keying on
+    # anything coarser lets whichever verdict was read last answer for all of
+    # them, silently, with every record still present and looking checked.
     verd = {}
     for r in jsonl.read(RESULTS / "verdicts.jsonl"):
-        if r.get("release"):
-            verd.setdefault(r["clause_id"], {})[r["release"]] = \
+        if r.get("release") and r.get("mutation_id"):
+            verd.setdefault(r["mutation_id"], {})[r["release"]] = \
                 r.get("exercised", {}).get("verdict")
     checked = unacknowledged = 0
     for f in sorted((DATA / "mutations").rglob("*.toml")):
@@ -320,7 +325,7 @@ def _pred1():
         pred = (post.get("prediction") or "").strip().split(".")[0].upper()
         if not pred or rec.get("class") == "dual_producer":
             continue
-        got = verd.get(rec["clause_id"])
+        got = verd.get(rec.get("mutation_id"))
         if not got:
             continue
         checked += 1
@@ -334,6 +339,93 @@ def _pred1():
     return unacknowledged == 0, (
         f"{checked} predictions checked, {unacknowledged} failed without an "
         "outcome field acknowledging it")
+
+
+@control("MUT-6", "every mutation's declared postcondition matches its direction")
+def _mut6():
+    """`positive_vectors_must_pass` is not a free choice; the direction fixes it.
+
+    A permissive mutant only ever widens acceptance, so it cannot break a case
+    the standard calls valid and must declare true. A strict mutant refuses
+    valid inputs by construction, so it must declare false, and a strict record
+    declaring true would void itself the moment it worked.
+
+    The flag was parsed and read by nothing for the whole first release, which
+    is how it stayed consistent by luck. This is the check that keeps it so.
+    """
+    import tomllib
+
+    strict_classes = {"strengthen_predicate"}
+    checked, bad = 0, []
+    for f in sorted((DATA / "mutations").rglob("*.toml")):
+        rec = tomllib.loads(f.read_text(encoding="utf-8"))
+        cls = rec.get("class")
+        # A dual producer edits the generator rather than the implementation, so
+        # no case of the corpus is replayed against it and the flag says nothing.
+        if cls == "dual_producer":
+            continue
+        declared = rec.get("postcondition", {}).get("positive_vectors_must_pass")
+        if declared is None:
+            bad.append(f"{f.name}: declares no postcondition")
+            continue
+        checked += 1
+        want = cls not in strict_classes
+        if declared != want:
+            bad.append(f"{f.name}: class {cls} implies {want}, record says {declared}")
+    if not checked:
+        return None, "no mutation records carry a postcondition"
+    return not bad, (f"{checked} records checked"
+                     + ("; " + "; ".join(bad) if bad else ""))
+
+
+@control("BND-1", "the boundary census agrees with the strengthening verdicts")
+def _bnd1():
+    """The census says where the valid cases sit; the mutation says what that
+    costs. They are computed from the same corpus by different code and must not
+    disagree, so this joins them the way WIT-2 joins the witnesses to the battery.
+
+    The rule is one-directional in a way worth stating. A boundary the census
+    reports unreached predicts SURVIVED, and a boundary it reports reached
+    predicts KILLED only if the case that reaches it is one the substrate
+    actually puts to a verifier. Signature generation cases are excluded here for
+    that reason: the module produces the signature and the server compares it, so
+    a verifier made stricter is never consulted and could not be killed by them.
+
+    A disagreement is not automatically a bug in the census. It can equally mean
+    the mutant does not implement the boundary the census measures, which is the
+    same failure and needs the same attention.
+    """
+    margins = [r for r in jsonl.read(RESULTS / "boundary_margins.jsonl")
+               if r.get("tests_a_verifier")]
+    verd = {}
+    for r in jsonl.read(RESULTS / "verdicts.jsonl"):
+        if r.get("direction") == "strict" and r.get("release"):
+            verd.setdefault((r["clause_id"], r["release"]), set()).add(
+                r.get("exercised", {}).get("verdict"))
+    if not margins or not verd:
+        return None, "census or strengthening verdicts not yet produced"
+
+    reached: dict[tuple, bool] = {}
+    for m in margins:
+        key = (m["clause_id"], m["release"])
+        reached[key] = reached.get(key, False) or not m["boundary_unreached"]
+
+    checked = disagree = 0
+    detail = []
+    for key, verdicts in sorted(verd.items()):
+        if key not in reached:
+            continue
+        checked += 1
+        expected = "KILLED" if reached[key] else "SURVIVED"
+        if verdicts != {expected}:
+            disagree += 1
+            detail.append(f"{key[0]}@{key[1]}: census says {expected}, "
+                          f"mutation says {'/'.join(sorted(map(str, verdicts)))}")
+    if not checked:
+        return None, "no clause carries both a census entry and a strengthening verdict"
+    return disagree == 0, (
+        f"{checked} clause-release pairs joined, {disagree} disagreeing"
+        + ("; " + "; ".join(detail) if detail else ""))
 
 
 @control("NA-1", "an empty aggregation prints NA rather than 0")
