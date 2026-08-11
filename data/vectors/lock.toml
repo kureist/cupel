@@ -4,7 +4,115 @@
 # reproduces them, and the recorded hash proves what was run even if
 # upstream force-pushes or edits a file in place.
 #
-# Regenerate with:  python -m cupel vectors fetch
+# Regenerate with:  python -m cupel vectors fetch --release all
+#
+# An [[absent]] block records a path upstream does not have at that
+# release. That is data, not a failure: the vector directory set grew
+# from five to ten across the pinned series.
+
+[[absent]]
+release = "r2024-10-07"
+path    = "gen-val/json-files/ML-DSA-sigGen-FIPS204-tr1/internalProjection.json"
+
+[[absent]]
+release = "r2024-10-07"
+path    = "gen-val/json-files/ML-KEM-encapDecap-FIPS203-tr1/internalProjection.json"
+
+[[absent]]
+release = "r2024-10-07"
+path    = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadDecapsulationKeyManipulator.cs"
+
+[[absent]]
+release = "r2024-10-07"
+path    = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadEncapsulationKeyManipulator.cs"
+
+[[absent]]
+release = "r2024-11-05"
+path    = "gen-val/json-files/ML-DSA-sigGen-FIPS204-tr1/internalProjection.json"
+
+[[absent]]
+release = "r2024-11-05"
+path    = "gen-val/json-files/ML-KEM-encapDecap-FIPS203-tr1/internalProjection.json"
+
+[[absent]]
+release = "r2024-11-05"
+path    = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadDecapsulationKeyManipulator.cs"
+
+[[absent]]
+release = "r2024-11-05"
+path    = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadEncapsulationKeyManipulator.cs"
+
+[[absent]]
+release = "r2025-02-21"
+path    = "gen-val/json-files/ML-DSA-sigGen-FIPS204-tr1/internalProjection.json"
+
+[[absent]]
+release = "r2025-02-21"
+path    = "gen-val/json-files/ML-KEM-encapDecap-FIPS203-tr1/internalProjection.json"
+
+[[absent]]
+release = "r2025-02-21"
+path    = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadDecapsulationKeyManipulator.cs"
+
+[[absent]]
+release = "r2025-02-21"
+path    = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadEncapsulationKeyManipulator.cs"
+
+[[absent]]
+release = "r2025-04-24"
+path    = "gen-val/json-files/ML-DSA-sigGen-FIPS204-tr1/internalProjection.json"
+
+[[absent]]
+release = "r2025-04-24"
+path    = "gen-val/json-files/ML-KEM-encapDecap-FIPS203-tr1/internalProjection.json"
+
+[[absent]]
+release = "r2025-04-24"
+path    = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadDecapsulationKeyManipulator.cs"
+
+[[absent]]
+release = "r2025-04-24"
+path    = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadEncapsulationKeyManipulator.cs"
+
+[[absent]]
+release = "r2025-07-22"
+path    = "gen-val/json-files/ML-DSA-sigGen-FIPS204-tr1/internalProjection.json"
+
+[[absent]]
+release = "r2025-07-22"
+path    = "gen-val/json-files/ML-KEM-encapDecap-FIPS203-tr1/internalProjection.json"
+
+[[absent]]
+release = "r2025-07-22"
+path    = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadDecapsulationKeyManipulator.cs"
+
+[[absent]]
+release = "r2025-07-22"
+path    = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadEncapsulationKeyManipulator.cs"
+
+[[absent]]
+release = "r2025-11-03"
+path    = "gen-val/json-files/ML-DSA-sigGen-FIPS204-tr1/internalProjection.json"
+
+[[absent]]
+release = "r2025-11-03"
+path    = "gen-val/json-files/ML-KEM-encapDecap-FIPS203-tr1/internalProjection.json"
+
+[[absent]]
+release = "r2025-11-03"
+path    = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadDecapsulationKeyManipulator.cs"
+
+[[absent]]
+release = "r2025-11-03"
+path    = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadEncapsulationKeyManipulator.cs"
+
+[[absent]]
+release = "r2026-04-16"
+path    = "gen-val/json-files/ML-DSA-sigGen-FIPS204-tr1/internalProjection.json"
+
+[[absent]]
+release = "r2026-04-16"
+path    = "gen-val/json-files/ML-KEM-encapDecap-FIPS203-tr1/internalProjection.json"
 
 [[entry]]
 release     = "cryptol-specs"
@@ -37,6 +145,630 @@ path        = "Primitive/Asymmetric/Signature/ML_DSA/Specification.cry"
 sha256      = "sha256:e39d93552af6837c6f4c3e40d92f4db281cba33532b31a6ad88e8fd8b1bf1ab5"
 bytes       = 52937
 fetched_utc = "2026-08-10T10:00:44Z"
+
+[[entry]]
+release     = "r2024-10-07"
+commit      = "fb44dce5257aba23088256e63c9b950db6967610"
+path        = "gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json"
+sha256      = "sha256:2313cda283d8e7ebd196c04a211c30fd9c471f99ae7e1af844e75683071a4043"
+bytes       = 882437
+fetched_utc = "2026-08-11T05:06:49Z"
+
+[[entry]]
+release     = "r2024-10-07"
+commit      = "fb44dce5257aba23088256e63c9b950db6967610"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204/internalProjection.json"
+sha256      = "sha256:f4004278e7dcf0ddaaad3dcef06dd2445ec8b488e546cc376e1b9bcdfd9802de"
+bytes       = 1372264
+fetched_utc = "2026-08-11T05:06:50Z"
+
+[[entry]]
+release     = "r2024-10-07"
+commit      = "fb44dce5257aba23088256e63c9b950db6967610"
+path        = "gen-val/json-files/ML-DSA-sigVer-FIPS204/internalProjection.json"
+sha256      = "sha256:033a8b8a5f45d7a9b158b493efa5502a1fa697b00ee66037e11d84d5a30ab93a"
+bytes       = 366077
+fetched_utc = "2026-08-11T05:06:50Z"
+
+[[entry]]
+release     = "r2024-10-07"
+commit      = "fb44dce5257aba23088256e63c9b950db6967610"
+path        = "gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json"
+sha256      = "sha256:4b5afd6c7075b1ffebc099a70dcf907b189daadd42921223127732e3ec83c333"
+bytes       = 831426
+fetched_utc = "2026-08-11T05:05:49Z"
+
+[[entry]]
+release     = "r2024-10-07"
+commit      = "fb44dce5257aba23088256e63c9b950db6967610"
+path        = "gen-val/json-files/ML-KEM-keyGen-FIPS203/internalProjection.json"
+sha256      = "sha256:0fdca41ed30f49c828af80c73a6424ece3accc1e3430ae14492363aaadeb0e48"
+bytes       = 558841
+fetched_utc = "2026-08-11T05:05:48Z"
+
+[[entry]]
+release     = "r2024-10-07"
+commit      = "fb44dce5257aba23088256e63c9b950db6967610"
+path        = "gen-val/json-files/SLH-DSA-keyGen-FIPS205/internalProjection.json"
+sha256      = "sha256:e3e23af56a1fdb198ba27cd508a11d42af82d14c467cbcfe9802b66d14977eb0"
+bytes       = 25170
+fetched_utc = "2026-08-11T05:06:51Z"
+
+[[entry]]
+release     = "r2024-10-07"
+commit      = "fb44dce5257aba23088256e63c9b950db6967610"
+path        = "gen-val/json-files/SLH-DSA-sigGen-FIPS205/internalProjection.json"
+sha256      = "sha256:4300db232e6e1cae551a5115a0224600cf0177262b15b90ac26d87301ca72660"
+bytes       = 6109780
+fetched_utc = "2026-08-11T05:06:52Z"
+
+[[entry]]
+release     = "r2024-10-07"
+commit      = "fb44dce5257aba23088256e63c9b950db6967610"
+path        = "gen-val/json-files/SLH-DSA-sigVer-FIPS205/internalProjection.json"
+sha256      = "sha256:8445792888860743679ce4577e13d8593f6d1ca759519c59247713d93b78d401"
+bytes       = 2966726
+fetched_utc = "2026-08-11T05:06:52Z"
+
+[[entry]]
+release     = "r2024-10-07"
+commit      = "fb44dce5257aba23088256e63c9b950db6967610"
+path        = "gen-val/src/orleans/src/NIST.CVP.ACVTS.Libraries.Orleans.Grains/Pqc/OracleObserverMLDSAVerifyCaseGrain.cs"
+sha256      = "sha256:e05e5e12834aefaa305834978244044cef21fb039216f26e8d4fa99cfe34062b"
+bytes       = 4084
+fetched_utc = "2026-08-11T05:12:05Z"
+
+[[entry]]
+release     = "r2024-11-05"
+commit      = "3a7333f638a031c6ed35b6ee31064686eb88c1ec"
+path        = "gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json"
+sha256      = "sha256:2313cda283d8e7ebd196c04a211c30fd9c471f99ae7e1af844e75683071a4043"
+bytes       = 882437
+fetched_utc = "2026-08-11T05:07:16Z"
+
+[[entry]]
+release     = "r2024-11-05"
+commit      = "3a7333f638a031c6ed35b6ee31064686eb88c1ec"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204/internalProjection.json"
+sha256      = "sha256:f4004278e7dcf0ddaaad3dcef06dd2445ec8b488e546cc376e1b9bcdfd9802de"
+bytes       = 1372264
+fetched_utc = "2026-08-11T05:07:17Z"
+
+[[entry]]
+release     = "r2024-11-05"
+commit      = "3a7333f638a031c6ed35b6ee31064686eb88c1ec"
+path        = "gen-val/json-files/ML-DSA-sigVer-FIPS204/internalProjection.json"
+sha256      = "sha256:033a8b8a5f45d7a9b158b493efa5502a1fa697b00ee66037e11d84d5a30ab93a"
+bytes       = 366077
+fetched_utc = "2026-08-11T05:07:17Z"
+
+[[entry]]
+release     = "r2024-11-05"
+commit      = "3a7333f638a031c6ed35b6ee31064686eb88c1ec"
+path        = "gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json"
+sha256      = "sha256:4b5afd6c7075b1ffebc099a70dcf907b189daadd42921223127732e3ec83c333"
+bytes       = 831426
+fetched_utc = "2026-08-11T05:07:15Z"
+
+[[entry]]
+release     = "r2024-11-05"
+commit      = "3a7333f638a031c6ed35b6ee31064686eb88c1ec"
+path        = "gen-val/json-files/ML-KEM-keyGen-FIPS203/internalProjection.json"
+sha256      = "sha256:0fdca41ed30f49c828af80c73a6424ece3accc1e3430ae14492363aaadeb0e48"
+bytes       = 558841
+fetched_utc = "2026-08-11T05:07:15Z"
+
+[[entry]]
+release     = "r2024-11-05"
+commit      = "3a7333f638a031c6ed35b6ee31064686eb88c1ec"
+path        = "gen-val/json-files/SLH-DSA-keyGen-FIPS205/internalProjection.json"
+sha256      = "sha256:8f65850998f87660a06aca9e4d55979cb2db47824a5c41ecf49ae35371163060"
+bytes       = 75294
+fetched_utc = "2026-08-11T05:07:18Z"
+
+[[entry]]
+release     = "r2024-11-05"
+commit      = "3a7333f638a031c6ed35b6ee31064686eb88c1ec"
+path        = "gen-val/json-files/SLH-DSA-sigGen-FIPS205/internalProjection.json"
+sha256      = "sha256:d8a53d3fd0a9eda61d290f6dd5191b11ea92e9318a4adc856ec71627a2499fa7"
+bytes       = 12517687
+fetched_utc = "2026-08-11T05:07:19Z"
+
+[[entry]]
+release     = "r2024-11-05"
+commit      = "3a7333f638a031c6ed35b6ee31064686eb88c1ec"
+path        = "gen-val/json-files/SLH-DSA-sigVer-FIPS205/internalProjection.json"
+sha256      = "sha256:26c677ad6f787b9e3e5c33b0706c670fb9fed9e7ed9cd5c224234aff987e9fbe"
+bytes       = 6442494
+fetched_utc = "2026-08-11T05:07:20Z"
+
+[[entry]]
+release     = "r2024-11-05"
+commit      = "3a7333f638a031c6ed35b6ee31064686eb88c1ec"
+path        = "gen-val/src/orleans/src/NIST.CVP.ACVTS.Libraries.Orleans.Grains/Pqc/OracleObserverMLDSAVerifyCaseGrain.cs"
+sha256      = "sha256:e05e5e12834aefaa305834978244044cef21fb039216f26e8d4fa99cfe34062b"
+bytes       = 4084
+fetched_utc = "2026-08-11T05:12:06Z"
+
+[[entry]]
+release     = "r2025-02-21"
+commit      = "85f8742965b2691862079172982683757d8d91db"
+path        = "gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json"
+sha256      = "sha256:d0a92c442d5c0dd8150c915bf66b94d1339e46bcd2be1b72afd225904c3762c9"
+bytes       = 882437
+fetched_utc = "2026-08-11T05:07:21Z"
+
+[[entry]]
+release     = "r2025-02-21"
+commit      = "85f8742965b2691862079172982683757d8d91db"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204/internalProjection.json"
+sha256      = "sha256:6d355ffee1ed754004e24658960cee52edff235f179b87c00e48cda7c372cf6b"
+bytes       = 8961520
+fetched_utc = "2026-08-11T05:07:22Z"
+
+[[entry]]
+release     = "r2025-02-21"
+commit      = "85f8742965b2691862079172982683757d8d91db"
+path        = "gen-val/json-files/ML-DSA-sigVer-FIPS204/internalProjection.json"
+sha256      = "sha256:f488302fc987a5faab9a136718aace6d02d9428cfb778a939f789ccf07b2ecf2"
+bytes       = 4584784
+fetched_utc = "2026-08-11T05:07:23Z"
+
+[[entry]]
+release     = "r2025-02-21"
+commit      = "85f8742965b2691862079172982683757d8d91db"
+path        = "gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json"
+sha256      = "sha256:1e9508626e3f36f7878dc5924153e721934bb567129cee9363d7923805987c2b"
+bytes       = 831816
+fetched_utc = "2026-08-11T05:07:20Z"
+
+[[entry]]
+release     = "r2025-02-21"
+commit      = "85f8742965b2691862079172982683757d8d91db"
+path        = "gen-val/json-files/ML-KEM-keyGen-FIPS203/internalProjection.json"
+sha256      = "sha256:b79c9d5078a307bf1874f4a070ebe720a24fd39fa4c4cd51c41b9e8238d37447"
+bytes       = 558841
+fetched_utc = "2026-08-11T05:07:20Z"
+
+[[entry]]
+release     = "r2025-02-21"
+commit      = "85f8742965b2691862079172982683757d8d91db"
+path        = "gen-val/json-files/SLH-DSA-keyGen-FIPS205/internalProjection.json"
+sha256      = "sha256:05d9585dee6b1dba1095f6527ee708aa003b64c56d7e5f23077dfcca19b9da73"
+bytes       = 75294
+fetched_utc = "2026-08-11T05:07:23Z"
+
+[[entry]]
+release     = "r2025-02-21"
+commit      = "85f8742965b2691862079172982683757d8d91db"
+path        = "gen-val/json-files/SLH-DSA-sigGen-FIPS205/internalProjection.json"
+sha256      = "sha256:e232c43f364759f3a4965596e52b2da0f2f2788f4bb8a518c3224d222c099eb0"
+bytes       = 38044120
+fetched_utc = "2026-08-11T05:07:27Z"
+
+[[entry]]
+release     = "r2025-02-21"
+commit      = "85f8742965b2691862079172982683757d8d91db"
+path        = "gen-val/json-files/SLH-DSA-sigVer-FIPS205/internalProjection.json"
+sha256      = "sha256:99322595b31ebf9a69d10d57b4a24d6760776bbe1435119632ca25dfb17c3e72"
+bytes       = 30761479
+fetched_utc = "2026-08-11T05:07:30Z"
+
+[[entry]]
+release     = "r2025-02-21"
+commit      = "85f8742965b2691862079172982683757d8d91db"
+path        = "gen-val/src/orleans/src/NIST.CVP.ACVTS.Libraries.Orleans.Grains/Pqc/OracleObserverMLDSAVerifyCaseGrain.cs"
+sha256      = "sha256:1828051e6f598005bb74c66615646c1c4ff64522015e56fbe1d66442aea5fa7e"
+bytes       = 5528
+fetched_utc = "2026-08-11T05:12:07Z"
+
+[[entry]]
+release     = "r2025-04-24"
+commit      = "a9496ad1031556369a9d2c1f20371ff2f50783c0"
+path        = "gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json"
+sha256      = "sha256:a815e7f1266cc54525240ced5aec2f005545c1d86b200a981cb24d21ed326402"
+bytes       = 882437
+fetched_utc = "2026-08-11T05:07:31Z"
+
+[[entry]]
+release     = "r2025-04-24"
+commit      = "a9496ad1031556369a9d2c1f20371ff2f50783c0"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204/internalProjection.json"
+sha256      = "sha256:1d8780668ab357feed8eb58c324b6f6a842ae95a1e6c514dda3393e83369ee97"
+bytes       = 10028682
+fetched_utc = "2026-08-11T05:07:32Z"
+
+[[entry]]
+release     = "r2025-04-24"
+commit      = "a9496ad1031556369a9d2c1f20371ff2f50783c0"
+path        = "gen-val/json-files/ML-DSA-sigVer-FIPS204/internalProjection.json"
+sha256      = "sha256:1be0f21a6a3dbea6dc442a5b1b0340eb5912ee2bfa3bd9a86cf04c1c7a17aecf"
+bytes       = 4566388
+fetched_utc = "2026-08-11T05:07:33Z"
+
+[[entry]]
+release     = "r2025-04-24"
+commit      = "a9496ad1031556369a9d2c1f20371ff2f50783c0"
+path        = "gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json"
+sha256      = "sha256:e2171eb30ade86e95aa1735e8e00fa3467d2a2229914ebfd9ef91c1a605673c4"
+bytes       = 831816
+fetched_utc = "2026-08-11T05:07:30Z"
+
+[[entry]]
+release     = "r2025-04-24"
+commit      = "a9496ad1031556369a9d2c1f20371ff2f50783c0"
+path        = "gen-val/json-files/ML-KEM-keyGen-FIPS203/internalProjection.json"
+sha256      = "sha256:27e86a4f2b88f2220e2e67b4237404caca2749de09b7d01e5e7da8efeff85791"
+bytes       = 558841
+fetched_utc = "2026-08-11T05:07:30Z"
+
+[[entry]]
+release     = "r2025-04-24"
+commit      = "a9496ad1031556369a9d2c1f20371ff2f50783c0"
+path        = "gen-val/json-files/SLH-DSA-keyGen-FIPS205/internalProjection.json"
+sha256      = "sha256:05d9585dee6b1dba1095f6527ee708aa003b64c56d7e5f23077dfcca19b9da73"
+bytes       = 75294
+fetched_utc = "2026-08-11T05:07:34Z"
+
+[[entry]]
+release     = "r2025-04-24"
+commit      = "a9496ad1031556369a9d2c1f20371ff2f50783c0"
+path        = "gen-val/json-files/SLH-DSA-sigGen-FIPS205/internalProjection.json"
+sha256      = "sha256:e232c43f364759f3a4965596e52b2da0f2f2788f4bb8a518c3224d222c099eb0"
+bytes       = 38044120
+fetched_utc = "2026-08-11T05:07:37Z"
+
+[[entry]]
+release     = "r2025-04-24"
+commit      = "a9496ad1031556369a9d2c1f20371ff2f50783c0"
+path        = "gen-val/json-files/SLH-DSA-sigVer-FIPS205/internalProjection.json"
+sha256      = "sha256:99322595b31ebf9a69d10d57b4a24d6760776bbe1435119632ca25dfb17c3e72"
+bytes       = 30761479
+fetched_utc = "2026-08-11T05:07:40Z"
+
+[[entry]]
+release     = "r2025-04-24"
+commit      = "a9496ad1031556369a9d2c1f20371ff2f50783c0"
+path        = "gen-val/src/orleans/src/NIST.CVP.ACVTS.Libraries.Orleans.Grains/Pqc/OracleObserverMLDSAVerifyCaseGrain.cs"
+sha256      = "sha256:1828051e6f598005bb74c66615646c1c4ff64522015e56fbe1d66442aea5fa7e"
+bytes       = 5528
+fetched_utc = "2026-08-11T05:12:08Z"
+
+[[entry]]
+release     = "r2025-07-22"
+commit      = "d98cad66639bf9d0822129c4bcae7a169fcf9ca6"
+path        = "gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json"
+sha256      = "sha256:6027a0ad263de2fa4a96a6bc086b17daa494dcadeb4a51e31b1258225c1d382f"
+bytes       = 882437
+fetched_utc = "2026-08-11T05:07:42Z"
+
+[[entry]]
+release     = "r2025-07-22"
+commit      = "d98cad66639bf9d0822129c4bcae7a169fcf9ca6"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204/internalProjection.json"
+sha256      = "sha256:9217e65242588b63fb8169cd64d1d92f6611cf41380802d7e043fffc07b0562a"
+bytes       = 9016557
+fetched_utc = "2026-08-11T05:07:43Z"
+
+[[entry]]
+release     = "r2025-07-22"
+commit      = "d98cad66639bf9d0822129c4bcae7a169fcf9ca6"
+path        = "gen-val/json-files/ML-DSA-sigVer-FIPS204/internalProjection.json"
+sha256      = "sha256:85827fd9f058d617b956301d342f2792d66ff188987ccce87f014f0bdb282457"
+bytes       = 4523114
+fetched_utc = "2026-08-11T05:07:44Z"
+
+[[entry]]
+release     = "r2025-07-22"
+commit      = "d98cad66639bf9d0822129c4bcae7a169fcf9ca6"
+path        = "gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json"
+sha256      = "sha256:e2d53b623c3ff79a52695d72ed10595ee1743ad6260ed0a3ff89d51bb5d474eb"
+bytes       = 1478114
+fetched_utc = "2026-08-11T05:07:41Z"
+
+[[entry]]
+release     = "r2025-07-22"
+commit      = "d98cad66639bf9d0822129c4bcae7a169fcf9ca6"
+path        = "gen-val/json-files/ML-KEM-keyGen-FIPS203/internalProjection.json"
+sha256      = "sha256:80a2f859ecdebdba349a55fd3ccb1b8b33ee9c0eab08b171f0ed1a6e3bb45fb9"
+bytes       = 558841
+fetched_utc = "2026-08-11T05:07:40Z"
+
+[[entry]]
+release     = "r2025-07-22"
+commit      = "d98cad66639bf9d0822129c4bcae7a169fcf9ca6"
+path        = "gen-val/json-files/SLH-DSA-keyGen-FIPS205/internalProjection.json"
+sha256      = "sha256:d7c53a1b6450087047b57aae83a5a51a0ac89ecdb23ebe071e83fbb69ae9d920"
+bytes       = 75294
+fetched_utc = "2026-08-11T05:07:44Z"
+
+[[entry]]
+release     = "r2025-07-22"
+commit      = "d98cad66639bf9d0822129c4bcae7a169fcf9ca6"
+path        = "gen-val/json-files/SLH-DSA-sigGen-FIPS205/internalProjection.json"
+sha256      = "sha256:62b42e7c27fda5de8a94aba2943ae413b59b6ea08141f3bc035b1eceae235dba"
+bytes       = 38178342
+fetched_utc = "2026-08-11T05:07:48Z"
+
+[[entry]]
+release     = "r2025-07-22"
+commit      = "d98cad66639bf9d0822129c4bcae7a169fcf9ca6"
+path        = "gen-val/json-files/SLH-DSA-sigVer-FIPS205/internalProjection.json"
+sha256      = "sha256:a013fc2104f4ed4799d96d51141f65b965969b2cf10646626a021b6d456ce792"
+bytes       = 30731848
+fetched_utc = "2026-08-11T05:07:50Z"
+
+[[entry]]
+release     = "r2025-07-22"
+commit      = "d98cad66639bf9d0822129c4bcae7a169fcf9ca6"
+path        = "gen-val/src/orleans/src/NIST.CVP.ACVTS.Libraries.Orleans.Grains/Pqc/OracleObserverMLDSAVerifyCaseGrain.cs"
+sha256      = "sha256:1828051e6f598005bb74c66615646c1c4ff64522015e56fbe1d66442aea5fa7e"
+bytes       = 5528
+fetched_utc = "2026-08-11T05:12:09Z"
+
+[[entry]]
+release     = "r2025-11-03"
+commit      = "b121fee031dc65d32c96f4109a42a10dacbe2076"
+path        = "gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json"
+sha256      = "sha256:6027a0ad263de2fa4a96a6bc086b17daa494dcadeb4a51e31b1258225c1d382f"
+bytes       = 882437
+fetched_utc = "2026-08-11T05:07:52Z"
+
+[[entry]]
+release     = "r2025-11-03"
+commit      = "b121fee031dc65d32c96f4109a42a10dacbe2076"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204/internalProjection.json"
+sha256      = "sha256:9217e65242588b63fb8169cd64d1d92f6611cf41380802d7e043fffc07b0562a"
+bytes       = 9016557
+fetched_utc = "2026-08-11T05:07:53Z"
+
+[[entry]]
+release     = "r2025-11-03"
+commit      = "b121fee031dc65d32c96f4109a42a10dacbe2076"
+path        = "gen-val/json-files/ML-DSA-sigVer-FIPS204/internalProjection.json"
+sha256      = "sha256:85827fd9f058d617b956301d342f2792d66ff188987ccce87f014f0bdb282457"
+bytes       = 4523114
+fetched_utc = "2026-08-11T05:07:54Z"
+
+[[entry]]
+release     = "r2025-11-03"
+commit      = "b121fee031dc65d32c96f4109a42a10dacbe2076"
+path        = "gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json"
+sha256      = "sha256:e2d53b623c3ff79a52695d72ed10595ee1743ad6260ed0a3ff89d51bb5d474eb"
+bytes       = 1478114
+fetched_utc = "2026-08-11T05:07:51Z"
+
+[[entry]]
+release     = "r2025-11-03"
+commit      = "b121fee031dc65d32c96f4109a42a10dacbe2076"
+path        = "gen-val/json-files/ML-KEM-keyGen-FIPS203/internalProjection.json"
+sha256      = "sha256:80a2f859ecdebdba349a55fd3ccb1b8b33ee9c0eab08b171f0ed1a6e3bb45fb9"
+bytes       = 558841
+fetched_utc = "2026-08-11T05:07:51Z"
+
+[[entry]]
+release     = "r2025-11-03"
+commit      = "b121fee031dc65d32c96f4109a42a10dacbe2076"
+path        = "gen-val/json-files/SLH-DSA-keyGen-FIPS205/internalProjection.json"
+sha256      = "sha256:d7c53a1b6450087047b57aae83a5a51a0ac89ecdb23ebe071e83fbb69ae9d920"
+bytes       = 75294
+fetched_utc = "2026-08-11T05:07:54Z"
+
+[[entry]]
+release     = "r2025-11-03"
+commit      = "b121fee031dc65d32c96f4109a42a10dacbe2076"
+path        = "gen-val/json-files/SLH-DSA-sigGen-FIPS205/internalProjection.json"
+sha256      = "sha256:62b42e7c27fda5de8a94aba2943ae413b59b6ea08141f3bc035b1eceae235dba"
+bytes       = 38178342
+fetched_utc = "2026-08-11T05:07:58Z"
+
+[[entry]]
+release     = "r2025-11-03"
+commit      = "b121fee031dc65d32c96f4109a42a10dacbe2076"
+path        = "gen-val/json-files/SLH-DSA-sigVer-FIPS205/internalProjection.json"
+sha256      = "sha256:a013fc2104f4ed4799d96d51141f65b965969b2cf10646626a021b6d456ce792"
+bytes       = 30731848
+fetched_utc = "2026-08-11T05:08:01Z"
+
+[[entry]]
+release     = "r2025-11-03"
+commit      = "b121fee031dc65d32c96f4109a42a10dacbe2076"
+path        = "gen-val/src/orleans/src/NIST.CVP.ACVTS.Libraries.Orleans.Grains/Pqc/OracleObserverMLDSAVerifyCaseGrain.cs"
+sha256      = "sha256:1828051e6f598005bb74c66615646c1c4ff64522015e56fbe1d66442aea5fa7e"
+bytes       = 5528
+fetched_utc = "2026-08-11T05:12:10Z"
+
+[[entry]]
+release     = "r2026-04-16"
+commit      = "15c0f3deeefbfa8cb6cd32a99e1ca3b738c66bf0"
+path        = "gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json"
+sha256      = "sha256:6027a0ad263de2fa4a96a6bc086b17daa494dcadeb4a51e31b1258225c1d382f"
+bytes       = 882437
+fetched_utc = "2026-08-11T05:08:03Z"
+
+[[entry]]
+release     = "r2026-04-16"
+commit      = "15c0f3deeefbfa8cb6cd32a99e1ca3b738c66bf0"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204/internalProjection.json"
+sha256      = "sha256:9217e65242588b63fb8169cd64d1d92f6611cf41380802d7e043fffc07b0562a"
+bytes       = 9016557
+fetched_utc = "2026-08-11T05:08:04Z"
+
+[[entry]]
+release     = "r2026-04-16"
+commit      = "15c0f3deeefbfa8cb6cd32a99e1ca3b738c66bf0"
+path        = "gen-val/json-files/ML-DSA-sigVer-FIPS204/internalProjection.json"
+sha256      = "sha256:85827fd9f058d617b956301d342f2792d66ff188987ccce87f014f0bdb282457"
+bytes       = 4523114
+fetched_utc = "2026-08-11T05:08:05Z"
+
+[[entry]]
+release     = "r2026-04-16"
+commit      = "15c0f3deeefbfa8cb6cd32a99e1ca3b738c66bf0"
+path        = "gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json"
+sha256      = "sha256:f1e22b7d399dde7bf61b838770c658a380e4b1cfc4bd395dbed9ec6c1d977d9d"
+bytes       = 1478114
+fetched_utc = "2026-08-11T05:08:02Z"
+
+[[entry]]
+release     = "r2026-04-16"
+commit      = "15c0f3deeefbfa8cb6cd32a99e1ca3b738c66bf0"
+path        = "gen-val/json-files/ML-KEM-keyGen-FIPS203/internalProjection.json"
+sha256      = "sha256:d7a62a2c3476957f56dd8d24f9004ea6776ccfe995ffe71a65bb9506dc9c7b1b"
+bytes       = 558841
+fetched_utc = "2026-08-11T05:08:01Z"
+
+[[entry]]
+release     = "r2026-04-16"
+commit      = "15c0f3deeefbfa8cb6cd32a99e1ca3b738c66bf0"
+path        = "gen-val/json-files/SLH-DSA-keyGen-FIPS205/internalProjection.json"
+sha256      = "sha256:d7c53a1b6450087047b57aae83a5a51a0ac89ecdb23ebe071e83fbb69ae9d920"
+bytes       = 75294
+fetched_utc = "2026-08-11T05:08:05Z"
+
+[[entry]]
+release     = "r2026-04-16"
+commit      = "15c0f3deeefbfa8cb6cd32a99e1ca3b738c66bf0"
+path        = "gen-val/json-files/SLH-DSA-sigGen-FIPS205/internalProjection.json"
+sha256      = "sha256:62b42e7c27fda5de8a94aba2943ae413b59b6ea08141f3bc035b1eceae235dba"
+bytes       = 38178342
+fetched_utc = "2026-08-11T05:08:09Z"
+
+[[entry]]
+release     = "r2026-04-16"
+commit      = "15c0f3deeefbfa8cb6cd32a99e1ca3b738c66bf0"
+path        = "gen-val/json-files/SLH-DSA-sigVer-FIPS205/internalProjection.json"
+sha256      = "sha256:a013fc2104f4ed4799d96d51141f65b965969b2cf10646626a021b6d456ce792"
+bytes       = 30731848
+fetched_utc = "2026-08-11T05:08:12Z"
+
+[[entry]]
+release     = "r2026-04-16"
+commit      = "15c0f3deeefbfa8cb6cd32a99e1ca3b738c66bf0"
+path        = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadDecapsulationKeyManipulator.cs"
+sha256      = "sha256:1117ea499c4d278c47ffd35ddfd6a8b89b21436ff964a792948fe21afeb1deb9"
+bytes       = 824
+fetched_utc = "2026-08-11T05:12:10Z"
+
+[[entry]]
+release     = "r2026-04-16"
+commit      = "15c0f3deeefbfa8cb6cd32a99e1ca3b738c66bf0"
+path        = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadEncapsulationKeyManipulator.cs"
+sha256      = "sha256:c52d7ed5ba75f4e1103b35053e66fba4189f52b4e57d0d080aa14838a0848082"
+bytes       = 1568
+fetched_utc = "2026-08-11T05:12:10Z"
+
+[[entry]]
+release     = "r2026-04-16"
+commit      = "15c0f3deeefbfa8cb6cd32a99e1ca3b738c66bf0"
+path        = "gen-val/src/orleans/src/NIST.CVP.ACVTS.Libraries.Orleans.Grains/Pqc/OracleObserverMLDSAVerifyCaseGrain.cs"
+sha256      = "sha256:1828051e6f598005bb74c66615646c1c4ff64522015e56fbe1d66442aea5fa7e"
+bytes       = 5528
+fetched_utc = "2026-08-11T05:12:11Z"
+
+[[entry]]
+release     = "r2026-07-20"
+commit      = "2972def23bf9f3680c2c531561ed9bdd0f1086ad"
+path        = "gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json"
+sha256      = "sha256:e67ee6540d40e11506c3c4e3b1f79fc1cefcd49820db99fc61f87cc8ba463baf"
+bytes       = 882437
+fetched_utc = "2026-08-11T05:08:13Z"
+
+[[entry]]
+release     = "r2026-07-20"
+commit      = "2972def23bf9f3680c2c531561ed9bdd0f1086ad"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204-tr1/internalProjection.json"
+sha256      = "sha256:b61576c765b1eb0e6a667a67a68380df944592be8740f9c020c9ea5a89136f18"
+bytes       = 17939006
+fetched_utc = "2026-08-11T05:08:16Z"
+
+[[entry]]
+release     = "r2026-07-20"
+commit      = "2972def23bf9f3680c2c531561ed9bdd0f1086ad"
+path        = "gen-val/json-files/ML-DSA-sigGen-FIPS204/internalProjection.json"
+sha256      = "sha256:72dcaf5f69853ca267ccd16af9cb40949786aca0fcfbf05d1ebeba132b93af22"
+bytes       = 8971659
+fetched_utc = "2026-08-11T05:08:14Z"
+
+[[entry]]
+release     = "r2026-07-20"
+commit      = "2972def23bf9f3680c2c531561ed9bdd0f1086ad"
+path        = "gen-val/json-files/ML-DSA-sigVer-FIPS204/internalProjection.json"
+sha256      = "sha256:a41362abd3391b4858cf5d04556b6662881b0ac90eebf886c5c7271b0baf69d5"
+bytes       = 4498843
+fetched_utc = "2026-08-11T05:08:17Z"
+
+[[entry]]
+release     = "r2026-07-20"
+commit      = "2972def23bf9f3680c2c531561ed9bdd0f1086ad"
+path        = "gen-val/json-files/ML-KEM-encapDecap-FIPS203-tr1/internalProjection.json"
+sha256      = "sha256:c4f91e2223ede00d0d063be1fadbc3b7f78eaea9fe2d3d7ad45a90db4e137f0e"
+bytes       = 1780179
+fetched_utc = "2026-08-11T05:08:13Z"
+
+[[entry]]
+release     = "r2026-07-20"
+commit      = "2972def23bf9f3680c2c531561ed9bdd0f1086ad"
+path        = "gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json"
+sha256      = "sha256:84b98ddb29a62d2cf5e52d5cbba2ca727bd1ddf57a8269563ebc08f88c0547db"
+bytes       = 1780175
+fetched_utc = "2026-08-11T05:08:12Z"
+
+[[entry]]
+release     = "r2026-07-20"
+commit      = "2972def23bf9f3680c2c531561ed9bdd0f1086ad"
+path        = "gen-val/json-files/ML-KEM-keyGen-FIPS203/internalProjection.json"
+sha256      = "sha256:d7a62a2c3476957f56dd8d24f9004ea6776ccfe995ffe71a65bb9506dc9c7b1b"
+bytes       = 558841
+fetched_utc = "2026-08-11T05:08:12Z"
+
+[[entry]]
+release     = "r2026-07-20"
+commit      = "2972def23bf9f3680c2c531561ed9bdd0f1086ad"
+path        = "gen-val/json-files/SLH-DSA-keyGen-FIPS205/internalProjection.json"
+sha256      = "sha256:d7c53a1b6450087047b57aae83a5a51a0ac89ecdb23ebe071e83fbb69ae9d920"
+bytes       = 75294
+fetched_utc = "2026-08-11T05:08:17Z"
+
+[[entry]]
+release     = "r2026-07-20"
+commit      = "2972def23bf9f3680c2c531561ed9bdd0f1086ad"
+path        = "gen-val/json-files/SLH-DSA-sigGen-FIPS205/internalProjection.json"
+sha256      = "sha256:62b42e7c27fda5de8a94aba2943ae413b59b6ea08141f3bc035b1eceae235dba"
+bytes       = 38178342
+fetched_utc = "2026-08-11T05:08:20Z"
+
+[[entry]]
+release     = "r2026-07-20"
+commit      = "2972def23bf9f3680c2c531561ed9bdd0f1086ad"
+path        = "gen-val/json-files/SLH-DSA-sigVer-FIPS205/internalProjection.json"
+sha256      = "sha256:a013fc2104f4ed4799d96d51141f65b965969b2cf10646626a021b6d456ce792"
+bytes       = 30731848
+fetched_utc = "2026-08-11T05:08:25Z"
+
+[[entry]]
+release     = "r2026-07-20"
+commit      = "2972def23bf9f3680c2c531561ed9bdd0f1086ad"
+path        = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadDecapsulationKeyManipulator.cs"
+sha256      = "sha256:1117ea499c4d278c47ffd35ddfd6a8b89b21436ff964a792948fe21afeb1deb9"
+bytes       = 824
+fetched_utc = "2026-08-11T05:12:11Z"
+
+[[entry]]
+release     = "r2026-07-20"
+commit      = "2972def23bf9f3680c2c531561ed9bdd0f1086ad"
+path        = "gen-val/src/crypto/src/NIST.CVP.ACVTS.Libraries.Crypto/MLKEM/BadEncapsulationKeyManipulator.cs"
+sha256      = "sha256:c52d7ed5ba75f4e1103b35053e66fba4189f52b4e57d0d080aa14838a0848082"
+bytes       = 1568
+fetched_utc = "2026-08-11T05:12:11Z"
+
+[[entry]]
+release     = "r2026-07-20"
+commit      = "2972def23bf9f3680c2c531561ed9bdd0f1086ad"
+path        = "gen-val/src/orleans/src/NIST.CVP.ACVTS.Libraries.Orleans.Grains/Pqc/OracleObserverMLDSAVerifyCaseGrain.cs"
+sha256      = "sha256:1828051e6f598005bb74c66615646c1c4ff64522015e56fbe1d66442aea5fa7e"
+bytes       = 5528
+fetched_utc = "2026-08-11T05:12:12Z"
 
 [[entry]]
 release     = "r2026-07-24"

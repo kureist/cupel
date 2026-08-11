@@ -41,24 +41,113 @@ path = "Primitive/Asymmetric/Signature/ML_DSA/Parameters.cry"
 doc = "FIPS-204"
 
 # ---------------------------------------------------------------------------
-# The validation suite. Three consecutive states, which is what makes the
-# retrospective validation exact rather than approximate.
+# The validation suite, on two time scales.
+#
+# COARSE: the eight tagged releases from v1.1.0.36 to v1.1.0.43, spanning
+# 2024-10 to 2026-07. A tagged release is what a laboratory actually receives, so
+# it is the unit a claim about coverage over time has to be made in. The series
+# starts after FIPS 203 and 204 were final (2024-08-13), so every vector in it is
+# for a final standard; v1.1.0.35 shipped two days after finalisation and its
+# content predates it, which is why the series starts at .36.
+#
+# FINE: three consecutive commits in the week after v1.1.0.43, which is what
+# makes the retrospective validation of issues #460 and #462 exact rather than
+# approximate.
 #
 #   c924096a  ->  ad33b3d9  ->  a7f283cd
-#   pre #460      #460 fixed    #462 fixed (master tip)
+#   pre #460      #460 fixed    #462 fixed
 #                 pre #462
 #
 # ad33b3d9 is the direct parent of a7f283cd, verified through the commit graph.
+#
+# The tag pins were resolved with bin/resolve_releases.py rather than transcribed,
+# because `commit` is verified by every fetch through its content hash while
+# `committed` and `subject` are verified by nothing, so a hand transcription error
+# in either is invisible to every control here and would sit in the paper's own
+# timeline.
+#
+# NOT every vector directory exists at every release. Measured, not assumed: at
+# v1.1.0.36 the two `-tr1` directories are absent and the other eight are present,
+# SLH-DSA included. The ML-KEM key-check disposition enums do not exist at
+# v1.1.0.38 at all. A clause at a release where its directory or its enum was
+# absent is NOT_PRESENT, which is a different thing from measured and empty, and
+# `python -m cupel vectors fetch` records every absence in data/vectors/lock.toml
+# so the distinction rests on data rather than on memory.
 # ---------------------------------------------------------------------------
 [acvp_server]
 repo = "usnistgov/ACVP-Server"
-commit = "a7f283cdc87d2d6dd93c1bac59e5622c5f9f8324"
+# No top-level `commit` here. It duplicated whichever release was newest and was
+# read by nothing, so it could only ever go stale silently.
 note = """
 The committed json-files are sample vector sets. A maintainer has stated that
 the production suite is generated from a NIST-internal database reached through
 IOracle, so every empirical claim here is scoped to the samples. The structural
 bound derived from the disposition enums is what speaks to any generated set.
 """
+
+[[acvp_server.releases]]
+id = "r2024-10-07"
+tag = "v1.1.0.36"
+commit = "fb44dce5257aba23088256e63c9b950db6967610"
+committed = "2024-10-07T16:42:25Z"
+subject = "RELEASE/v1.1.0.36"
+note = ""
+
+[[acvp_server.releases]]
+id = "r2024-11-05"
+tag = "v1.1.0.37"
+commit = "3a7333f638a031c6ed35b6ee31064686eb88c1ec"
+committed = "2024-11-05T21:32:34Z"
+subject = "RELEASE/v1.1.0.37"
+note = ""
+
+[[acvp_server.releases]]
+id = "r2025-02-21"
+tag = "v1.1.0.38"
+commit = "85f8742965b2691862079172982683757d8d91db"
+committed = "2025-02-21T16:51:30Z"
+subject = "RELEASE/v1.1.0.38"
+note = ""
+
+[[acvp_server.releases]]
+id = "r2025-04-24"
+tag = "v1.1.0.39"
+commit = "a9496ad1031556369a9d2c1f20371ff2f50783c0"
+committed = "2025-04-24T21:26:45Z"
+subject = "RELEASE/v1.1.0.39"
+note = ""
+
+[[acvp_server.releases]]
+id = "r2025-07-22"
+tag = "v1.1.0.40"
+commit = "d98cad66639bf9d0822129c4bcae7a169fcf9ca6"
+committed = "2025-07-22T16:55:43Z"
+subject = "RELEASE/v1.1.0.40"
+note = ""
+
+[[acvp_server.releases]]
+id = "r2025-11-03"
+tag = "v1.1.0.41"
+commit = "b121fee031dc65d32c96f4109a42a10dacbe2076"
+committed = "2025-11-03T21:36:49Z"
+subject = "RELEASE/v1.1.0.41"
+note = ""
+
+[[acvp_server.releases]]
+id = "r2026-04-16"
+tag = "v1.1.0.42"
+commit = "15c0f3deeefbfa8cb6cd32a99e1ca3b738c66bf0"
+committed = "2026-04-16T20:41:44Z"
+subject = "RELEASE/v1.1.0.42"
+note = ""
+
+[[acvp_server.releases]]
+id = "r2026-07-20"
+tag = "v1.1.0.43"
+commit = "2972def23bf9f3680c2c531561ed9bdd0f1086ad"
+committed = "2026-07-20T20:31:36Z"
+subject = "RELEASE/v1.1.0.43"
+note = ""
 
 [[acvp_server.releases]]
 id = "r2026-07-24"

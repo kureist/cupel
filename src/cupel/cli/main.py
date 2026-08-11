@@ -53,7 +53,7 @@ def _only_release(args, command: str) -> str:
 def cmd_vectors_fetch(args) -> int:
     entries = lockmod.load()
     before = len(entries)
-    n_files = 0
+    n_files = n_absent = 0
     for release_id in _release_ids(args):
         rel = pinsmod.release(release_id)
         print(f"release {rel.id} @ {rel.commit[:12]}  {rel.subject}")
@@ -65,12 +65,20 @@ def cmd_vectors_fetch(args) -> int:
         if args.disposition:
             paths += pinsmod.disposition_files()
         for path in paths:
-            data = lockmod.ensure(release_id, path, entries)
+            data = lockmod.ensure_optional(release_id, path, entries)
+            if data is None:
+                # Upstream does not have this path at this release. Printed and
+                # counted, because a series over two years contains real
+                # absences and a silent skip would leave a reader unable to tell
+                # a directory that did not exist from one nobody fetched.
+                n_absent += 1
+                print(f"  {'absent':>10s}  {path}")
+                continue
             n_files += 1
             print(f"  {len(data):>10d}  {path}")
     lockmod.save(entries)
-    print(f"\nfetched {n_files} file(s); lock holds {len(entries)} entr(ies) "
-          f"({len(entries) - before} new)")
+    print(f"\nfetched {n_files} file(s), {n_absent} absent upstream; lock holds "
+          f"{len(entries)} entr(ies) ({len(entries) - before} new)")
     return 0
 
 
@@ -362,8 +370,11 @@ def cmd_witness(args) -> int:
     for vd in pinsmod.vector_dirs():
         if vd.algorithm not in wit.BATTERIES:
             continue
-        doc = json.loads(lockmod.ensure(
-            release_id, pinsmod.vector_path(vd.dir, pinsmod.REASON_FILE), entries))
+        raw = lockmod.ensure_optional(
+            release_id, pinsmod.vector_path(vd.dir, pinsmod.REASON_FILE), entries)
+        if raw is None:
+            continue
+        doc = json.loads(raw)
         for group in doc.get("testGroups", []):
             for test in group.get("tests", []):
                 reason = test.get("reason") or ""
@@ -468,6 +479,33 @@ def cmd_clauses_reconcile(args) -> int:
     return 0
 
 
+def _reference_clause_dirs(args, entries, vm) -> dict[str, set[str]]:
+    """For each clause, the vector directories it is applicable in.
+
+    Read from the newest release being measured, which carries the full
+    directory set, so it answers "where does this clause live when nothing is
+    missing". Derived rather than declared, so a directory upstream adds or
+    renames is picked up instead of needing a table here kept in step by hand.
+    """
+    import json
+
+    newest = sorted(_release_ids(args))[-1]
+    out: dict[str, set[str]] = {}
+    for vd in pinsmod.vector_dirs():
+        if vd.algorithm not in vm.BATTERIES:
+            continue
+        raw = lockmod.ensure_optional(
+            newest, pinsmod.vector_path(vd.dir, pinsmod.REASON_FILE), entries)
+        if raw is None:
+            continue
+        clause_ids = [p.clause_id for p in vm.BATTERIES[vd.algorithm]]
+        for row in vm.build(json.loads(raw), vd.dir, vd.algorithm, vd.mode):
+            for cid in clause_ids:
+                if cid not in row.not_applicable:
+                    out.setdefault(cid, set()).add(vd.dir)
+    return out
+
+
 def cmd_matrix(args) -> int:
     """Build the violation matrix and run the zero-column, masking and
     misattribution joins."""
@@ -478,6 +516,14 @@ def cmd_matrix(args) -> int:
 
     entries = lockmod.load()
     all_rows, all_cols, all_findings = [], [], []
+    # Which vector directories upstream did not have, per release. Measured at
+    # fetch time and read back here, because a clause evaluated only in a
+    # directory that did not yet exist must report NOT_PRESENT and not ABSENT.
+    # Reporting it as ABSENT would say "the suite had a gap here for two years"
+    # where the truth is that there was no suite here to have a gap in, which is
+    # the largest false finding this project could publish.
+    absent_dirs: dict[str, set[str]] = {}
+    reference_dirs = _reference_clause_dirs(args, entries, vm)
     # Clause columns are per algorithm. Evaluating an ML-KEM clause against an
     # ML-DSA case would report six spurious ABSENT columns and a coverage rate
     # of zero, which is a statement about the battery rather than the corpus.
@@ -493,7 +539,14 @@ def cmd_matrix(args) -> int:
             if args.dir and args.dir not in vd.dir:
                 continue
             path = pinsmod.vector_path(vd.dir, pinsmod.REASON_FILE)
-            doc = json.loads(lockmod.ensure(release_id, path, entries))
+            raw = lockmod.ensure_optional(release_id, path, entries)
+            if raw is None:
+                # Upstream has no such directory at this release. Recorded so the
+                # column logic can tell NOT_PRESENT from ABSENT, and skipped
+                # rather than counted as zero cases.
+                absent_dirs.setdefault(release_id, set()).add(vd.dir)
+                continue
+            doc = json.loads(raw)
             by_algo.setdefault(vd.algorithm, []).extend(
                 vm.build(doc, vd.dir, vd.algorithm, vd.mode))
 
@@ -504,6 +557,20 @@ def cmd_matrix(args) -> int:
             rows = by_algo[algorithm]
             clause_ids = [p.clause_id for p in vm.BATTERIES[algorithm]]
             cols = vm.columns(rows, clause_ids)
+            gone = absent_dirs.get(release_id, set())
+            if gone:
+                # A clause is NOT_PRESENT only when every directory it is
+                # applicable in is absent here. A clause that merely lost one of
+                # several directories is still measurable, and the cases it lost
+                # are a coverage fact and not a representability one.
+                #
+                # The reference map comes from the newest release, which carries
+                # the full directory set, so it says where each clause belongs
+                # when nothing is missing.
+                for c in cols:
+                    where = reference_dirs.get(c.clause_id)
+                    if where and where <= gone:
+                        c.not_present = True
             findings = misattr.check(rows, labels, known)
 
             print(f"\n  {algorithm}  ({len(rows)} cases)")
@@ -793,8 +860,17 @@ def cmd_diff(args) -> int:
         if args.dir and args.dir not in vd.dir:
             continue
         path = pinsmod.vector_path(vd.dir, pinsmod.REASON_FILE)
-        old = json.loads(lockmod.ensure(a.id, path, entries))
-        new = json.loads(lockmod.ensure(b.id, path, entries))
+        old_raw = lockmod.ensure_optional(a.id, path, entries)
+        new_raw = lockmod.ensure_optional(b.id, path, entries)
+        if old_raw is None or new_raw is None:
+            # A directory present at one end of the pair and not the other is
+            # the appearance or removal of a whole vector set, which is a bigger
+            # event than a case-level diff and is reported by the census.
+            print(f"  {vd.dir}: present at "
+                  f"{a.id if old_raw is not None else b.id} only")
+            continue
+        old = json.loads(old_raw)
+        new = json.loads(new_raw)
         d = diffmod.diff_dir(vd.dir, vd.mode, a.id, b.id, old, new)
         rows.append(d.as_record())
         if not d.changed:
@@ -901,9 +977,12 @@ def cmd_boundary(args) -> int:
         for vd in pinsmod.vector_dirs():
             if vd.algorithm not in ("ML-DSA", "ML-KEM"):
                 continue
-            doc = json.loads(lockmod.ensure(
+            raw = lockmod.ensure_optional(
                 release_id, pinsmod.vector_path(vd.dir, pinsmod.REASON_FILE),
-                entries).decode("utf-8-sig"))
+                entries)
+            if raw is None:
+                continue
+            doc = json.loads(raw.decode("utf-8-sig"))
             fn = bd.mldsa_margins if vd.algorithm == "ML-DSA" else bd.mlkem_margins
             for group in doc.get("testGroups", []):
                 for case in group.get("tests", []):
@@ -1123,9 +1202,12 @@ def cmd_forms(args) -> int:
         for vd in pinsmod.vector_dirs():
             if vd.algorithm != "ML-DSA":
                 continue
-            doc = json.loads(lockmod.ensure(
+            raw = lockmod.ensure_optional(
                 release_id, pinsmod.vector_path(vd.dir, pinsmod.REASON_FILE),
-                entries).decode("utf-8-sig"))
+                entries)
+            if raw is None:
+                continue
+            doc = json.loads(raw.decode("utf-8-sig"))
             for group in doc.get("testGroups", []):
                 for case in group.get("tests", []):
                     rows += fm.hint_ordering_forms(case, group, release_id, vd.dir)
@@ -1177,12 +1259,19 @@ def cmd_divergence(args) -> int:
     keys, sources = [], []
     for rel in releases:
         for vdir in dirs:
-            projection = json.loads(
-                lockmod.ensure(rel.id, pinsmod.vector_path(vdir, pinsmod.REASON_FILE),
-                               entries).decode("utf-8-sig"))
-            keys += dv.measure_release(rel.id, projection, vdir)
+            raw = lockmod.ensure_optional(
+                rel.id, pinsmod.vector_path(vdir, pinsmod.REASON_FILE), entries)
+            if raw is None:
+                continue
+            keys += dv.measure_release(
+                rel.id, json.loads(raw.decode("utf-8-sig")), vdir)
         for src in pinsmod.manipulator_files():
-            data = lockmod.ensure(rel.id, src, entries)
+            data = lockmod.ensure_optional(rel.id, src, entries)
+            if data is None:
+                # The producer sources are pinned per release precisely so their
+                # invariance is measured. A release where one does not exist is
+                # part of that measurement and not a failure of it.
+                continue
             sources.append(dv.digest_source(rel.id, rel.commit, src, data))
     lockmod.save(entries)
 
@@ -1236,7 +1325,10 @@ def cmd_divergence(args) -> int:
     margins, msum = [], []
     zpath = pinsmod.vector_path("ML-DSA-sigVer-FIPS204", pinsmod.REASON_FILE)
     for rel in releases:
-        doc = json.loads(lockmod.ensure(rel.id, zpath, entries).decode("utf-8-sig"))
+        zraw = lockmod.ensure_optional(rel.id, zpath, entries)
+        if zraw is None:
+            continue
+        doc = json.loads(zraw.decode("utf-8-sig"))
         margins += dv.z_margins(doc, rel.id, "modified signature - z")
     lockmod.save(entries)
     if margins:

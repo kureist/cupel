@@ -8,7 +8,6 @@ fails loudly instead of quietly changing a measurement.
 
 from __future__ import annotations
 
-import contextlib
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -54,6 +53,13 @@ class EntryMap(dict):
     def __init__(self, path: Path):
         super().__init__()
         self.path = path
+        # Paths upstream does not have at a given release. Recorded because the
+        # series needs it: the vector directory set grew from five to ten, and a
+        # clause whose directory did not exist at a release is NOT_PRESENT, which
+        # is a different fact from measured and empty. Kept in the lock rather
+        # than a sibling file because the lock is already the record of what
+        # upstream held at each pin, and absence is part of that record.
+        self.absent: set[tuple[str, str]] = set()
 
 
 _OPEN: list[EntryMap] = []
@@ -82,6 +88,8 @@ def load(path: str | Path = LOCK) -> dict[tuple[str, str], Entry]:
     if not p.exists():
         return out
     data = tomllib.loads(p.read_text(encoding="utf-8"))
+    for row in data.get("absent", []):
+        out.absent.add((row["release"], row["path"]))
     for row in data.get("entry", []):
         e = Entry(
             release=row["release"],
@@ -109,9 +117,20 @@ def save(entries: dict[tuple[str, str], Entry], path: str | Path = LOCK) -> int:
         "# reproduces them, and the recorded hash proves what was run even if",
         "# upstream force-pushes or edits a file in place.",
         "#",
-        "# Regenerate with:  python -m cupel vectors fetch",
+        "# Regenerate with:  python -m cupel vectors fetch --release all",
+        "#",
+        "# An [[absent]] block records a path upstream does not have at that",
+        "# release. That is data, not a failure: the vector directory set grew",
+        "# from five to ten across the pinned series.",
         "",
     ]
+    for release, path in sorted(getattr(entries, "absent", ())):
+        lines += [
+            "[[absent]]",
+            f'release = "{_toml_escape(release)}"',
+            f'path    = "{_toml_escape(path)}"',
+            "",
+        ]
     for key in sorted(entries):
         e = entries[key]
         lines += [
@@ -132,26 +151,24 @@ def now_utc() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-@contextlib.contextmanager
-def session(path: str | Path = LOCK):
-    """Load the lock, yield it, and save it even if the body raises.
+def ensure_optional(release_id: str, path: str, entries: dict,
+                    repo: str | None = None) -> bytes | None:
+    """Like `ensure`, but returns None when upstream has no such path.
 
-    Every command that fetches used to load, work, and save at the end, so any
-    exception in between discarded the whole invocation's downloads: the bytes
-    were in the content-addressed cache but nothing recorded which
-    (release, path) they answered, so the next run fetched them again. That was
-    survivable at three releases and is not at eleven, where one absent path in
-    the middle of a sweep would throw away hundreds of megabytes of work.
-
-    Saving on the way out is safe because an entry is only added after its digest
-    has been verified; a partial lock is a smaller true lock and never a wrong
-    one.
+    For callers that iterate the vector directories over a series of releases,
+    where an absent directory is the expected answer and not an error. The
+    absence is recorded on the entry map so it survives into the lock and can be
+    read back by the analysis, which needs to tell NOT_PRESENT from ABSENT.
     """
-    entries = load(path)
+    key = (release_id, path)
+    if key in getattr(entries, "absent", ()):
+        return None
     try:
-        yield entries
-    finally:
-        save(entries, path)
+        return ensure(release_id, path, entries, repo)
+    except fetchmod.NotPresent:
+        if hasattr(entries, "absent"):
+            entries.absent.add(key)
+        return None
 
 
 def ensure(release_id: str, path: str, entries: dict, repo: str | None = None) -> bytes:

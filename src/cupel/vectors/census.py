@@ -82,10 +82,20 @@ class DirCensus:
         }
 
 
-def census_dir(release_id: str, vdir: pinsmod.VectorDir, entries: dict) -> DirCensus:
-    """Count one vector directory at one pinned release."""
+def census_dir(release_id: str, vdir: pinsmod.VectorDir,
+               entries: dict) -> DirCensus | None:
+    """Count one vector directory at one pinned release, or None if upstream
+    has no such directory there.
+
+    None is a real answer over a series spanning two years: the two `-tr1`
+    directories first appear at v1.1.0.43 and are absent at the eight releases
+    before it. Counting an absent directory as zero cases would put a zero into
+    the census that reads as an empty vector set rather than as no vector set.
+    """
     ip_path = pinsmod.vector_path(vdir.dir, pinsmod.REASON_FILE)
-    raw = lockmod.ensure(release_id, ip_path, entries)
+    raw = lockmod.ensure_optional(release_id, ip_path, entries)
+    if raw is None:
+        return None
     doc = json.loads(raw)
 
     c = DirCensus(release=release_id, dir=vdir.dir, algorithm=vdir.algorithm, mode=vdir.mode)
@@ -122,7 +132,10 @@ def census_dir(release_id: str, vdir: pinsmod.VectorDir, entries: dict) -> DirCe
 
 def run(release_id: str, entries: dict) -> tuple[list[DirCensus], list[dict]]:
     """Census every pinned vector directory at one release."""
-    censuses = [census_dir(release_id, vd, entries) for vd in pinsmod.vector_dirs()]
+    # Directories upstream does not have at this release drop out rather than
+    # appearing as zero. `vectors fetch` records which, in data/vectors/lock.toml.
+    censuses = [c for c in (census_dir(release_id, vd, entries)
+                            for vd in pinsmod.vector_dirs()) if c is not None]
     histogram = []
     for c in censuses:
         for reason, n in sorted(c.reasons.items()):

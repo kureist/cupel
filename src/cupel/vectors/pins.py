@@ -24,6 +24,10 @@ class Release:
     committed: str
     subject: str
     note: str
+    # The upstream release tag, where the pin is one. A laboratory receives a
+    # tagged release and not a commit, so this is the name a reader recognises.
+    # Empty for a pin taken at a bare commit between releases.
+    tag: str = ""
 
 
 @dataclass(frozen=True)
@@ -55,6 +59,7 @@ def releases(pins: dict | None = None) -> list[Release]:
             committed=r.get("committed", ""),
             subject=r.get("subject", ""),
             note=r.get("note", ""),
+            tag=r.get("tag", ""),
         )
         for r in data
     ]

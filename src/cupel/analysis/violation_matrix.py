@@ -145,9 +145,29 @@ class ColumnSummary:
     n_violating: int = 0
     n_isolated: int = 0
     co_violated_with: dict[str, int] = field(default_factory=dict)
+    # True when the vector directories this clause is evaluated in did not exist
+    # at the release being measured. See `status`.
+    not_present: bool = False
 
     @property
     def status(self) -> str:
+        """ABSENT, MASKED, COVERED, or NOT_PRESENT.
+
+        The fourth exists because the corpus is now measured across two years and
+        the vector directory set changed inside that window: the two `-tr1`
+        directories do not exist at the older pins. Without it, a clause
+        evaluated only in a directory that upstream had not yet created reports
+        zero violations and therefore ABSENT, which reads as "the suite had a gap
+        here for two years" when the truthful statement is that there was no
+        suite here to have a gap in.
+
+        That is the most damaging error this project could publish, because it
+        would be a large, confident, false finding in exactly the direction the
+        paper argues. The distinction rests on measured data: `vectors fetch`
+        records every absent path in data/vectors/lock.toml.
+        """
+        if self.not_present:
+            return "NOT_PRESENT"
         if self.n_violating == 0:
             return "ABSENT"
         if self.n_isolated == 0:
