@@ -33,6 +33,27 @@ def _release_ids(args) -> list[str]:
     return [pinsmod.latest_release().id]
 
 
+def _series_release_ids(args) -> list[str]:
+    """Releases for a command that REPLACES a whole-series file.
+
+    These commands write the file entire, so defaulting them to the newest pin
+    means a bare invocation silently rewrites an eleven-release file with one
+    release's rows. Artifact evaluation found exactly that: the README recipe
+    runs `clauses disposition` with no `--release`, and it truncated
+    derivation_d3.jsonl, disposition_bounds.jsonl and reconciliation.jsonl to the
+    newest pin without a word. Nothing failed, the numbers changed, and a
+    reviewer following the documented recipe got a different artifact from ours.
+
+    So the default here is the whole series, and `--release` narrows it. A
+    narrowed run still replaces the file, which is what the caller asked for; the
+    SER-2 control then fails, naming the file and the missing releases, so a
+    partial file cannot pass for a complete one.
+    """
+    if args.release:
+        return _release_ids(args)
+    return [r.id for r in pinsmod.releases()]
+
+
 def _only_release(args, command: str) -> str:
     """Resolve a single pin for commands that measure one.
 
@@ -108,7 +129,7 @@ def cmd_vectors_verify(args) -> int:
 def cmd_vectors_census(args) -> int:
     entries = lockmod.load()
     all_census, all_hist = [], []
-    for release_id in _release_ids(args):
+    for release_id in _series_release_ids(args):
         censuses, histogram = censusmod.run(release_id, entries)
         all_census += [c.as_record() for c in censuses]
         all_hist += histogram
@@ -181,7 +202,7 @@ def cmd_clauses_disposition(args) -> int:
     # release is a harder bound than an enum with no negative members, and
     # collapsing the two would hide the growth entirely.
     all_members, all_bounds = [], []
-    for release_id in _release_ids(args):
+    for release_id in _series_release_ids(args):
         members, absent = [], []
         for path in pinsmod.disposition_files():
             raw = lockmod.ensure_optional(release_id, path, entries)
@@ -545,7 +566,7 @@ def cmd_matrix(args) -> int:
     known = {p.clause_id for battery in vm.BATTERIES.values() for p in battery}
     labels = misattr.load_labels()
 
-    for release_id in _release_ids(args):
+    for release_id in _series_release_ids(args):
         rel = pinsmod.release(release_id)
         by_algo: dict[str, list] = {}
         for vd in pinsmod.vector_dirs():
@@ -1038,7 +1059,7 @@ def cmd_boundary(args) -> int:
     entries = lockmod.load()
     rows = []
     n_inapplicable = 0
-    for release_id in _release_ids(args):
+    for release_id in _series_release_ids(args):
         for vd in pinsmod.vector_dirs():
             if vd.algorithm not in ("ML-DSA", "ML-KEM"):
                 continue
@@ -1263,7 +1284,7 @@ def cmd_forms(args) -> int:
 
     entries = lockmod.load()
     rows = []
-    for release_id in _release_ids(args):
+    for release_id in _series_release_ids(args):
         for vd in pinsmod.vector_dirs():
             if vd.algorithm != "ML-DSA":
                 continue

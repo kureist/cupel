@@ -129,8 +129,17 @@ def diff_dir(vdir: str, mode: str, from_release: str, to_release: str,
         return per_group
 
     comp_old, comp_new = composition(old), composition(new)
-    d.n_groups = len(comp_new)
-    for key in comp_old.keys() | comp_new.keys():
+    # The denominator is the union, and getting this wrong crashed the differ.
+    # It was the new side's group count while the numerator ranged over the
+    # union, so a release pair where the old side carries groups the new side
+    # drops produced a rate of 30 over 24, which `Rate` refuses to build. It was
+    # right to refuse: a group that disappears is a recomposition and has to be
+    # inside the population it is counted against. The one pair in this series
+    # that hits it is r2024-11-05 to r2025-02-21, where ML-DSA sigVer is rebuilt
+    # from 45 cases into 180 with a different group structure.
+    keys = comp_old.keys() | comp_new.keys()
+    d.n_groups = len(keys)
+    for key in keys:
         if comp_old.get(key) != comp_new.get(key):
             d.n_groups_recomposed += 1
 

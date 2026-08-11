@@ -456,6 +456,19 @@ def _pred1():
                 r.get("exercised", {}).get("verdict")
     checked = unacknowledged = 0
     unmeasured, unscored, failures = [], [], []
+    # A prediction's record is worth what the prediction risked. A strengthening
+    # mutant's SURVIVES is entailed by the boundary census: if no valid case
+    # sits within the tightened margin, no verdict can change, and control
+    # BND-1 joins the census to those verdicts and finds them consistent. Such a
+    # prediction carries no independent evidential weight and reporting it in
+    # one pooled record inflates the record. The permissive predictions are the
+    # risky ones: whether a negative case reaches a guard is not determined by
+    # any margin, and every prediction this project has got wrong is in that
+    # class. Counted separately, so the pooled number cannot flatter us.
+    # [checked, contradicted]. Contradicted counts every prediction the verdict
+    # disagreed with, acknowledged or not, because the record a reader wants is
+    # how often the instrument was wrong and not how often we forgot to say so.
+    by_class = {"deductive": [0, 0], "risky": [0, 0]}
     for f in sorted((DATA / "mutations").rglob("*.toml")):
         rec = tomllib.loads(f.read_text(encoding="utf-8"))
         post = rec.get("postcondition", {})
@@ -479,12 +492,20 @@ def _pred1():
             if actual is None or want is None:
                 continue
             checked += 1
+            kind = ("deductive" if rec.get("kill_mode") == "accept_flip"
+                    and want == "SURVIVED" else "risky")
+            by_class[kind][0] += 1
+            if want != actual:
+                by_class[kind][1] += 1
             if want != actual and not post.get("outcome"):
                 unacknowledged += 1
                 failures.append(f"{mid}@{release}: predicted {want}, got {actual}")
     if not checked and not unmeasured:
         return None, "no predictions with recorded verdicts"
-    msg = f"{checked} clause-release predictions checked, {unacknowledged} failed"
+    split = ", ".join(f"{k} {v[0]} checked and {v[1]} contradicted"
+                      for k, v in sorted(by_class.items()) if v[0])
+    msg = (f"{checked} clause-release predictions checked, {unacknowledged} "
+           f"contradicted without an acknowledgement ({split})")
     if failures:
         msg += ": " + "; ".join(failures[:4])
     if unacknowledged:
@@ -661,6 +682,83 @@ def _bnd1():
         return None, (msg + f"; {len(unjoined)} strict verdict(s) have no census "
                             f"entry and were not joined: {sorted(unjoined)}")
     return True, msg
+
+
+@control("SER-2", "every whole-series file covers every pinned release")
+def _ser2():
+    """A partial file must not be able to pass for a complete one.
+
+    Several commands write a results file entire, and they used to default to
+    the newest pin, so running one without `--release` replaced an eleven-release
+    file with one release's rows. Artifact evaluation found it by following the
+    README recipe: `clauses disposition` truncated derivation_d3.jsonl,
+    disposition_bounds.jsonl and reconciliation.jsonl, nothing failed, and every
+    number downstream changed. The default is now the whole series, and this
+    control is the part that survives someone changing it back.
+
+    Files carrying per-release rows must carry rows for every release in
+    data/pins.toml. Files that legitimately cover fewer are listed with the
+    reason, and the reason is always a substrate's compatibility window rather
+    than a command's default, since the first is a fact about upstream and the
+    second is a bug.
+    """
+    import tomllib
+
+    pins_path = REPO / "data" / "pins.toml"
+    if not pins_path.exists():
+        return None, "no pin file"
+    pinned = {r["id"] for r in
+              tomllib.loads(pins_path.read_text(encoding="utf-8"))
+              .get("acvp_server", {}).get("releases", [])}
+    if not pinned:
+        return None, "no releases pinned"
+
+    # Files whose release set is decided by something other than the pin list,
+    # each with the reason. A verdict exists only where a substrate reproduces
+    # the corpus, and a diff is named for the pair it compares.
+    EXEMPT = {
+        "verdicts.jsonl": "a verdict exists only inside a substrate's window",
+        "percase.jsonl": "same, and only where the harness reports per case",
+        "boundary_margins.jsonl": "no row where a parameter set has no valid case",
+        "misattribution.jsonl": "no row where an algorithm ships no scored label",
+    }
+    # A release whose input the lock records as absent upstream cannot produce a
+    # row, and demanding one would be the SER-1 error in the other direction:
+    # inventing a measurement where there was nothing to measure. The exemption
+    # is derived from the lock rather than asserted here, so it holds only while
+    # the evidence does. This control's job is the releases that ARE fetchable
+    # and got dropped anyway.
+    lock_path = REPO / "data" / "vectors" / "lock.toml"
+    absent_at = {}
+    if lock_path.exists():
+        for row in tomllib.loads(lock_path.read_text(encoding="utf-8")).get("absent", []):
+            absent_at.setdefault(row["release"], set()).add(row["path"])
+    fully_absent = {rel for rel, paths in absent_at.items() if paths}
+
+    checked, short = 0, []
+    for path in sorted(RESULTS.glob("*.jsonl")) + sorted(
+            (REPO / "data" / "clauses" / "generated").glob("*.jsonl")):
+        if path.name.startswith("diff_"):
+            continue
+        rows = list(jsonl.read(path))
+        seen = {r["release"] for r in rows if isinstance(r, dict) and r.get("release")}
+        if not seen:
+            continue
+        checked += 1
+        missing = pinned - seen
+        # Only count a release as dropped where the corpus had something to
+        # measure. `fully_absent` names releases where at least one input this
+        # repository fetches did not exist upstream, and a file built from one
+        # of those inputs legitimately has no row there.
+        unexplained = sorted(missing - fully_absent)
+        if unexplained and path.name not in EXEMPT:
+            short.append(f"{path.name} covers {len(seen)} of {len(pinned)}, "
+                         f"missing {unexplained} with no recorded absence")
+    note = (f"{checked} per-release file(s) checked against {len(pinned)} pins, "
+            f"{len(EXEMPT)} exempt with a recorded reason")
+    if short:
+        return False, note + "; " + "; ".join(short)
+    return True, note
 
 
 @control("SER-1", "absent upstream and measured-empty are never confused")
