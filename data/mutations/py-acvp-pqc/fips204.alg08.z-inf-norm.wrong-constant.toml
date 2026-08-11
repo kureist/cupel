@@ -52,3 +52,31 @@ Registered before the run.
 "r2026-07-24" = "SURVIVED"
 "r2026-07-28" = "SURVIVED"
 "r2026-07-31" = "SURVIVED"
+
+# Registered before the sweep that measures these eight releases, and derived
+# from the triage the method describes rather than from expectation:
+#
+#   column ABSENT  -> SURVIVED. Sound. No applicable case violates the clause, so
+#                     the branch is never taken and removing it cannot change a
+#                     verdict.
+#   column COVERED -> KILLED.   Conditional, and the direction this project has
+#                     already been wrong in once. "Isolated" means isolated among
+#                     the clauses the battery models, so an unmodelled backstop
+#                     can reject the same case and move the rejection site
+#                     without changing the verdict.
+#   strengthening  -> SURVIVED where results/boundary_margins.jsonl reports the
+#                     boundary unreached in the directories that put a verifier
+#                     under test.
+#   sentinel       -> KILLED at every release, or the run is void.
+#
+# A disagreement is the finding, not a defect to be tidied away: the outcome
+# field records it and the prose above is never edited.
+"r2024-10-07" = "SURVIVED"
+"r2024-11-05" = "SURVIVED"
+"r2025-02-21" = "SURVIVED"
+"r2025-04-24" = "SURVIVED"
+"r2025-07-22" = "SURVIVED"
+"r2025-11-03" = "SURVIVED"
+"r2026-04-16" = "SURVIVED"
+"r2026-07-20" = "SURVIVED"
+
