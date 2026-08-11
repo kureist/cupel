@@ -980,6 +980,77 @@ def headline(state: dict) -> int:
     return 0
 
 
+def section_boundaries() -> dict:
+    """Where the valid cases sit relative to each boundary a strict mutant moves.
+
+    A strengthening mutant survives when no valid case sits near the boundary it
+    tightens, so this is the census that predicts those verdicts. It is reported
+    here because review asked the sharper question behind the zero-hint result:
+    not whether one release happened to carry an empty hint polynomial, but
+    whether anything in the generator ever puts one where a verifier would see
+    it.
+
+    The split that answers it is between the two populations. A signature
+    generation case is scored against the signer's output and never reaches a
+    verifier, so an empty hint polynomial there cannot kill a verifier mutant. A
+    verification case can. The corpus produces empty hint polynomials at a low
+    but non-zero rate in the generation directories at almost every release, and
+    the verification directories hold twelve valid cases per parameter set at
+    every release in the series. Nothing places a case at the boundary; the
+    verification set is a small sample of the same distribution, and it catches
+    the case when it happens to.
+    """
+    _rule("Boundary census")
+    rows = _rows(RESULTS / "boundary_margins.jsonl")
+    if not rows:
+        print(f"  boundary margins: {NA} (census not yet run)")
+        return {"defined": False}
+
+    hint = [r for r in rows if r["clause_id"] == "fips204.alg21.hint-decode"]
+    if not hint:
+        print(f"  zero-hint census: {NA}")
+        return {"defined": False}
+
+    per_release = {}
+    for release in sorted({r["release"] for r in hint}):
+        rs = [r for r in hint if r["release"] == release]
+        gen = [r for r in rs if not r.get("tests_a_verifier")]
+        ver = [r for r in rs if r.get("tests_a_verifier")]
+        n_gen = sum(r["n_valid_cases"] for r in gen)
+        k_gen = sum(r["n_at_boundary"] for r in gen)
+        n_ver = sum(r["n_valid_cases"] for r in ver)
+        k_ver = sum(r["n_at_boundary"] for r in ver)
+        # The probability that a verification set of this size, drawn from the
+        # rate the generation set exhibits, contains at least one empty hint
+        # polynomial. Binomial, which assumes independence between cases; the
+        # generator draws each case from its own signing run, so that is the
+        # right first approximation and it is stated rather than hidden.
+        p_at_least_one = NA
+        if n_gen and n_ver:
+            rate = k_gen / n_gen
+            p_at_least_one = f"{1 - (1 - rate) ** n_ver:.3f}"
+        print(f"\n  {release}")
+        print("    " + Rate(k_gen, n_gen,
+                            "generation cases with an empty hint polynomial").render())
+        print("    " + Rate(k_ver, n_ver,
+                            "verification cases with one, which is what a verifier sees").render())
+        print(f"    P(at least one in {n_ver} verification cases at the "
+              f"generation rate): {p_at_least_one}")
+        per_release[release] = {"n_gen": n_gen, "k_gen": k_gen,
+                                "n_ver": n_ver, "k_ver": k_ver}
+
+    caught = sorted(r for r, v in per_release.items() if v["k_ver"])
+    print()
+    print("  " + Rate(len(caught), len(per_release),
+                      "releases whose verification set carries one").render())
+    for r in caught:
+        print(f"      {r}")
+    print("  Nothing in the generator places a valid case at this boundary. The")
+    print("  verification set is a small sample of the same distribution, so")
+    print("  whether the case is present is a matter of how the sample fell.")
+    return {"defined": True, "per_release": per_release, "n_caught": len(caught)}
+
+
 SECTIONS = {
     "pins": section_pins,
     "corpus": section_corpus,
@@ -990,6 +1061,7 @@ SECTIONS = {
     "clauses": section_clauses,
     "columns": section_columns,
     "mechanisms": section_mechanisms,
+    "boundaries": section_boundaries,
     "witness": section_witness,
     "divergence": section_divergence,
     "verdicts": section_verdicts,
