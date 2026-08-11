@@ -210,13 +210,33 @@ def _mut1():
 
 @control("MUT-5", "every declared sentinel was killed")
 def _mut5():
-    """A surviving sentinel voids its run. If one is recorded as surviving, the
-    verdicts beside it are not evidence of anything."""
+    """A surviving sentinel voids its release. Survivors are counted and named.
+
+    Review found this control reporting every sentinel killed, because the
+    surviving rows had been deleted from the only file it reads: a denominator
+    computed after its failures were removed is not a control, and this is the one
+    place the instrument admits its oracle failed. Rows are now marked instead of
+    deleted, so a survivor appears here.
+
+    The rule: a sentinel may survive only where its release is marked void, and a
+    void release is one whose verdicts are excluded from every coverage claim. A
+    survivor at a release still counted is a failure.
+    """
     rows = [r for r in jsonl.read(RESULTS / "verdicts.jsonl") if r.get("is_sentinel")]
     if not rows:
         return None, "no sentinel verdicts recorded"
     alive = [r for r in rows if r.get("exercised", {}).get("verdict") != "KILLED"]
-    return not alive, f"{len(alive)} of {len(rows)} sentinel runs survived"
+    unexplained = [r for r in alive if not r.get("voided")]
+
+    def where(rs):
+        return sorted({r.get("target", "?") + "@" + r.get("release", "?") for r in rs})
+
+    note = f"{len(alive)} of {len(rows)} sentinel runs survived"
+    if alive and not unexplained:
+        note += f", every one at a voided release: {where(alive)}"
+    if unexplained:
+        note += f"; {len(unexplained)} at releases NOT marked void: {where(unexplained)}"
+    return not unexplained, note
 
 
 @control("WIT-1", "every witness violates exactly the clause it claims")
@@ -427,6 +447,10 @@ def _pred1():
     # them, silently, with every record still present and looking checked.
     verd = {}
     for r in jsonl.read(RESULTS / "verdicts.jsonl"):
+        if r.get("voided"):
+            # Not evidence: the sentinel survived at this release, so nothing
+            # measured there confirms or contradicts a prediction.
+            continue
         if r.get("release") and r.get("mutation_id"):
             verd.setdefault(r["mutation_id"], {})[r["release"]] = \
                 r.get("exercised", {}).get("verdict")
@@ -594,7 +618,7 @@ def _bnd1():
     verd = {}
     for r in jsonl.read(RESULTS / "verdicts.jsonl"):
         if (r.get("direction") == "strict" and r.get("release")
-                and not r.get("is_sentinel")):
+                and not r.get("is_sentinel") and not r.get("voided")):
             verd.setdefault((r["clause_id"], r["release"]), set()).add(
                 r.get("exercised", {}).get("verdict"))
     if not margins or not verd:

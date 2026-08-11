@@ -870,8 +870,16 @@ def cmd_measure(args) -> int:
         print(f"\n  SENTINEL SURVIVED at {', '.join(sorted(voided))}. Those "
               f"releases are void:\n  the harness did not demonstrably reach the "
               f"corpus there, so no verdict from them is\n  evidence. They are "
-              f"dropped; the remaining releases stand.", file=sys.stderr)
-        rows = [r for r in rows if r["release"] not in voided]
+              f"marked, and the remaining releases stand.", file=sys.stderr)
+        # Marked, not deleted. Deleting them removed the surviving sentinels from
+        # the only file MUT-5 reads, so the control reported every sentinel killed
+        # because the failures were gone before it looked. A control computed
+        # after its failures were removed is not a control. Downstream consumers
+        # exclude voided rows from coverage claims; the evidence stays.
+        for r in rows:
+            if r["release"] in voided:
+                r["voided"] = True
+                r["voided_reason"] = "a declared sentinel survived at this release"
 
     RESULTS.mkdir(parents=True, exist_ok=True)
     # Keyed on (target, release), so measuring one pin adds to the file instead

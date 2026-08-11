@@ -683,6 +683,11 @@ def section_verdicts() -> dict:
     # a guard accepts a subset of what deleting the guard accepts, so any case
     # that kills the weaker mutant kills the stronger one too. The classes can
     # therefore never disagree in the direction that would matter.
+    # Voided rows are evidence and not coverage. A release where a declared
+    # sentinel survived is one where the harness did not demonstrably reach the
+    # corpus, so its verdicts stay in the file for MUT-5 to count and are excluded
+    # from every count below.
+    rows = [r for r in rows if not r.get("voided")]
     permissive = [r for r in rows if r.get("direction", "permissive") == "permissive"]
     strict = [r for r in rows if r.get("direction") == "strict"]
 
