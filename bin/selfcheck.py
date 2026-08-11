@@ -684,6 +684,40 @@ def _bnd1():
     return True, msg
 
 
+@control("SER-3", "no case label is classified against the case's own expectation")
+def _ser3():
+    """Two modules believed different things about the same string.
+
+    A vector case carries both a disposition label and its own expected outcome,
+    so our reading of the label can be checked against what the case declares.
+    Nothing checked it, and upstream changed its vocabulary at v1.1.0.38: before
+    that release a positive control was labelled `no modification`, which the
+    census read as negative. 99 valid cases per release at the two oldest pins
+    were counted as negative cases, the negative count the paper quotes as the
+    start of its series more than doubled, and `derive_disposition.py` had
+    already been taught the correct reading for the enum derivation while the
+    census had not.
+
+    The census now records every label whose classification disagrees with its
+    case's `testPassed`, and this refuses to pass while any remain. It is the
+    check that makes the vocabulary change a controlled fact rather than
+    something we happen to have noticed.
+    """
+    rows = list(jsonl.read(RESULTS / "census.jsonl"))
+    if not rows:
+        return None, "census not built"
+    bad = {}
+    for r in rows:
+        for label in r.get("unknown_labels", []):
+            bad.setdefault(label, set()).add(r["release"])
+    n_cases = sum(r.get("n_cases", 0) for r in rows)
+    note = f"{n_cases} cases checked across {len({r['release'] for r in rows})} releases"
+    if bad:
+        detail = "; ".join(f"{k!r} at {len(v)} release(s)" for k, v in sorted(bad.items()))
+        return False, f"{note}; label and expectation disagree: {detail}"
+    return True, note + ", every label agrees with its case's declared outcome"
+
+
 @control("SER-2", "every whole-series file covers every pinned release")
 def _ser2():
     """A partial file must not be able to pass for a complete one.
@@ -716,11 +750,15 @@ def _ser2():
     # Files whose release set is decided by something other than the pin list,
     # each with the reason. A verdict exists only where a substrate reproduces
     # the corpus, and a diff is named for the pair it compares.
+    # Only files that genuinely cannot cover the series. Three more were listed
+    # here on the assumption that they could not, and all three do cover eleven
+    # releases; the exemptions were dead weight that turned into holes. Artifact
+    # evaluation truncated boundary_margins.jsonl from 255 rows to 33 and this
+    # control stayed green, which is the failure it exists to prevent. An
+    # exemption now has to be earned by a file that has never covered the series.
     EXEMPT = {
-        "verdicts.jsonl": "a verdict exists only inside a substrate's window",
-        "percase.jsonl": "same, and only where the harness reports per case",
-        "boundary_margins.jsonl": "no row where a parameter set has no valid case",
-        "misattribution.jsonl": "no row where an algorithm ships no scored label",
+        "percase.jsonl": "per-case records exist only where a harness reports "
+                         "them, which is three releases on one substrate",
     }
     # A release whose input the lock records as absent upstream cannot produce a
     # row, and demanding one would be the SER-1 error in the other direction:

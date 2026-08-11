@@ -23,16 +23,33 @@ from . import pins as pinsmod
 
 # A case is a positive control when its label says so. NIST spells these out
 # per algorithm rather than using a flag, so the prefixes are matched rather
-# than guessed, and an unrecognised label is reported instead of assumed.
+# than guessed, and a label whose classification contradicts the case's own
+# expectation is reported instead of assumed.
 VALID_LABEL_PREFIXES = (
     "valid signature and message",
     "valid decapsulation",
     "valid encapsulation key",
 )
 
+# The upstream vocabulary changed at v1.1.0.38. Before it, a positive control in
+# the ML-KEM decapsulation and ML-DSA verification sets was labelled "no
+# modification"; after it, "valid decapsulation" and the rest. Missing this
+# counted 99 valid cases per release as negative at the two oldest pins, which
+# more than doubled the negative count the paper quotes as the start of its
+# series, and it went unnoticed because no check compared a label's
+# classification against what the case itself declares.
+#
+# Exact rather than prefix, because "no modification" is a complete label and a
+# prefix match on it would swallow anything upstream later builds on those two
+# words. `derive_disposition.py` already carried this fact for the enum
+# derivation and this module did not: one repository believing two things about
+# the same string is what the SER-3 control now refuses.
+VALID_LABEL_EXACT = frozenset({"no modification"})
+
 
 def is_valid_label(reason: str) -> bool:
-    return any(reason.startswith(p) for p in VALID_LABEL_PREFIXES)
+    return (reason in VALID_LABEL_EXACT
+            or any(reason.startswith(p) for p in VALID_LABEL_PREFIXES))
 
 
 @dataclass
@@ -124,8 +141,18 @@ def census_dir(release_id: str, vdir: pinsmod.VectorDir,
                 c.n_unlabelled += 1
             else:
                 c.reasons[reason] = c.reasons.get(reason, 0) + 1
-                if not is_valid_label(reason):
+                valid = is_valid_label(reason)
+                if not valid:
                     c.n_labelled_negative += 1
+                # The safeguard this dataclass declared and nothing wrote. A
+                # case carries both a label and its own expected outcome, so
+                # the two can be compared, and disagreement means our reading of
+                # the label is wrong rather than the corpus being strange. This
+                # is what would have caught "no modification" the day it
+                # appeared: 99 cases per release labelled negative by us and
+                # marked testPassed by upstream.
+                if passed is not None and valid != bool(passed):
+                    c.unknown_labels.append(reason)
     c.param_sets = sorted(param_sets)
     return c
 

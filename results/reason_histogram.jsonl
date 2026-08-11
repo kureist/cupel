@@ -1,8 +1,8 @@
 {"algorithm":"ML-KEM","dir":"ML-KEM-encapDecap-FIPS203","is_valid_label":false,"mode":"encapDecap","n":15,"reason":"modify ciphertext","release":"r2024-10-07","schema":"reason/1"}
-{"algorithm":"ML-KEM","dir":"ML-KEM-encapDecap-FIPS203","is_valid_label":false,"mode":"encapDecap","n":90,"reason":"no modification","release":"r2024-10-07","schema":"reason/1"}
+{"algorithm":"ML-KEM","dir":"ML-KEM-encapDecap-FIPS203","is_valid_label":true,"mode":"encapDecap","n":90,"reason":"no modification","release":"r2024-10-07","schema":"reason/1"}
 {"algorithm":"ML-DSA","dir":"ML-DSA-sigVer-FIPS204","is_valid_label":false,"mode":"sigVer","n":9,"reason":"modify message","release":"r2024-10-07","schema":"reason/1"}
 {"algorithm":"ML-DSA","dir":"ML-DSA-sigVer-FIPS204","is_valid_label":false,"mode":"sigVer","n":9,"reason":"modify signature","release":"r2024-10-07","schema":"reason/1"}
-{"algorithm":"ML-DSA","dir":"ML-DSA-sigVer-FIPS204","is_valid_label":false,"mode":"sigVer","n":9,"reason":"no modification","release":"r2024-10-07","schema":"reason/1"}
+{"algorithm":"ML-DSA","dir":"ML-DSA-sigVer-FIPS204","is_valid_label":true,"mode":"sigVer","n":9,"reason":"no modification","release":"r2024-10-07","schema":"reason/1"}
 {"algorithm":"ML-DSA","dir":"ML-DSA-sigVer-FIPS204","is_valid_label":false,"mode":"sigVer","n":9,"reason":"too many hints","release":"r2024-10-07","schema":"reason/1"}
 {"algorithm":"ML-DSA","dir":"ML-DSA-sigVer-FIPS204","is_valid_label":false,"mode":"sigVer","n":9,"reason":"z too large","release":"r2024-10-07","schema":"reason/1"}
 {"algorithm":"SLH-DSA","dir":"SLH-DSA-sigVer-FIPS205","is_valid_label":false,"mode":"sigVer","n":5,"reason":"invalid signature - signature is too large","release":"r2024-10-07","schema":"reason/1"}
@@ -13,10 +13,10 @@
 {"algorithm":"SLH-DSA","dir":"SLH-DSA-sigVer-FIPS205","is_valid_label":false,"mode":"sigVer","n":5,"reason":"modified signature - SIGHT modified","release":"r2024-10-07","schema":"reason/1"}
 {"algorithm":"SLH-DSA","dir":"SLH-DSA-sigVer-FIPS205","is_valid_label":true,"mode":"sigVer","n":15,"reason":"valid signature and message - signature should verify successfully","release":"r2024-10-07","schema":"reason/1"}
 {"algorithm":"ML-KEM","dir":"ML-KEM-encapDecap-FIPS203","is_valid_label":false,"mode":"encapDecap","n":15,"reason":"modify ciphertext","release":"r2024-11-05","schema":"reason/1"}
-{"algorithm":"ML-KEM","dir":"ML-KEM-encapDecap-FIPS203","is_valid_label":false,"mode":"encapDecap","n":90,"reason":"no modification","release":"r2024-11-05","schema":"reason/1"}
+{"algorithm":"ML-KEM","dir":"ML-KEM-encapDecap-FIPS203","is_valid_label":true,"mode":"encapDecap","n":90,"reason":"no modification","release":"r2024-11-05","schema":"reason/1"}
 {"algorithm":"ML-DSA","dir":"ML-DSA-sigVer-FIPS204","is_valid_label":false,"mode":"sigVer","n":9,"reason":"modify message","release":"r2024-11-05","schema":"reason/1"}
 {"algorithm":"ML-DSA","dir":"ML-DSA-sigVer-FIPS204","is_valid_label":false,"mode":"sigVer","n":9,"reason":"modify signature","release":"r2024-11-05","schema":"reason/1"}
-{"algorithm":"ML-DSA","dir":"ML-DSA-sigVer-FIPS204","is_valid_label":false,"mode":"sigVer","n":9,"reason":"no modification","release":"r2024-11-05","schema":"reason/1"}
+{"algorithm":"ML-DSA","dir":"ML-DSA-sigVer-FIPS204","is_valid_label":true,"mode":"sigVer","n":9,"reason":"no modification","release":"r2024-11-05","schema":"reason/1"}
 {"algorithm":"ML-DSA","dir":"ML-DSA-sigVer-FIPS204","is_valid_label":false,"mode":"sigVer","n":9,"reason":"too many hints","release":"r2024-11-05","schema":"reason/1"}
 {"algorithm":"ML-DSA","dir":"ML-DSA-sigVer-FIPS204","is_valid_label":false,"mode":"sigVer","n":9,"reason":"z too large","release":"r2024-11-05","schema":"reason/1"}
 {"algorithm":"SLH-DSA","dir":"SLH-DSA-sigVer-FIPS205","is_valid_label":false,"mode":"sigVer","n":12,"reason":"invalid signature - signature is too large","release":"r2024-11-05","schema":"reason/1"}
