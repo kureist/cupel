@@ -739,7 +739,20 @@ def section_verdicts() -> dict:
     surv_newest = {c for c, vs in by_release[newest].items() if vs <= {"SURVIVED"}}
     print()
     print("  " + Rate(len(surv_newest & witnessed), len(surv_newest),
-                      f"survivors at {newest} carrying a constructed witness").render())
+                      f"surviving clauses at {newest} carrying a constructed witness").render())
+
+    # Clauses and mutation records are different populations, and the manuscript
+    # reported one under the other's name. A clause survives only if no mutant of
+    # it is killed anywhere; a mutation record survives on its own account, and
+    # both directions count. Review read three where the count was seven, and
+    # both numbers were right about different things, so print both by name.
+    surv_mutants = sorted({r["mutation_id"] for r in rows
+                           if r["release"] == newest and not r.get("is_sentinel")
+                           and r.get("exercised", {}).get("verdict") == "SURVIVED"})
+    print("  " + count(f"distinct mutation records surviving at {newest}",
+                       len(surv_mutants)))
+    for m in surv_mutants:
+        print(f"      {m}")
 
     two_lineage = {c for c in surv_newest
                    if len(by_clause_lineage.get((newest, c), set())) >= 2}
@@ -786,6 +799,7 @@ def section_verdicts() -> dict:
 
     return {"defined": True, "per_release": per_release, "newest": newest,
             "n_survivors": len(surv_newest),
+            "n_surviving_mutants": len(surv_mutants),
             "n_witnessed": len(surv_newest & witnessed),
             "n_two_lineage": len(two_lineage),
             "n_over_strict_undetectable": n_over_strict,
