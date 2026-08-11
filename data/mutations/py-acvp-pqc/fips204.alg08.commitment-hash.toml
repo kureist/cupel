@@ -1,0 +1,30 @@
+schema = "mutation/1"
+mutation_id = "py-acvp-pqc:fips204.alg08.commitment-hash:neutralize"
+clause_id = "fips204.alg08.commitment-hash"
+target = "py-acvp-pqc"
+target_commit = "1c859956c0217b04fa5ae76e338e5570aba622c5"
+state = "located"
+class = "neutralize_predicate"
+intent = "Neutralise the commitment hash comparison. Sentinel for this lineage."
+kill_mode = "reject_flip"
+located_by = "same return expression as the z-norm record, opposite conjunct"
+
+[[edit]]
+path = "fips204.py"
+anchor = """
+        return z_norm < self.gam1 - self.beta and ct == ctp
+"""
+replacement = """
+        return z_norm < self.gam1 - self.beta
+"""
+occurrences = 1
+
+[postcondition]
+is_sentinel = true
+positive_vectors_must_pass = true
+prediction = """
+DIES. The commitment hash is the near-universal backstop for a perturbed
+signature, so the 144 negative verification cases should catch its removal. A
+surviving sentinel voids this lineage's run rather than counting as a finding.
+Registered before the run.
+"""

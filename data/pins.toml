@@ -238,13 +238,33 @@ SAME LINEAGE as mlkem-native. Two targets are not two lineages, and no survival
 in this project rests on independent implementations.
 """
 
-# NOT WIRED UP. Pinned as a candidate second lineage and never built out, so no
-# result in this repository comes from it. It is retained rather than deleted
-# because the pin records what a second lineage would have to be, and deleting
-# it would erase the fact that the design asks for one and does not have it.
-# Marked here so a reader does not infer from its presence that it ran.
+# THE SECOND LINEAGE. Wired 2026-08-11. Spec-literal Python written from the
+# standard text, so a survival here and on a native target is a survival across
+# two independent readings of FIPS 204 rather than one.
+#
+# Scope, measured rather than assumed, and narrower than the native targets:
+#
+#   ML-DSA  the verifier carries the Algorithm 8 conditions, including
+#           `z_norm < self.gam1 - self.beta and ct == ctp` on one line, and the
+#           signer carries the rejection-sampling bounds. This is the arm that
+#           pays. The harness replays keyGen, sigGen and sigVer, 615 cases; it
+#           has no sigGen-tr1 path, so the replay is narrower than the 1335 of
+#           mldsa-native and the verdict records say so.
+#
+#   ML-KEM  NOT USABLE. fips203.py implements only the `_internal` functions and
+#           performs no FIPS 203 section 7.2 or 7.3 input validation at all: no
+#           length check, no modulus check, no hash check. There is nothing to
+#           mutate, and the harness has no key-check path either. That is a fact
+#           about this substrate, not a coverage finding about the suite.
+#
+#   SLH-DSA implemented and harnessed here, and unused so far. It is the
+#           cheapest available route to taking FIPS 205 past the census.
+#
+# Baselined 2026-08-11 at all three pins: 75 keyGen + 360 sigGen + 180 sigVer,
+# zero failures at each. The staleness caution below was the right one to hold
+# and it did not fire.
 [targets.py-acvp-pqc]
-wired_up = false
+wired_up = true
 repo = "mjosaarinen/py-acvp-pqc"
 commit = "1c859956c0217b04fa5ae76e338e5570aba622c5"
 committed = "2025-06-13T19:28:13Z"

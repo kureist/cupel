@@ -1,4 +1,4 @@
-"""Adapter for pq-code-package/mlkem-native and mldsa-native.
+"""Adapters for the mutation substrates.
 
 Both ship an ACVP harness that downloads NIST vectors at a version they pin
 themselves. That is convenient for them and wrong for us: substrate and corpus
@@ -10,11 +10,17 @@ layout the harness expects. Its client only fetches when a file is absent, so a
 pre-populated cache directory is used as-is and no network call happens. The
 release id doubles as the version directory name, which keeps the provenance of
 a run visible in its own path.
+
+Two kinds of target exist. A `make` target is a C project built and replayed
+through its own Makefile. A `python` target needs no build and is replayed by a
+driver cupel ships and installs, because a substrate reproduced from a pin must
+not carry an edit of ours.
 """
 
 from __future__ import annotations
 
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -26,37 +32,79 @@ from ..vectors import pins as pinsmod
 # internalProjection.json, so the reason labels are invisible to the harness.
 HARNESS_FILES = ("prompt.json", "expectedResults.json")
 
+# `kind` selects how a target is built, fed and replayed. Everything else in the
+# mutation spine is already language-neutral: anchors are exact text, and the
+# verdict record does not care what produced it.
+#
+# `repo` and `algorithm` used to sit here too. Nothing read either, and both
+# duplicated data/pins.toml, so they are gone rather than extended.
 TARGETS = {
     "mlkem-native": {
-        "repo": "pq-code-package/mlkem-native",
-        "algorithm": "ML-KEM",
+        "kind": "make",
         "dirs": ("ML-KEM-keyGen-FIPS203", "ML-KEM-encapDecap-FIPS203",
                  "ML-KEM-encapDecap-FIPS203-tr1"),
         "make_target": "run_acvp",
     },
     "mldsa-native": {
-        "repo": "pq-code-package/mldsa-native",
-        "algorithm": "ML-DSA",
+        "kind": "make",
         "dirs": ("ML-DSA-keyGen-FIPS204", "ML-DSA-sigGen-FIPS204",
                  "ML-DSA-sigGen-FIPS204-tr1", "ML-DSA-sigVer-FIPS204"),
         "make_target": "run_acvp",
     },
+    # The second lineage. Spec-literal Python written from the standard text,
+    # so a survival here and on a native target is a survival across two
+    # independent readings of FIPS 204 rather than one.
+    #
+    # Scope is narrower than the native targets and deliberately recorded:
+    # this harness loads exactly the three directories below, so sigGen-tr1 is
+    # out of the replay, and its ML-KEM half implements only the `_internal`
+    # functions with no section 7.2 or 7.3 input checking at all, so there is
+    # nothing there to mutate. The ML-DSA verifier does carry the Algorithm 8
+    # conditions, which is what this arm is for.
+    "py-acvp-pqc": {
+        "kind": "python",
+        "dirs": ("ML-DSA-keyGen-FIPS204", "ML-DSA-sigGen-FIPS204",
+                 "ML-DSA-sigVer-FIPS204"),
+        # sigVer needs internalProjection.json as well; the native harness
+        # deliberately never sees it.
+        "harness_files": ("prompt.json", "expectedResults.json",
+                          "internalProjection.json"),
+        "corpus_subdir": "json-copy",
+        "driver": "cupel_driver.py",
+        "driver_source": "py_acvp_pqc.py",
+        "venv": ".venv",
+        "requires": ("pycryptodome",),
+    },
 }
+
+
+def kind(target: str) -> str:
+    return TARGETS[target].get("kind", "make")
 
 
 def tree(target: str) -> Path:
     return pinsmod.REPO / "vendor" / target
 
 
+def harness_files(target: str) -> tuple:
+    return tuple(TARGETS[target].get("harness_files", HARNESS_FILES))
+
+
 def export_corpus(target: str, release_id: str, entries: dict) -> tuple[Path, int]:
     """Materialise the pinned corpus where the harness will find it."""
     spec = TARGETS[target]
-    dest = tree(target) / "test" / "acvp" / ".acvp-data" / release_id / "files"
+    if kind(target) == "python":
+        # This harness has no version-directory concept: it reads one corpus
+        # from a fixed path, so a release is selected by overwriting it. The
+        # caller replays one release at a time, which cmd_measure already does.
+        dest = tree(target) / spec["corpus_subdir"]
+    else:
+        dest = tree(target) / "test" / "acvp" / ".acvp-data" / release_id / "files"
     n = 0
     for vdir in spec["dirs"]:
         out = dest / vdir
         out.mkdir(parents=True, exist_ok=True)
-        for name in HARNESS_FILES:
+        for name in harness_files(target):
             data = lockmod.ensure(release_id, pinsmod.vector_path(vdir, name), entries)
             (out / name).write_bytes(data)
             n += 1
@@ -80,17 +128,68 @@ class RunResult:
         return " | ".join(tail) if tail else self.stderr.strip()[-200:]
 
 
+def install_driver(target: str) -> Path:
+    """Copy cupel's replay driver into the vendored tree.
+
+    Shipped from cupel rather than written into the substrate by hand, so a
+    fresh clone at the pin plus this command reproduces the harness exactly.
+    """
+    spec = TARGETS[target]
+    src = Path(__file__).resolve().parent / "drivers" / spec["driver_source"]
+    dest = tree(target) / spec["driver"]
+    dest.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+    return dest
+
+
+def interpreter(target: str) -> Path:
+    """The interpreter a python-kind target runs under.
+
+    Its own virtual environment, so the substrate's dependencies never enter
+    cupel's, and so a mutated substrate cannot be imported by accident from
+    anywhere else.
+    """
+    return tree(target) / TARGETS[target].get("venv", ".venv") / "bin" / "python"
+
+
 def run_acvp(target: str, release_id: str, jobs: int = 16, timeout: int = 3600) -> RunResult:
     """Run the harness against the exported corpus. No network is reached."""
     spec = TARGETS[target]
-    proc = subprocess.run(
-        ["make", spec["make_target"], f"ACVP_VERSION={release_id}", f"-j{jobs}"],
-        cwd=tree(target), capture_output=True, text=True, timeout=timeout,
-    )
+    if kind(target) == "python":
+        # The driver exits non-zero if any case fails. The substrate's own
+        # test_mldsa() prints a total and returns None, so it cannot be an
+        # oracle; the per-function testers it wraps do return fail counts.
+        argv = [str(interpreter(target)), spec["driver"]]
+    else:
+        argv = ["make", spec["make_target"], f"ACVP_VERSION={release_id}", f"-j{jobs}"]
+    proc = subprocess.run(argv, cwd=tree(target), capture_output=True,
+                          text=True, timeout=timeout)
     return RunResult(target, release_id, proc.returncode, proc.stdout, proc.stderr)
 
 
 def build(target: str, jobs: int = 16, timeout: int = 1800) -> subprocess.CompletedProcess:
+    """Build the target, or establish that it needs no build.
+
+    A python-kind target has nothing to compile, so this creates its virtual
+    environment on first use and is a no-op thereafter. It must still return a
+    zero returncode, because cmd_measure records BUILD_FAILED on anything else
+    and that verdict is meaningless for an interpreted substrate.
+    """
+    if kind(target) == "python":
+        if interpreter(target).exists():
+            return subprocess.CompletedProcess(["(no build)"], 0, "", "")
+        venv = tree(target) / TARGETS[target].get("venv", ".venv")
+        made = subprocess.run([sys.executable, "-m", "venv", str(venv)],
+                              capture_output=True, text=True, timeout=timeout)
+        if made.returncode:
+            return made
+        reqs = list(TARGETS[target].get("requires", ()))
+        if reqs:
+            got = subprocess.run([str(venv / "bin" / "pip"), "install", "-q", *reqs],
+                                 capture_output=True, text=True, timeout=timeout)
+            if got.returncode:
+                return got
+        install_driver(target)
+        return made
     return subprocess.run(
         ["make", "acvp", f"-j{jobs}"],
         cwd=tree(target), capture_output=True, text=True, timeout=timeout,
@@ -98,4 +197,6 @@ def build(target: str, jobs: int = 16, timeout: int = 1800) -> subprocess.Comple
 
 
 def clean(target: str) -> None:
+    if kind(target) == "python":
+        return
     subprocess.run(["make", "clean"], cwd=tree(target), capture_output=True, text=True)

@@ -566,8 +566,14 @@ def cmd_measure(args) -> int:
 
     entries = lockmod.load()
     releases = _release_ids(args)
-    for rel in releases:
-        native.export_corpus(target, rel, entries)
+    # A make-kind harness keys its cache on the release, so all of them can be
+    # exported once. A python-kind harness reads one fixed path, so its corpus
+    # has to be re-exported immediately before each replay or every release
+    # would silently measure whichever one was written last.
+    per_release_export = native.kind(target) == "python"
+    if not per_release_export:
+        for rel in releases:
+            native.export_corpus(target, rel, entries)
     lockmod.save(entries)
 
     muts = [m for m in anchormod.load_for(target) if m.cls != "dual_producer"]
@@ -595,6 +601,8 @@ def cmd_measure(args) -> int:
     baseline = {}
     for rel in releases:
         native.build(target)
+        if per_release_export:
+            native.export_corpus(target, rel, entries)
         baseline[rel] = native.run_acvp(target, rel).passed
         print(f"  baseline {rel}: {'PASS' if baseline[rel] else 'FAIL'}")
     if not all(baseline.values()):
@@ -625,6 +633,8 @@ def cmd_measure(args) -> int:
                 continue
             verdicts, scope = {}, {}
             for rel in releases:
+                if per_release_export:
+                    native.export_corpus(target, rel, entries)
                 run = native.run_acvp(target, rel)
                 verdicts[rel] = "SURVIVED" if run.passed else "KILLED"
                 scope[rel] = run.returncode
@@ -770,6 +780,80 @@ def cmd_targets_clone(args) -> int:
         print(f"\ncupel: {failed} target(s) not at their pin", file=sys.stderr)
         return 1
     print("\nvendor/ is at the pins. `python bin/selfcheck.py` should now run MUT-1.")
+    return 0
+
+
+def cmd_boundary(args) -> int:
+    """Measure how close the VALID cases come to each clause boundary.
+
+    The dual of the violation matrix. That one asks whether any case violates a
+    clause, which bounds what a suite can detect about an omitted check. This
+    asks whether any valid case sits near a boundary, which bounds what a suite
+    can detect about a check that is present and too strict.
+    """
+    import json
+
+    from ..analysis import boundary as bd
+
+    entries = lockmod.load()
+    rows = []
+    for release_id in _release_ids(args):
+        for vd in pinsmod.vector_dirs():
+            if vd.algorithm not in ("ML-DSA", "ML-KEM"):
+                continue
+            doc = json.loads(lockmod.ensure(
+                release_id, pinsmod.vector_path(vd.dir, pinsmod.REASON_FILE),
+                entries).decode("utf-8-sig"))
+            fn = bd.mldsa_margins if vd.algorithm == "ML-DSA" else bd.mlkem_margins
+            for group in doc.get("testGroups", []):
+                for case in group.get("tests", []):
+                    # Valid cases only. A negative case is already the violation
+                    # matrix's business, and including one here would measure
+                    # the distance of a deliberately broken input to a boundary,
+                    # which means nothing.
+                    reason = case.get("reason") or ""
+                    if reason and not reason.startswith("valid"):
+                        continue
+                    if case.get("testPassed") is False:
+                        continue
+                    rows += fn(case, group, release_id, vd.dir)
+    lockmod.save(entries)
+
+    if not rows:
+        print("cupel: no valid cases carried a measurable boundary", file=sys.stderr)
+        return 3
+
+    summary = bd.summarise(rows)
+    # Only the directories that put a verifier under test can bear on an
+    # over-strict verifier, so those are what the table reports.
+    verifying = [s for s in summary if s["tests_a_verifier"]]
+    print("  Valid cases in the directories that put a verifier under test.\n")
+    print(f"  {'release':12s} {'clause':34s} {'param set':12s} "
+          f"{'cases':>6s} {'closest':>9s} {'at bound':>9s}")
+    for s in verifying:
+        print(f"  {s['release']:12s} {s['clause_id']:34s} {s['param_set']:12s} "
+              f"{s['n_valid_cases']:6d} {s['closest_distance']:9d} "
+              f"{s['n_at_boundary']:9d}")
+    n_gen = sum(s["n_valid_cases"] for s in summary if not s["tests_a_verifier"])
+    print(f"\n  {n_gen} further case-clause pairs come from generation "
+          f"directories and are excluded:\n  the module produces the signature "
+          f"there, so no verifier decision is taken.")
+
+    unreached = [s for s in verifying if s["boundary_unreached"]]
+    print()
+    print(count("  boundaries no valid case reaches", len(unreached)))
+    for s in unreached:
+        print(f"      {s['release']} {s['clause_id']} {s['param_set']}: "
+              f"closest {s['closest_distance']} from {s['quantity']} = "
+              f"{s['boundary']}")
+    print("  A boundary nothing reaches is one an over-strict implementation")
+    print("  could refuse without any case noticing. The strengthening mutants")
+    print("  decide whether that is so; this only says where to spend one.")
+
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    jsonl.write(RESULTS / "boundary_margins.jsonl", summary)
+    print(f"\nwrote results/boundary_margins.jsonl ({len(summary)} rows "
+          f"over {len(rows)} case-clause pairs)")
     return 0
 
 
@@ -941,6 +1025,10 @@ def build_parser() -> argparse.ArgumentParser:
     q = tsub.add_parser("clone", help="clone pinned targets into vendor/ at their pins")
     q.add_argument("--target", help="one target only (default: every wired-up target)")
     q.set_defaults(func=cmd_targets_clone)
+
+    p = sub.add_parser("boundary", parents=[common],
+                       help="how close valid cases come to each clause boundary")
+    p.set_defaults(func=cmd_boundary)
 
     p = sub.add_parser("divergence",
                        help="compare the producer source against the vectors it should produce")

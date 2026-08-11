@@ -1,0 +1,36 @@
+schema = "mutation/1"
+mutation_id = "py-acvp-pqc:fips204.alg08.z-inf-norm:neutralize"
+clause_id = "fips204.alg08.z-inf-norm"
+target = "py-acvp-pqc"
+target_commit = "1c859956c0217b04fa5ae76e338e5570aba622c5"
+state = "located"
+class = "neutralize_predicate"
+intent = "Make the z infinity-norm bound never reject, on the second lineage."
+kill_mode = "reject_flip"
+located_by = "read fips204.py verify_internal; the Algorithm 8 return combines the norm bound and the commitment comparison on one line"
+
+# The whole Algorithm 8 decision is one expression here, so neutralising the
+# norm half means dropping that conjunct and leaving the commitment comparison
+# intact. The C targets need `0 &&` to keep variables used under warnings as
+# errors; Python needs no such workaround, which is why the records are not
+# transferable between lineages by search and replace.
+[[edit]]
+path = "fips204.py"
+anchor = """
+        return z_norm < self.gam1 - self.beta and ct == ctp
+"""
+replacement = """
+        return ct == ctp
+"""
+occurrences = 1
+
+[postcondition]
+positive_vectors_must_pass = true
+witness_reason_labels = ["modified signature - z"]
+prediction = """
+SURVIVES. The violation matrix reports zero of 1260 signature-bearing cases
+violating this bound at every pin, and that is a property of the corpus rather
+than of any implementation, so a second lineage should agree with the first.
+This is the first cross-lineage prediction in the project. Registered before the
+run.
+"""
