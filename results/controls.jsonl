@@ -10,5 +10,6 @@
 {"control_id":"PRED-1","note":"37 clause-release predictions checked, 0 failed","passed":true,"schema":"control/1","skipped":false,"title":"every registered prediction matches its recorded verdict"}
 {"control_id":"MUT-6","note":"16 records checked","passed":true,"schema":"control/1","skipped":false,"title":"every mutation's declared postcondition matches its direction"}
 {"control_id":"BND-1","note":"6 clause-release pairs joined, 0 disagreeing; boundaries exercised: unreached","passed":true,"schema":"control/1","skipped":false,"title":"the boundary census agrees with the strengthening verdicts"}
+{"control_id":"SER-1","note":"96 directory-releases measured, 14 recorded absent, across 11 release(s)","passed":true,"schema":"control/1","skipped":false,"title":"absent upstream and measured-empty are never confused"}
 {"control_id":"NA-1","note":"Rate and mean distinguish undefined from zero","passed":true,"schema":"control/1","skipped":false,"title":"an empty aggregation prints NA rather than 0"}
 {"control_id":"BAT-1","note":"batteries cover ['ML-DSA', 'ML-KEM', 'SLH-DSA']","passed":true,"schema":"control/1","skipped":false,"title":"every algorithm measured has a battery registered"}

@@ -28,6 +28,7 @@ from cupel.analysis import violation_matrix as vm  # noqa: E402
 from cupel.mutate import anchor as anchormod  # noqa: E402
 from cupel.util import jsonl  # noqa: E402
 from cupel.util.na import Rate  # noqa: E402
+from cupel.vectors import pins as vm_pins  # noqa: E402
 
 RESULTS = REPO / "results"
 DATA = REPO / "data"
@@ -614,6 +615,60 @@ def _bnd1():
         return None, (msg + f"; {len(unjoined)} strict verdict(s) have no census "
                             f"entry and were not joined: {sorted(unjoined)}")
     return True, msg
+
+
+@control("SER-1", "absent upstream and measured-empty are never confused")
+def _ser1():
+    """The correctness spine of a series that spans two years of upstream change.
+
+    The vector directory set is not constant: the two `-tr1` directories first
+    appear at v1.1.0.43 and are absent at the eight releases before it. A
+    directory that upstream had not yet created must leave no census row, and a
+    directory that exists must leave one. Confuse the two and the instrument
+    reports zero cases where there was no vector set to have cases in, which
+    reads as "the suite had a gap here for two years" and would be the largest
+    false finding this project could publish, in exactly the direction the paper
+    argues.
+
+    So this joins two artifacts written by different code: the absences recorded
+    in data/vectors/lock.toml at fetch time, and the census rows. Each must
+    account for the other exactly. A silent skip shows up as a directory missing
+    from the census that the lock does not call absent; an invented zero shows up
+    as a census row for a directory the lock says was not there.
+    """
+    import tomllib
+
+    lock_path = REPO / "data" / "vectors" / "lock.toml"
+    if not lock_path.exists():
+        return None, "no lock"
+    lock = tomllib.loads(lock_path.read_text(encoding="utf-8"))
+    census = list(jsonl.read(RESULTS / "census.jsonl"))
+    if not census:
+        return None, "census not built"
+
+    absent = set()
+    for row in lock.get("absent", []):
+        path = row["path"]
+        if "json-files/" in path:
+            absent.add((row["release"], path.split("json-files/")[1].split("/")[0]))
+    present = {(r["release"], r["dir"]) for r in census}
+    measured = {r for r, _ in present}
+    declared = {vd.dir for vd in vm_pins.vector_dirs()}
+
+    invented = sorted(f"{rel}/{d}" for rel, d in present & absent)
+    skipped = sorted(
+        f"{rel}/{d}" for rel in measured for d in declared
+        if (rel, d) not in present and (rel, d) not in absent)
+
+    problems = []
+    if invented:
+        problems.append(f"census rows for directories the lock calls absent: {invented[:6]}")
+    if skipped:
+        problems.append(f"directories with neither a census row nor a recorded "
+                        f"absence: {skipped[:6]}")
+    return not problems, (
+        f"{len(present)} directory-releases measured, {len(absent)} recorded absent, "
+        f"across {len(measured)} release(s)" + ("; " + "; ".join(problems) if problems else ""))
 
 
 @control("NA-1", "an empty aggregation prints NA rather than 0")
