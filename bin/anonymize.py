@@ -12,7 +12,12 @@ failure that matters, because an artifact that looks anonymised gets submitted
 without a second look. So this is written as a scanner that happens to strip
 first, and it exits non-zero on any residue it cannot explain.
 
-What carries identity, enumerated rather than guessed:
+The identity itself is discovered at run time from the repository, and this file
+names none of it. An earlier version hardcoded the author's name and then
+correctly refused to export itself, which was the right answer to the wrong
+design: the tool that removes an identity must not be the last file carrying it.
+
+Where identity lives:
 
   * `LICENSE`, one copyright line.
   * `CITATION.cff`: author block, ORCID, email, the repository URL and both
@@ -51,21 +56,79 @@ REPO = Path(__file__).resolve().parent.parent
 ANON_NAME = "Anonymous Author(s)"
 ANON_NOTE = "Anonymised for double-blind review."
 
-# Every pattern here must be justified by something actually present in the
-# repository, checked by `--audit`. A pattern that matches nothing is dead weight
-# that makes the scan look stronger than it is.
-RESIDUE = [
-    (r"Yuxiang", "author given name"),
-    (r"\bJi\b", "author family name"),
-    (r"Kurath", "author account name"),
-    (r"kurath[a-z0-9]*@", "author email"),
+# The identity is discovered, never written down here. An earlier version listed
+# the author's name and account as literal patterns, and then correctly refused
+# to export itself: the tool that removes an identity must not be the last file
+# carrying it. So the tokens come from the repository at run time, out of the
+# places that carry them by design, and this file names none of them.
+#
+# The generic patterns below leak nothing on their own. A DOI prefix or an ORCID
+# shape is not an identity; it is a class of thing that resolves to one.
+GENERIC = [
     (r"orcid\.org/\d{4}-\d{4}-\d{4}-\d{3}[\dX]", "ORCID"),
-    (r"10\.5281/zenodo\.\d+", "Zenodo DOI, resolves to a page naming the author"),
-    (r"zenodo\.\d{6,}", "Zenodo record id"),
-    (r"github\.com/[A-Za-z0-9_.-]+/cupel", "the author's repository URL"),
-    (r"users\.noreply\.github\.com", "GitHub commit email"),
+    (r"10\.5281/zenodo\.\d+", "archive DOI, resolves to a page naming the author"),
+    (r"zenodo\.\d{6,}", "archive record id"),
+    (r"users\.noreply\.github\.com", "commit email"),
     (r"/home/[a-z0-9_-]+/", "an absolute path naming a local user"),
 ]
+
+# Tokens shorter than this are not searched for. Short family names are common and
+# are also substrings of ordinary words; the word boundary in the pattern handles
+# that, but a one-character token would still match nearly everywhere.
+#
+# Note that this comment names no example, which is deliberate. The first draft
+# illustrated the point with the actual family name and the scan caught it.
+MIN_TOKEN = 2
+
+
+def identity_tokens() -> set[str]:
+    """Every name, handle and address this repository carries, read from it.
+
+    Four sources, because each carries something the others do not: the commit
+    metadata has the account name and both addresses, the licence has the legal
+    name, and the citation file has the given and family names apart plus the
+    address again. Anything found in any of them is removed from all of them.
+    """
+    found: set[str] = set()
+
+    def add(value: str) -> None:
+        for part in re.split(r"[\s<>@,\.\"()]+", value or ""):
+            part = part.strip()
+            if len(part) >= MIN_TOKEN and not part.isdigit():
+                found.add(part)
+
+    try:
+        log = subprocess.run(["git", "-C", str(REPO), "log", "--format=%an%n%ae"],
+                             capture_output=True, text=True, timeout=60)
+        for line in log.stdout.splitlines():
+            add(line)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+    lic = REPO / "LICENSE"
+    if lic.exists():
+        m = re.search(r"Copyright \(c\) \d{4} (.+)", lic.read_text(encoding="utf-8"))
+        if m:
+            add(m.group(1))
+
+    cff = REPO / "CITATION.cff"
+    if cff.exists():
+        for m in re.finditer(r"(?:given-names|family-names|email|name):\s*\"?([^\"\n]+)",
+                             cff.read_text(encoding="utf-8")):
+            add(m.group(1))
+
+    # Words that are identity in this repository and also ordinary English or
+    # project vocabulary. Removing them would make every scan fail on itself.
+    noise = {"com", "org", "net", "github", "users", "noreply", "gmail", "https",
+             "cupel", "name", "software", "author", "authors", "type", "title"}
+    return {tok for tok in found if tok.lower() not in noise}
+
+
+def residue_patterns() -> list[tuple[str, str]]:
+    out = [(r"\b" + re.escape(tok) + r"\b", "an identity token found in this repository")
+           for tok in sorted(identity_tokens())]
+    return out + GENERIC
+
 
 # Files whose whole point is to be read by a person, where a scan false positive
 # would otherwise be silently tolerated. Nothing is skipped; this list only
@@ -159,6 +222,7 @@ def _scrub_paths(dest: Path) -> list[str]:
 
 def scan(root: Path) -> list[tuple[str, str, str]]:
     """Every residue hit, as (file, why, the matching text)."""
+    patterns = residue_patterns()
     hits = []
     for path in sorted(root.rglob("*")):
         if not path.is_file():
@@ -172,7 +236,7 @@ def scan(root: Path) -> list[tuple[str, str, str]]:
         # Scanned as bytes so a PDF or a compiled file cannot slip through by
         # not being valid UTF-8.
         text = blob.decode("utf-8", errors="replace")
-        for pattern, why in RESIDUE:
+        for pattern, why in patterns:
             for m in re.finditer(pattern, text, re.IGNORECASE):
                 hits.append((str(path.relative_to(root)), why, m.group(0)))
     return hits
@@ -189,15 +253,17 @@ def audit() -> int:
     by_why: dict[str, int] = {}
     for _, why, _ in hits:
         by_why[why] = by_why.get(why, 0) + 1
-    print("Residue patterns against the live repository:\n")
+    patterns = residue_patterns()
+    print(f"Discovered {len(patterns) - len(GENERIC)} identity token(s) from the "
+          f"repository, plus {len(GENERIC)} generic pattern(s).\n")
     dead = 0
-    for _, why in RESIDUE:
+    for why in sorted({w for _, w in patterns}):
         n = by_why.get(why, 0)
         mark = "  " if n else "  NEVER MATCHES: "
         print(f"{mark}{n:>5d}  {why}")
         if not n:
             dead += 1
-    print(f"\n{len(RESIDUE) - dead} of {len(RESIDUE)} patterns match something real")
+    print(f"\n{len(patterns)} pattern(s) in force; {dead} matched nothing")
     return 0
 
 
@@ -255,7 +321,7 @@ def main() -> int:
         return 4
 
     print(f"\nresidue scan clean over {n} file(s) against "
-          f"{len(RESIDUE)} pattern(s)")
+          f"{len(residue_patterns())} pattern(s)")
     if args.tar:
         tarball = dest.with_suffix(".tar.gz")
         with tarfile.open(tarball, "w:gz") as tf:
