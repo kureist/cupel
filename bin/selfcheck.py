@@ -746,6 +746,54 @@ def _bnd1():
     return True, msg
 
 
+@control("DIF-1", "the differential corpora match their pins and no mutant is malformed")
+def _dif1():
+    """The second corpus has to be as pinned as the first.
+
+    The differential result is the paper's lead, and it compares a mutant's
+    verdict on the published ACVP vectors against its verdict on a community set.
+    That comparison is worth nothing if the second set can move: a kill obtained
+    against a corpus somebody updated last week is not a fact about the
+    programme's vectors. So the files are committed and digested, and this checks
+    the digests rather than trusting that nobody touched them.
+
+    It also refuses a malformed mutant. A permissive edit that makes the
+    substrate reject something it accepted is broken rather than effective, and
+    counting one as a kill would credit a bad edit with detection, which is the
+    error `percase` exists to prevent on the other corpus.
+    """
+    import hashlib
+    import tomllib
+
+    pinfile = REPO / "data" / "corpora" / "PINS.toml"
+    if not pinfile.exists():
+        return None, "no community corpora pinned"
+    pins = tomllib.loads(pinfile.read_text(encoding="utf-8"))
+    bad = []
+    for entry in pins.get("file", []):
+        path = REPO / "data" / "corpora" / entry["path"]
+        if not path.exists():
+            bad.append(f"{entry['path']} missing")
+            continue
+        got = hashlib.sha256(path.read_bytes()).hexdigest()
+        if got != entry["sha256"]:
+            bad.append(f"{entry['path']} digest {got[:12]} against {entry['sha256'][:12]}")
+
+    rows = list(jsonl.read(RESULTS / "differential.jsonl"))
+    malformed = [r["mutation_id"] for r in rows if r.get("verdict") == "MALFORMED_MUTANT"]
+    if malformed:
+        bad.append(f"{len(malformed)} malformed mutant(s): {sorted(set(malformed))}")
+
+    note = (f"{len(pins.get('file', []))} pinned corpus file(s), "
+            f"{len(rows)} differential row(s)")
+    if bad:
+        return False, note + "; " + "; ".join(bad)
+    if not rows:
+        return None, note + "; differential not yet run"
+    killed = sum(1 for r in rows if r["verdict"] == "KILLED")
+    return True, note + f", {killed} killed and 0 malformed"
+
+
 @control("SER-3", "no case label is classified against the case's own expectation")
 def _ser3():
     """Two modules believed different things about the same string.

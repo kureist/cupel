@@ -1051,6 +1051,64 @@ def section_boundaries() -> dict:
     return {"defined": True, "per_release": per_release, "n_caught": len(caught)}
 
 
+def section_differential() -> dict:
+    """The same mutant against two corpora, which is the paper's lead.
+
+    Every other section here reports what the published ACVP vectors reach. This
+    one reports the difference between that and a set built outside the
+    validation programme, on the same substrate, in the same run. A mutant that
+    survives the first and dies against the second is one the programme's vectors
+    cannot detect and somebody else's can, and the kill closes the
+    equivalent-mutant objection for it at the same time.
+    """
+    _rule("Differential: published vectors against community vectors")
+    rows = _rows(RESULTS / "differential.jsonl")
+    if not rows:
+        print(f"  differential: {NA} (not yet run)")
+        return {"defined": False}
+
+    # The ACVP side, from the same file every other section reads, so the two
+    # columns cannot drift apart.
+    acvp: dict[str, list] = {}
+    for r in _rows(RESULTS / "verdicts.jsonl"):
+        if r.get("voided"):
+            continue
+        acvp.setdefault(r["mutation_id"], []).append(
+            r.get("exercised", {}).get("verdict"))
+
+    undetectable = []
+    print(f"  {'mutation':46s} {'ACVP':>10s} {'community':>12s} {'killers':>8s}")
+    for mid in sorted({r["mutation_id"] for r in rows}):
+        rs = [r for r in rows if r["mutation_id"] == mid]
+        a = acvp.get(mid, [])
+        astr = (f"{a.count('KILLED')}K/{a.count('SURVIVED')}S" if a else "n/a")
+        verdicts = {r["verdict"] for r in rs}
+        killers = sum(r["n_killing"] for r in rs)
+        short = mid.split(":", 1)[1] if ":" in mid else mid
+        print(f"  {short:46s} {astr:>10s} {'/'.join(sorted(verdicts)):>12s} "
+              f"{killers:>8d}")
+        if a and "KILLED" not in a and verdicts == {"KILLED"}:
+            undetectable.append(mid)
+
+    print()
+    print("  " + Rate(len(undetectable), len({r["mutation_id"] for r in rows}),
+                      "mutants the published vectors never detect and the "
+                      "community vectors do").render())
+    for m in undetectable:
+        rs = [r for r in rows if r["mutation_id"] == m]
+        cases = [c for r in rs for c in r["killing_cases"]]
+        print(f"      {m}")
+        print(f"        killed by {len(cases)} case(s), for example "
+              f"tcId {cases[0]['tc_id']}: {cases[0]['comment'][:56]}")
+    malformed = [r for r in rows if r["verdict"] == "MALFORMED_MUTANT"]
+    if malformed:
+        print("  " + count("MALFORMED, and excluded from every count above",
+                           len(malformed)))
+    return {"defined": True, "n_rows": len(rows),
+            "n_undetectable": len(undetectable),
+            "undetectable": undetectable}
+
+
 SECTIONS = {
     "pins": section_pins,
     "corpus": section_corpus,
@@ -1062,6 +1120,7 @@ SECTIONS = {
     "columns": section_columns,
     "mechanisms": section_mechanisms,
     "boundaries": section_boundaries,
+    "differential": section_differential,
     "witness": section_witness,
     "divergence": section_divergence,
     "verdicts": section_verdicts,

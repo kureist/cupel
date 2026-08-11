@@ -86,6 +86,13 @@ TARGETS = {
         # direction. Shipped and installed the same way.
         "percase_driver": "cupel_percase.py",
         "percase_source": "py_acvp_pqc_percase.py",
+        # The differential driver, which replays a community vector set through
+        # the same entry point the ACVP driver uses. Its job is to turn "the
+        # published corpus cannot detect this" from an absence into a
+        # difference, so it must differ from the other two in its input and in
+        # nothing else. Shipped and installed the same way.
+        "community_driver": "cupel_community.py",
+        "community_source": "py_acvp_pqc_community.py",
         "venv": ".venv",
         "requires": ("pycryptodome",),
     },
@@ -186,7 +193,8 @@ def install_driver(target: str) -> list[Path]:
     here = Path(__file__).resolve().parent / "drivers"
     out = []
     for source_key, dest_key in (("driver_source", "driver"),
-                                 ("percase_source", "percase_driver")):
+                                 ("percase_source", "percase_driver"),
+                                 ("community_source", "community_driver")):
         if source_key not in spec:
             continue
         dest = tree(target) / spec[dest_key]

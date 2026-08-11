@@ -1135,6 +1135,169 @@ def cmd_boundary(args) -> int:
     return 0
 
 
+def cmd_differential(args) -> int:
+    """Replay each mutant against a community corpus and report the difference.
+
+    Every other measurement here answers "does the ACVP corpus distinguish this
+    mutant from the pristine build", and a survival is an absence: no case did.
+    An absence is consistent with the corpus being adequate and our mutant being
+    equivalent, which is the standard objection and the one the witness appendix
+    exists to answer, clause by clause and expensively.
+
+    A second corpus answers it for every clause at once, and answers a second
+    question the paper could not otherwise reach. If the same mutant on the same
+    substrate in the same run survives the published vectors and dies against a
+    set built outside the validation programme, then the mutant is not
+    equivalent, the gap is the corpus's and not the implementation's, and the
+    difference is the size of what the programme's taxonomy leaves out.
+
+    A kill here is not a criticism of the community set and not a claim that it
+    should be adopted. It is a counterfactual: these cases exist, they are
+    public, and one of them separates a conformant verifier from the defect
+    shape that carries a CVE.
+    """
+    import fcntl
+    import hashlib
+    import json
+    import subprocess
+    import tomllib
+
+    from ..mutate import anchor as anchormod
+    from ..targets import native
+
+    target = args.target
+    tree = native.tree(target)
+    if not tree.exists():
+        print(f"cupel: {tree} not present; clone the pinned target first",
+              file=sys.stderr)
+        return 1
+    if native.kind(target) != "python":
+        print(f"cupel: {target} is compiled, and this path drives an interpreted "
+              f"substrate. Only py-acvp-pqc is wired up.", file=sys.stderr)
+        return 1
+
+    corpora_dir = pinsmod.REPO / "data" / "corpora"
+    pinfile = corpora_dir / "PINS.toml"
+    if not pinfile.exists():
+        print("cupel: data/corpora/PINS.toml is missing", file=sys.stderr)
+        return 3
+    pins = tomllib.loads(pinfile.read_text(encoding="utf-8"))
+
+    # The digest is checked here and not only by a control, because a
+    # differential result computed against a corpus that moved is not a
+    # differential result. Refusing is cheaper than explaining afterwards.
+    files = []
+    for entry in pins.get("file", []):
+        path = corpora_dir / entry["path"]
+        if not path.exists():
+            print(f"cupel: {path} is pinned and missing", file=sys.stderr)
+            return 3
+        got = hashlib.sha256(path.read_bytes()).hexdigest()
+        if got != entry["sha256"]:
+            print(f"cupel: {entry['path']} has digest {got[:16]}, pinned as "
+                  f"{entry['sha256'][:16]}", file=sys.stderr)
+            return 3
+        if entry.get("algorithm") == "ML-DSA":
+            files.append(entry)
+    if not files:
+        print("cupel: no ML-DSA community files pinned", file=sys.stderr)
+        return 3
+
+    lockpath = tree.parent / f".{target}.measure.lock"
+    lockfile = open(lockpath, "w")
+    try:
+        fcntl.flock(lockfile, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print(f"cupel: another run holds {lockpath}.", file=sys.stderr)
+        return 2
+
+    muts = [m for m in anchormod.load_for(target)
+            if m.cls != "dual_producer" and m.clause_id.startswith("fips204")]
+    drifted = [m.mutation_id for m in muts if anchormod.check(m, tree)]
+    if drifted:
+        print(f"cupel: {len(drifted)} anchor(s) drifted: {drifted}", file=sys.stderr)
+        return 2
+
+    native.install_driver(target)
+
+    def replay(entry):
+        """One (accepted, raised) decision per case, keyed on tcId."""
+        proc = subprocess.run(
+            [str(native.interpreter(target)), "cupel_community.py",
+             str((corpora_dir / entry["path"]).resolve()), entry["param_set"]],
+            cwd=tree, capture_output=True, text=True, timeout=1800)
+        if proc.returncode:
+            print(f"cupel: driver failed on {entry['path']}:\n"
+                  f"{proc.stderr.strip()[-400:]}", file=sys.stderr)
+            raise SystemExit(4)
+        out = {}
+        for line in proc.stdout.splitlines():
+            if not line.startswith("cupel-community: "):
+                continue
+            rec = json.loads(line[len("cupel-community: "):])
+            if rec.get("summary"):
+                continue
+            out[rec["tc_id"]] = rec
+        return out
+
+    rows = []
+    for entry in files:
+        before = replay(entry)
+        print(f"\n  {entry['path']} ({entry['param_set']}): "
+              f"{len(before)} cases replayed")
+        for m in muts:
+            originals = anchormod.apply(m, tree)
+            try:
+                after = replay(entry)
+            finally:
+                anchormod.restore(originals, tree)
+            flipped = [tc for tc in sorted(before)
+                       if before[tc]["accepted"] != after.get(tc, {}).get("accepted")]
+            # Direction matters for the same reason it does everywhere else. A
+            # permissive mutant that makes the substrate REJECT something it
+            # accepted is malformed, not effective, and counting it as a kill
+            # would credit a broken edit with detection.
+            widened = [tc for tc in flipped if after[tc]["accepted"]]
+            narrowed = [tc for tc in flipped if not after[tc]["accepted"]]
+            direction = _direction(m.cls)
+            if direction == "permissive":
+                killers, wrong = widened, narrowed
+            else:
+                killers, wrong = narrowed, widened
+            verdict = ("MALFORMED_MUTANT" if wrong
+                       else "KILLED" if killers else "SURVIVED")
+            mark = {"KILLED": "KILLED  ", "SURVIVED": "survived",
+                    "MALFORMED_MUTANT": "MALFORMED"}[verdict]
+            print(f"    {m.clause_id:36s} {direction:11s} {mark} "
+                  f"{len(killers):>3d} killing case(s)")
+            for tc in killers[:3]:
+                print(f"        tcId {tc}: {before[tc]['comment'][:60]} "
+                      f"{before[tc]['flags']}")
+            rows.append({
+                "schema": "differential/1",
+                "corpus": pins.get("source", "?"),
+                "corpus_file": entry["path"],
+                "corpus_sha256": entry["sha256"],
+                "param_set": entry["param_set"],
+                "clause_id": m.clause_id,
+                "mutation_id": m.mutation_id,
+                "target": target,
+                "direction": direction,
+                "verdict": verdict,
+                "n_cases": len(before),
+                "n_killing": len(killers),
+                "n_wrong_direction": len(wrong),
+                "killing_cases": [
+                    {"tc_id": tc, "flags": before[tc]["flags"],
+                     "comment": before[tc]["comment"]} for tc in killers],
+            })
+
+    lockfile.close()
+    jsonl.write(RESULTS / "differential.jsonl", rows)
+    print(f"\nwrote results/differential.jsonl ({len(rows)} rows)")
+    return 0
+
+
 def cmd_percase(args) -> int:
     """Which cases each mutant flips, rather than whether the run broke.
 
@@ -1522,6 +1685,11 @@ def build_parser() -> argparse.ArgumentParser:
                        help="which cases each mutant flips, and in which direction")
     p.add_argument("--target", required=True, help="a python-kind target name")
     p.set_defaults(func=cmd_percase)
+
+    p = sub.add_parser("differential",
+                       help="replay each mutant against a pinned community corpus")
+    p.add_argument("--target", default="py-acvp-pqc", help="a python-kind target name")
+    p.set_defaults(func=cmd_differential)
 
     p = sub.add_parser("divergence",
                        help="compare the producer source against the vectors it should produce")

@@ -1,0 +1,53 @@
+# Community vector sets, pinned by digest.
+#
+# These are not the object of study. The paper measures what ACVP's published
+# vectors reach; these are the counterfactual, and they exist here so that the
+# claim "the programme does not carry this" can be a measured difference instead
+# of an argument from absence. A mutant that survives the ACVP corpus and dies
+# against one of these is a mutant the ACVP corpus cannot detect and something
+# else can, on the same substrate, in the same run.
+#
+# Committed rather than fetched. They are small, they are CC0 or Apache-2.0, and
+# a differential result whose second corpus arrives over the network at run time
+# is not reproducible. The digest is what a control checks.
+
+schema = "corpora/1"
+source = "C2SP/wycheproof"
+url = "https://github.com/C2SP/wycheproof"
+retrieved = "2026-08-11"
+licence = "Apache-2.0"
+note = """
+The ML-DSA infinity-norm cases arrived 2026-03-20 in commits 03410c8 and
+8f8613c. The hint-encoding cases and the ML-KEM length cases predate our work by
+longer. Every one of them is outside the validation programme, which is the
+point: the community built what the programme's disposition taxonomy cannot
+name.
+"""
+
+[[file]]
+path = "wp_mldsa_44.json"
+algorithm = "ML-DSA"
+param_set = "ML-DSA-44"
+sha256 = "5ec04790c240c443ca8b662b8fc871834602c7cce87fcd36a193110745b2b9ea"
+n_cases = 180
+
+[[file]]
+path = "wp_mldsa_65.json"
+algorithm = "ML-DSA"
+param_set = "ML-DSA-65"
+sha256 = "5b3ac930c9a38cbfc672cb85eed5ff0db8fcc2c0ac0541821b7d3247bb3956c0"
+n_cases = 210
+
+[[file]]
+path = "wp_mldsa_87.json"
+algorithm = "ML-DSA"
+param_set = "ML-DSA-87"
+sha256 = "f788d3b9f50b9048e7a8825972b344800c6e3d3a9f6ed3982da076d24da262b4"
+n_cases = 241
+
+[[file]]
+path = "wp_mlkem_768.json"
+algorithm = "ML-KEM"
+param_set = "ML-KEM-768"
+sha256 = "e4438ab7d4dd7b6ace7165e45aeed4403082f981f86300c8369f69d3d071060a"
+n_cases = 9
