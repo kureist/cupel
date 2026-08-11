@@ -89,7 +89,7 @@ enum      = "MLDSASignatureDisposition"
 "fips204.alg21.hint-decode"     = "MLDSASignatureDisposition::HintCheck"
 "fips204.alg08.commitment-hash" = "MLDSASignatureDisposition::CommitmentHash"
 
-# fips203.s7.3.dk-embedded-ek-modulus is deliberately absent from every list
+# fips203.dk-embedded-ek-modulus is deliberately absent from every list
 # above. It is a real clause and the battery models it, but section 7.3 does not
 # enumerate it among the decapsulation input checks, and counting it there would
 # inflate the mandated side of a comparison this project uses to argue that the

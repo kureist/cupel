@@ -203,8 +203,8 @@ def _hint_trailing_zeros(case, group):
 
 PREDICATES = [
     Predicate(
-        clause_id="fips204.alg08.sig-length",
-        algorithm="ML-DSA", doc="FIPS-204", anchor="Section 7.2, Algorithm 28",
+        clause_id="fips204.s3.6.2.sig-length",
+        algorithm="ML-DSA", doc="FIPS-204", anchor="Section 3.6.2, Table 2, signature size",
         title="signature is lambda/4 + 32*l*bitlen(2*gamma1-1) + omega + k bytes",
         fn=_sig_length,
     ),

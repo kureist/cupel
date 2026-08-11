@@ -105,7 +105,7 @@ DIRECT: dict[str, tuple[str, str, Callable[[str], str]]] = {
     "fips203.s7.2.ek-length": ("ek", "truncate one byte", _truncate),
     "fips203.s7.3.dk-length": ("dk", "truncate one byte", _truncate),
     "fips203.s7.3.ct-length": ("c", "truncate one byte", _truncate),
-    "fips204.alg08.sig-length": ("signature", "truncate one byte", _truncate),
+    "fips204.s3.6.2.sig-length": ("signature", "truncate one byte", _truncate),
     "fips205.s3.1.pk-length": ("pk", "extend one byte", _extend),
 }
 
@@ -173,7 +173,7 @@ def construct_dk_embedded_modulus(case: dict, group: dict, source: str) -> Witne
     raw[off + 1] = (raw[off + 1] & 0xF0) | 0x0D     # 0x0D01 = 3329 = q
     built = dict(case)
     built["dk"] = raw.hex()
-    w = Witness(clause_id="fips203.s7.3.dk-embedded-ek-modulus", algorithm="ML-KEM",
+    w = Witness(clause_id="fips203.dk-embedded-ek-modulus", algorithm="ML-KEM",
                 param_set=group.get("parameterSet", ""), field_name="dk",
                 method="raise embedded coefficient to q", derived_from=source,
                 case=built, group=group)

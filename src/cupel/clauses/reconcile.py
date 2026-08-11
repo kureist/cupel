@@ -35,14 +35,14 @@ SPEC_TO_CLAUSE = {
     "encapsulationKeyCheck": ["fips203.s7.2.ek-modulus", "fips203.s7.2.ek-length"],
     "decapsulationInputCheck": ["fips203.s7.3.dk-hash", "fips203.s7.3.dk-length",
                                 "fips203.s7.3.ct-length"],
-    "keyPairCheck": ["fips203.s7.3.dk-embedded-ek-modulus"],
+    "keyPairCheck": ["fips203.dk-embedded-ek-modulus"],
     "Verify": ["fips204.alg08.commitment-hash", "fips204.alg08.z-inf-norm",
-               "fips204.alg08.sig-length"],
+               "fips204.s3.6.2.sig-length"],
     "Verify_internal": ["fips204.alg08.verify-decision"],
     "HintBitUnpack": ["fips204.alg21.hint-decode", "fips204.alg21.hint-weight",
                       "fips204.alg21.hint-ordering",
                       "fips204.alg21.hint-trailing-zeros"],
-    "sigDecode": ["fips204.alg08.sig-length"],
+    "sigDecode": ["fips204.s3.6.2.sig-length"],
 }
 
 # Which implementation function realises which clause. Hand-written, because the

@@ -135,8 +135,14 @@ def _dk_hash(case, group):
 
 def _dk_embedded_ek_modulus(case, group):
     """The encapsulation key embedded inside dk must itself satisfy the modulus
-    check. FIPS 203 requires the pair to be consistent, and a dk carrying an
-    out-of-range embedded ek is not a valid decapsulation key.
+    check, because Section 7.2 applies to it and a dk carrying an out-of-range
+    embedded ek cannot have come from a conformant key generation.
+
+    This is a derivation and not a quotation, which the clause identifier used to
+    obscure by claiming Section 7.3. Section 7.3 enumerates a ciphertext length
+    check and a hash consistency check, and this is neither. The identifier now
+    names no section, and `data/clauses/mandated_checks.toml` already excludes
+    the clause from the mandated side of every comparison for the same reason.
     """
     if not _applies(group, DK_FUNCTIONS):
         return None
@@ -184,8 +190,13 @@ PREDICATES = [
         fn=_dk_hash,
     ),
     Predicate(
-        clause_id="fips203.s7.3.dk-embedded-ek-modulus",
-        algorithm="ML-KEM", doc="FIPS-203", anchor="Section 7.3, consistency of the embedded key",
+        clause_id="fips203.dk-embedded-ek-modulus",
+        # Derived rather than quoted, and the identifier now says so by naming no
+        # section. Section 7.3 enumerates two decapsulation input checks, a
+        # ciphertext length and a hash consistency check, and this is neither.
+        # It follows from Section 7.2 applied to the key embedded in dk, which
+        # is a sound reading and still not a clause the standard enumerates.
+        algorithm="ML-KEM", doc="FIPS-203", anchor="derived from Section 7.2, applied to the ek inside dk",
         title="encapsulation key embedded in dk has every coefficient below q",
         fn=_dk_embedded_ek_modulus,
     ),
