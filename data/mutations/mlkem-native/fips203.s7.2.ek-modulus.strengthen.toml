@@ -41,3 +41,13 @@ evidence of anything, because the harness would be reaching no valid
 encapsulation key at all and every strengthening mutant would survive for that
 reason rather than because a boundary is unreached. Registered before the run.
 """
+
+# Restates the prose prediction above in a form a control can check. The prose is
+# unchanged and remains the registered claim; this only says which release each
+# clause of it refers to, because PRED-1 must not parse English and refuses
+# anything it cannot read unambiguously. Nothing here adds a claim the prose does
+# not already make: where the prose names one release, only that release appears.
+[postcondition.expected]
+"r2026-07-24" = "KILLED"
+"r2026-07-28" = "KILLED"
+"r2026-07-31" = "KILLED"

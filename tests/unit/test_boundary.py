@@ -14,7 +14,8 @@ test. That error was made here and changed the answer at two parameter sets, so
 it gets a test naming it.
 """
 
-from cupel.analysis.boundary import Margin, _hint_counts, summarise
+from cupel.analysis.boundary import (Margin, _hint_counts, mlkem_margins,
+                                     summarise)
 from cupel.predicates import mldsa as mldsa_p
 
 
@@ -107,3 +108,38 @@ class TestUnreachedIsTheFinding:
         out = summarise(rows)[0]
         assert out["boundary_unreached"] is False
         assert out["n_at_boundary"] == 1
+
+
+class TestMlkemApplicability:
+    """The census must ask what is under test, not which field is present.
+
+    A decapsulation case carries an `ek` too. Counting it into a census of the
+    Section 7.2 encapsulation key check inflated the population from 30 to 40 and
+    45 per cell, and it is the same mistake the predicate battery made once, in
+    the same place, for the same reason.
+    """
+
+    @staticmethod
+    def _case(function):
+        k = 2
+        return ({"ek": bytes(384 * k + 32).hex(), "tcId": 1},
+                {"parameterSet": "ML-KEM-512", "function": function})
+
+    def test_the_key_check_is_measured(self):
+        case, group = self._case("encapsulationKeyCheck")
+        assert len(mlkem_margins(case, group, "r1", "ML-KEM-encapDecap-FIPS203")) == 1
+
+    def test_encapsulation_is_measured(self):
+        """Section 7.2 says Encaps shall not be run with an unchecked key, so a
+        case whose function is encapsulation is one where the check was owed."""
+        case, group = self._case("encapsulation")
+        assert len(mlkem_margins(case, group, "r1", "ML-KEM-encapDecap-FIPS203")) == 1
+
+    def test_decapsulation_is_not_measured(self):
+        case, group = self._case("decapsulation")
+        assert mlkem_margins(case, group, "r1", "ML-KEM-encapDecap-FIPS203") == []
+
+    def test_the_decapsulation_key_check_is_not_measured(self):
+        """That group exercises the Section 7.3 check, which is a different clause."""
+        case, group = self._case("decapsulationKeyCheck")
+        assert mlkem_margins(case, group, "r1", "ML-KEM-encapDecap-FIPS203") == []

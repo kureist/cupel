@@ -80,10 +80,15 @@ target's `lineage` from `data/pins.toml`, and prints every survivor with the lin
 measured on, marking the single-lineage ones as such.
 
 Two lineages are wired: pq-code-package's mlkem-native and mldsa-native, which share an origin and
-count as one, and py-acvp-pqc, which is independent. It covers ML-DSA only, so the ML-DSA
-survivals are two-lineage and the ML-KEM ones are not. `data/clauses/overlay/substrate_limits.toml`
-records which clauses the second lineage cannot reach and why, since a task closed with nothing
-written is indistinguishable from one that succeeded.
+count as one, and py-acvp-pqc, which is independent. The second covers ML-DSA only.
+
+Do not read that as "the ML-DSA survivals are therefore two-lineage". Covering an algorithm is not
+the same as having measured a clause, and this README said the stronger thing while two of the three
+survivors had no second-lineage verdict at all. What holds is whatever `bin/regen.py` prints, which
+names the lineages behind each survivor at each release and marks the single-lineage ones.
+
+`data/clauses/overlay/substrate_limits.toml` records which clauses the second lineage cannot reach
+and why, since a task closed with nothing written is indistinguishable from one that succeeded.
 
 ## Discipline
 

@@ -706,12 +706,17 @@ def section_verdicts() -> dict:
     # survival rested on a single reading of the standard.
     lineage_of = {name: spec.get("lineage", "?")
                   for name, spec in _toml(DATA / "pins.toml").get("targets", {}).items()}
-    by_clause_lineage: dict[str, set] = {}
+    # Keyed on the release as well as the clause. Pooling lineages across
+    # releases would let a clause measured on the second lineage at an older pin
+    # count as two-lineage at the newest one, where it may not have been measured
+    # at all, and the whole point of the rule is what was measured where.
+    by_clause_lineage: dict[tuple[str, str], set] = {}
     for r in rows:
         if r.get("direction", "permissive") != "permissive":
             continue
-        by_clause_lineage.setdefault(r["clause_id"], set()).add(
-            lineage_of.get(r.get("target", ""), "?"))
+        by_clause_lineage.setdefault(
+            (r["release"], r["clause_id"]), set()).add(
+                lineage_of.get(r.get("target", ""), "?"))
 
     newest = max(by_release)
     surv_newest = {c for c, vs in by_release[newest].items() if vs <= {"SURVIVED"}}
@@ -719,11 +724,12 @@ def section_verdicts() -> dict:
     print("  " + Rate(len(surv_newest & witnessed), len(surv_newest),
                       f"survivors at {newest} carrying a constructed witness").render())
 
-    two_lineage = {c for c in surv_newest if len(by_clause_lineage.get(c, set())) >= 2}
+    two_lineage = {c for c in surv_newest
+                   if len(by_clause_lineage.get((newest, c), set())) >= 2}
     print("  " + Rate(len(two_lineage), len(surv_newest),
                       "survivors measured across two distinct lineages").render())
     for c in sorted(surv_newest):
-        lin = sorted(by_clause_lineage.get(c, set()))
+        lin = sorted(by_clause_lineage.get((newest, c), set()))
         mark = "two lineages" if len(lin) >= 2 else "SINGLE LINEAGE"
         print(f"      {c}  {mark}: {', '.join(lin)}")
     if len(two_lineage) < len(surv_newest):
@@ -735,8 +741,14 @@ def section_verdicts() -> dict:
     # present and makes it refuse more than the standard permits, so surviving
     # means no valid case sits near enough to that boundary to be refused, and
     # the suite cannot detect an implementation that is wrongly strict there.
+    # Sentinels are excluded here for the same reason BND-1 excludes them. The
+    # strict sentinel refuses every input by construction, so its death says the
+    # harness reaches valid cases and says nothing whatever about whether a
+    # boundary is reachable. Counted, it appeared in this table as a clause where
+    # over-strictness IS detectable, which is the opposite of what its own record
+    # says it licenses.
     str_release: dict[str, dict[str, set]] = {}
-    for r in strict:
+    for r in [x for x in strict if not x.get("is_sentinel")]:
         v = r.get("exercised", {}).get("verdict", "UNKNOWN")
         str_release.setdefault(r["release"], {}).setdefault(r["clause_id"], set()).add(v)
     n_over_strict = None
@@ -760,7 +772,8 @@ def section_verdicts() -> dict:
             "n_witnessed": len(surv_newest & witnessed),
             "n_two_lineage": len(two_lineage),
             "n_over_strict_undetectable": n_over_strict,
-            "lineages_by_clause": {c: sorted(v) for c, v in by_clause_lineage.items()}}
+            "lineages_by_clause": {f"{rel}/{c}": sorted(v)
+                                   for (rel, c), v in by_clause_lineage.items()}}
 
 
 def section_misattribution() -> dict:

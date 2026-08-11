@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -99,8 +100,15 @@ def _pc2():
     # every mutant when it covers one lineage.
     targets = sorted({r.get("target", "?") for r in rows})
     missing = sorted({t for t in _declared_targets() if t not in targets})
+    # Carrying n per target, because the two paths have different denominators
+    # and a bare run count invites reading 45 external-interface cases as the
+    # whole corpus.
+    per_target = {}
+    for r in rows:
+        per_target.setdefault(r.get("target", "?"), set()).add(r.get("n_cases", 0))
+    scope = ", ".join(f"{t} n={sorted(v)[-1]}" for t, v in sorted(per_target.items()))
     msg = (f"{len(rows)} mutant runs, none flipped a forbidden case ({covered}); "
-           f"measured on {', '.join(targets)}")
+           f"measured on {scope}")
     if missing:
         return None, msg + (f"; no per-case measurement for {', '.join(missing)}, "
                             f"so those mutants are unchecked here")
@@ -390,26 +398,93 @@ def _pred1():
             verd.setdefault(r["mutation_id"], {})[r["release"]] = \
                 r.get("exercised", {}).get("verdict")
     checked = unacknowledged = 0
+    unmeasured, unscored, failures = [], [], []
     for f in sorted((DATA / "mutations").rglob("*.toml")):
         rec = tomllib.loads(f.read_text(encoding="utf-8"))
         post = rec.get("postcondition", {})
-        pred = (post.get("prediction") or "").strip().split(".")[0].upper()
-        if not pred or rec.get("class") == "dual_producer":
+        text = (post.get("prediction") or "").strip()
+        if not text or rec.get("class") == "dual_producer":
             continue
-        got = verd.get(rec.get("mutation_id"))
+        mid = rec.get("mutation_id", f.name)
+        got = verd.get(mid)
         if not got:
+            # Named rather than skipped. A registered prediction with no verdict
+            # is not a passing check, it is an unrun experiment, and dropping it
+            # silently let this control stay green over records nobody measured.
+            unmeasured.append(mid)
             continue
-        checked += 1
-        expected = "KILLED" if pred.startswith("DIES") else \
-                   "SURVIVED" if pred.startswith("SURVIVES") else None
-        actual = got[sorted(got)[-1]]
-        if expected and expected != actual and not post.get("outcome"):
-            unacknowledged += 1
-    if not checked:
+        expected = post.get("expected") or _expected_by_release(text, sorted(got))
+        if not expected:
+            unscored.append(mid)
+            continue
+        for release, want in sorted(expected.items()):
+            actual = got.get(release)
+            if actual is None or want is None:
+                continue
+            checked += 1
+            if want != actual and not post.get("outcome"):
+                unacknowledged += 1
+                failures.append(f"{mid}@{release}: predicted {want}, got {actual}")
+    if not checked and not unmeasured:
         return None, "no predictions with recorded verdicts"
-    return unacknowledged == 0, (
-        f"{checked} predictions checked, {unacknowledged} failed without an "
-        "outcome field acknowledging it")
+    msg = f"{checked} clause-release predictions checked, {unacknowledged} failed"
+    if failures:
+        msg += ": " + "; ".join(failures[:4])
+    if unacknowledged:
+        return False, msg + " without an outcome field acknowledging it"
+    gaps = []
+    if unmeasured:
+        gaps.append(f"{len(unmeasured)} have no verdict: {sorted(unmeasured)}")
+    if unscored:
+        gaps.append(f"{len(unscored)} state their prediction only in prose this "
+                    f"cannot read unambiguously, so add a postcondition.expected "
+                    f"table to them: {sorted(unscored)}")
+    if gaps:
+        return None, msg + "; " + "; ".join(gaps)
+    return True, msg
+
+
+# A prediction may be uniform ("SURVIVES at all three pins") or per release
+# ("DIES at r2026-07-24 and r2026-07-28, SURVIVES at r2026-07-31"). Reducing it
+# to its first word and comparing against the newest release, which is what this
+# control did, scores a correct per-release prediction as a failure: the
+# trailing-zeros record predicts DIES first and SURVIVED last, and both held.
+_VERB = re.compile(r"\b(DIES|SURVIVES)\b", re.IGNORECASE)
+
+
+def _expected_by_release(text: str, releases: list[str]) -> dict[str, str]:
+    """Best effort reading of a prose prediction, refusing every ambiguous case.
+
+    A control should not be parsing English, and this only exists so that records
+    written before `postcondition.expected` still get checked. It is deliberately
+    unwilling: anything it cannot read unambiguously is returned as unscored, and
+    the caller names those rather than counting them as passing.
+
+    The rule. With two or more verbs the text is per release, so each verb governs
+    the releases named between it and the next. With exactly one verb, it governs
+    every release only if the text names no release at all; if it names one, the
+    author was qualifying the claim and this cannot tell which way. That last case
+    is not hypothetical: "DIES at this release ... at r2026-07-24 the same mutant
+    would survive" has one verb and two release names, and reading it as DIES
+    everywhere reported a correct prediction as a failure.
+    """
+    verbs = list(_VERB.finditer(text))
+    if not verbs:
+        return {}
+    mentions_a_release = any(r in text for r in releases)
+    if len(verbs) == 1:
+        if mentions_a_release:
+            return {}
+        want = "KILLED" if verbs[0].group(1).upper() == "DIES" else "SURVIVED"
+        return {r: want for r in releases}
+    out: dict[str, str] = {}
+    for i, m in enumerate(verbs):
+        want = "KILLED" if m.group(1).upper() == "DIES" else "SURVIVED"
+        end = verbs[i + 1].start() if i + 1 < len(verbs) else len(text)
+        for r in releases:
+            if r in text[m.end():end]:
+                out[r] = want
+    return out
 
 
 @control("MUT-6", "every mutation's declared postcondition matches its direction")
@@ -444,7 +519,12 @@ def _mut6():
         if declared != want:
             bad.append(f"{f.name}: class {cls} implies {want}, record says {declared}")
     if not checked:
-        return None, "no mutation records carry a postcondition"
+        # `bad` is reported even here. Returning a bare "nothing to check" while
+        # holding a list of records that declare no postcondition would hide the
+        # exact condition that produced the empty count.
+        return (None if not bad else False), (
+            "no mutation records carry a checkable postcondition"
+            + ("; " + "; ".join(bad) if bad else ""))
     return not bad, (f"{checked} records checked"
                      + ("; " + "; ".join(bad) if bad else ""))
 
@@ -468,9 +548,14 @@ def _bnd1():
     """
     margins = [r for r in jsonl.read(RESULTS / "boundary_margins.jsonl")
                if r.get("tests_a_verifier")]
+    # Sentinels are excluded. The strict sentinel refuses every input by
+    # construction, so it is KILLED whatever the census says and its agreement
+    # carries no information; counting it let a mutant that probes no boundary
+    # supply a third of this control's evidence.
     verd = {}
     for r in jsonl.read(RESULTS / "verdicts.jsonl"):
-        if r.get("direction") == "strict" and r.get("release"):
+        if (r.get("direction") == "strict" and r.get("release")
+                and not r.get("is_sentinel")):
             verd.setdefault((r["clause_id"], r["release"]), set()).add(
                 r.get("exercised", {}).get("verdict"))
     if not margins or not verd:
@@ -482,9 +567,13 @@ def _bnd1():
         reached[key] = reached.get(key, False) or not m["boundary_unreached"]
 
     checked = disagree = 0
-    detail = []
+    detail, unjoined = [], []
     for key, verdicts in sorted(verd.items()):
         if key not in reached:
+            # A strict verdict with no census entry is not evidence of agreement
+            # and was previously dropped in silence, so the control could shrink
+            # to nothing while still reporting a pass.
+            unjoined.append(f"{key[0]}@{key[1]}")
             continue
         checked += 1
         expected = "KILLED" if reached[key] else "SURVIVED"
@@ -493,10 +582,22 @@ def _bnd1():
             detail.append(f"{key[0]}@{key[1]}: census says {expected}, "
                           f"mutation says {'/'.join(sorted(map(str, verdicts)))}")
     if not checked:
-        return None, "no clause carries both a census entry and a strengthening verdict"
-    return disagree == 0, (
-        f"{checked} clause-release pairs joined, {disagree} disagreeing"
-        + ("; " + "; ".join(detail) if detail else ""))
+        return None, ("no non-sentinel clause carries both a census entry and a "
+                      "strengthening verdict")
+    # Name which direction of the join was actually exercised. With every probe
+    # sitting on an unreached boundary this only ever confirms unreached implies
+    # survived, and reporting a bare pass would imply it had tested both.
+    directions = sorted({("reached" if reached[k] else "unreached")
+                         for k in verd if k in reached})
+    msg = (f"{checked} clause-release pairs joined, {disagree} disagreeing; "
+           f"boundaries exercised: {', '.join(directions)}"
+           + ("; " + "; ".join(detail) if detail else ""))
+    if disagree:
+        return False, msg
+    if unjoined:
+        return None, (msg + f"; {len(unjoined)} strict verdict(s) have no census "
+                            f"entry and were not joined: {sorted(unjoined)}")
+    return True, msg
 
 
 @control("NA-1", "an empty aggregation prints NA rather than 0")

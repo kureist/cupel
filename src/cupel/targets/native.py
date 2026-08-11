@@ -46,6 +46,15 @@ TARGETS = {
         "make_target": "run_acvp",
     },
     "mldsa-native": {
+        # Per-case replay drives one compiled binary per parameter set. Declared
+        # here rather than as a module-level map in runner/percase.py, so that
+        # "can this target be driven case by case" is a property of the target
+        # instead of a global that is true for every target at once.
+        "percase_binaries": {
+            "ML-DSA-44": "test/build/mldsa44/bin/acvp_mldsa44",
+            "ML-DSA-65": "test/build/mldsa65/bin/acvp_mldsa65",
+            "ML-DSA-87": "test/build/mldsa87/bin/acvp_mldsa87",
+        },
         "kind": "make",
         "dirs": ("ML-DSA-keyGen-FIPS204", "ML-DSA-sigGen-FIPS204",
                  "ML-DSA-sigGen-FIPS204-tr1", "ML-DSA-sigVer-FIPS204"),

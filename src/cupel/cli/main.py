@@ -980,9 +980,10 @@ def cmd_percase(args) -> int:
     # pristine build's verdicts under the mutant's name. Every case would look
     # unflipped and every mutant would survive.
     is_make = native.kind(target) != "python"
-    if is_make and not any(vd.algorithm == "ML-DSA" for vd in pinsmod.vector_dirs()):
-        print(f"cupel: {target} is compiled and this path drives ML-DSA "
-              f"verification only.", file=sys.stderr)
+    if is_make and not pc.binaries(target):
+        print(f"cupel: {target} is compiled and declares no percase_binaries, so "
+              f"this path cannot drive it case by case. Add the map to its entry "
+              f"in targets/native.py.", file=sys.stderr)
         return 1
 
     # The same lock `measure` takes, for the same reason: this applies and

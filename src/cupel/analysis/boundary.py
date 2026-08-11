@@ -26,6 +26,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from ..predicates import mldsa as mldsa_p
+from ..predicates import mlkem as mlkem_p
 # Reuse the divergence module's decoder rather than writing a second one: it
 # already decodes without the reduction modulo q, which is the property that
 # matters, and a duplicate would be a second thing to keep correct.
@@ -121,10 +122,20 @@ def mldsa_margins(case: dict, group: dict, release: str, vdir: str) -> list[Marg
 
 
 def mlkem_margins(case: dict, group: dict, release: str, vdir: str) -> list[Margin]:
-    """Boundaries a valid ML-KEM encapsulation key could be refused at."""
+    """Boundaries a valid ML-KEM encapsulation key could be refused at.
+
+    Gated on the function under test, through the same predicate the battery
+    uses. A decapsulation case carries an `ek` field too, and keying on the
+    field's presence rather than on what is being tested counted those cases into
+    a census of the Section 7.2 encapsulation key check, which is not the check
+    those groups exercise. That is the identical mistake the battery made once
+    and it is fixed the same way, by asking the module that already knows.
+    """
     ek_hex = case.get("ek")
     ps = group.get("parameterSet", "")
     if not ek_hex or ps not in K_BY_PARAM_SET:
+        return []
+    if not mlkem_p._applies(group, mlkem_p.EK_FUNCTIONS):
         return []
     k = K_BY_PARAM_SET[ps]
     ek = bytes.fromhex(ek_hex)

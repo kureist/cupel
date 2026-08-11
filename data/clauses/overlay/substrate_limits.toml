@@ -42,9 +42,12 @@ ML-DSA directories and no ML-KEM one, because the replay driver drives
 test_mldsa only.
 """
 consequence = """
-These four clauses remain measured on one lineage. Any survival among them is
-evidence about one reading of the standard, and bin/regen.py now says so per
-clause rather than leaving a reader to assume otherwise.
+These four clauses are measured on no lineage at all, which is a stronger
+statement than the one first written here and easy to soften by accident. They
+have no mutation verdict on any substrate, so they contribute to no exercised
+count and no survival; they are not single-lineage results, they are absent ones.
+bin/regen.py prints the lineages behind each survivor per release, so a clause
+with none of either cannot be mistaken for one with a verdict.
 
 Two routes out, neither taken here. A third substrate that implements the
 Section 7.2 and 7.3 checks, or a key-check driver written against this

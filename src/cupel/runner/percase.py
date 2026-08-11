@@ -29,11 +29,14 @@ from pathlib import Path
 
 from ..targets import native
 
-BINARIES = {
-    "ML-DSA-44": "test/build/mldsa44/bin/acvp_mldsa44",
-    "ML-DSA-65": "test/build/mldsa65/bin/acvp_mldsa65",
-    "ML-DSA-87": "test/build/mldsa87/bin/acvp_mldsa87",
-}
+def binaries(target: str) -> dict:
+    """The per-parameter-set drivers this target can be replayed through.
+
+    Empty for a target that has none, which is how a caller learns the compiled
+    per-case path cannot drive it. This used to be a module-level map shared by
+    every target, so the question "can this one be driven" had no answer.
+    """
+    return dict(native.TARGETS.get(target, {}).get("percase_binaries", {}))
 
 PERCASE_PREFIX = "cupel-percase: "
 
@@ -105,10 +108,11 @@ def _sigver(binary: Path, case: dict) -> bool:
 
 def run_sigver(target: str, doc: dict) -> list[CaseOutcome]:
     tree = native.tree(target)
+    bins = binaries(target)
     out = []
     for group in doc.get("testGroups", []):
         ps = group.get("parameterSet")
-        rel = BINARIES.get(ps)
+        rel = bins.get(ps)
         if not rel:
             continue
         binary = tree / rel
@@ -185,8 +189,9 @@ def run_sigver_for(target: str, doc: dict | None = None) -> list[CaseOutcome]:
     out = run_sigver(target, doc)
     if not out:
         raise RuntimeError(
-            f"{target} produced no per-case outcomes; its BINARIES map names "
-            f"{sorted(BINARIES)} and none matched a parameter set in the corpus")
+            f"{target} produced no per-case outcomes; it declares drivers for "
+            f"{sorted(binaries(target))} and none matched a parameter set in "
+            f"the corpus")
     return out
 
 
