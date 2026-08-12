@@ -1,0 +1,66 @@
+schema = "mutation/1"
+mutation_id = "mldsa-native:fips204.alg21.hint-ordering:wrong-operator"
+clause_id = "fips204.alg21.hint-ordering"
+target = "mldsa-native"
+target_commit = "41c00dac3f3ce4f578f16aee9f9cd25e6bc05add"
+state = "located"
+class = "wrong_operator"
+intent = """
+Relax the Algorithm 21 strict-increase condition to non-strict, so a hint index
+equal to its predecessor is accepted while a decreasing one is still rejected.
+That is the shape of CVE-2026-24850: one signature gains a second encoding a
+verifier will take, which is a malleability break.
+"""
+kill_mode = "reject_flip"
+
+# The comparison rejects when the current index fails to exceed the previous one.
+# Dropping the equality case is one character and leaves everything else in the
+# decoder intact, which is what makes this a fault shape rather than a deletion.
+[[edit]]
+path = "mldsa/src/packing.c"
+anchor = """
+    if (j > old_hint_count && packed_hints[j] <= packed_hints[j - 1])
+"""
+replacement = """
+    if (j > old_hint_count && packed_hints[j] < packed_hints[j - 1])
+"""
+occurrences = 1
+
+[postcondition]
+positive_vectors_must_pass = true
+prediction = """
+SURVIVES at every release this substrate reproduces, and the reason is already
+measured rather than guessed.
+
+results/violation_forms.jsonl records, at r2026-07-31, 16 cases violating this
+clause, 16 of them carrying a decreasing index and 0 carrying a repeated one. A
+non-strict comparison still rejects a decreasing pair, so no case of the shape
+this edit accepts exists in the corpus at that state. The same file reports no
+repeated-index case at any earlier pin either.
+
+This is the second lineage for the paper's headline row. py-acvp-pqc already
+gives 0K/9S for the same edit; if the C substrate disagrees at any release, the
+result is a fact about one implementation rather than about the corpus, and the
+headline claim has to be withdrawn to a single substrate.
+
+The companion prediction is the contrast: mldsa-native's :neutralize record,
+which DELETES the condition, is KILLED at eight of its nine states. Deletion
+caught and relaxation missed, on one substrate, is the distinction section 4
+turns on, and until now it rested on comparing two different substrates.
+
+Registered before the run.
+"""
+
+# Transcribed from the prose above at registration time, before measuring, for
+# the nine releases this substrate reproduces. PRED-1 scores the table and the
+# prose together and fails on any release the prose predicts that the table omits.
+[postcondition.expected]
+"r2025-02-21" = "SURVIVED"
+"r2025-04-24" = "SURVIVED"
+"r2025-07-22" = "SURVIVED"
+"r2025-11-03" = "SURVIVED"
+"r2026-04-16" = "SURVIVED"
+"r2026-07-20" = "SURVIVED"
+"r2026-07-24" = "SURVIVED"
+"r2026-07-28" = "SURVIVED"
+"r2026-07-31" = "SURVIVED"
