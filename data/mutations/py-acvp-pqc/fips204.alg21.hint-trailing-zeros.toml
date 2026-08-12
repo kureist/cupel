@@ -88,4 +88,10 @@ vectors and not of anyone's code.
 "r2025-11-03" = "KILLED"
 "r2026-04-16" = "KILLED"
 "r2026-07-20" = "KILLED"
+# Transcribed 2026-08-12 from the prose above, which reads "DIES at
+# r2026-07-24 and r2026-07-28, SURVIVES at r2026-07-31" and was registered
+# before the run. PRED-1 scored neither until the table was completed.
+"r2026-07-24" = "KILLED"
+"r2026-07-28" = "KILLED"
+"r2026-07-31" = "SURVIVED"
 

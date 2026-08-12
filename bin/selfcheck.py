@@ -533,7 +533,26 @@ def _pred1():
             # silently let this control stay green over records nobody measured.
             unmeasured.append(mid)
             continue
-        expected = post.get("expected") or _expected_by_release(text, sorted(got))
+        # Merge the table with the prose, do not let one silence the other. This
+        # read `post.get("expected") or _expected_by_release(...)`, so a table
+        # with any entry at all suppressed the prose reading for every release
+        # it omitted, and no branch noticed. The lead mutant is one of the
+        # affected records: `hint-trailing-zeros` predicts in prose that it dies
+        # at two commit pins and survives at the third, calls that "the
+        # strongest form of prediction this project makes", and its table stops
+        # at r2026-07-20, so exactly those three cells went unscored while the
+        # control reported itself green over the rest.
+        table = post.get("expected") or {}
+        prose = _expected_by_release(text, sorted(got)) or {}
+        # The table wins where both speak, since it is the registered form; the
+        # prose fills the releases the table never reached.
+        expected = {**prose, **table}
+        omitted = sorted(set(prose) - set(table)) if table else []
+        if omitted:
+            failures.append(
+                f"{mid}: prose predicts {omitted} that the [postcondition."
+                f"expected] table omits; complete the table or drop the prose")
+            unacknowledged += 1
         if not expected:
             unscored.append(mid)
             continue

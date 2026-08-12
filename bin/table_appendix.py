@@ -275,10 +275,13 @@ def verdict_table(rows: list[dict], tags: dict) -> str:
             # cell nobody predicted both used to print as a bare letter, so the
             # Python trailing-zeros survival at the newest pin sat unmarked
             # beside its native twin's asterisk, in a table whose purpose is
-            # showing where the instrument was wrong. 17 of the 147 live cells
-            # carry no registered prediction, mostly commit pins added to a
-            # substrate's window after the record was written, and backfilling
-            # one now would not be a prediction.
+            # showing where the instrument was wrong. Eleven of the 147 live
+            # cells carry no registered prediction: commit pins added to a
+            # substrate's window after the record was written. Backfilling one
+            # now would not be a prediction. It was seventeen until control
+            # PRED-1 was fixed to merge a record's prose with its table, which
+            # recovered six cells two records had predicted in words and never
+            # transcribed.
             if want is None:
                 cell += r"$^{\circ}$"
             elif want != verdict:

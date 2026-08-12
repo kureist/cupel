@@ -78,4 +78,11 @@ run.
 "r2025-11-03" = "SURVIVED"
 "r2026-04-16" = "SURVIVED"
 "r2026-07-20" = "SURVIVED"
+# Transcribed 2026-08-12 from the prose above, which names these three pins
+# and says "Registered before the run". Control PRED-1 used to take a table
+# with any entry as complete and silently unscore every release it omitted,
+# so these three cells, the ones this record exists to predict, went unchecked.
+"r2026-07-24" = "SURVIVED"
+"r2026-07-28" = "SURVIVED"
+"r2026-07-31" = "SURVIVED"
 
