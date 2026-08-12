@@ -1,0 +1,128 @@
+# Who reported what, and what this paper adds to each.
+#
+# THIS IS A DECLARED INPUT, NOT A MEASUREMENT, and it is recorded here for the
+# same reason data/clauses/mandated_checks.toml is: it is one side of a
+# comparison the paper leans on, and a comparison with one hand-entered side is
+# only auditable if that side is written where the comparison can read it.
+#
+# WHY IT EXISTS. Three rounds of review found this paper claiming things the
+# public record already held, and the accounting that fixed it ended up spread
+# across the introduction, section 5, section 9, section 10 and three
+# appendices, each copy locally self-contained. A reader had to finish the paper
+# before they could locate the provenance of the headline result. One table in
+# the introduction replaces the function of all of those copies.
+#
+# EVERY ROW WAS READ FROM THE PRIMARY SOURCE, not from our own summary of it.
+# GitHub threads must be read with `gh issue view N --comments` or the API: a
+# page fetch returns the issue body with zero comments and no error, and that
+# failure produced a wrong prior-art conclusion here twice.
+#
+#   finding    what was reported, in the reporter's terms
+#   source     where, with the issue or PR number
+#   who        the account, for the camera-ready mapping; withheld in the
+#              anonymous build, which prints the source only
+#   date       when it became public, ISO
+#   ours       what this paper adds to it. An empty string means we add nothing
+#              and claim nothing, which is the honest entry for four of these.
+#   verified   the date we last read the primary source
+
+schema = "priorart/1"
+
+[[item]]
+finding  = "no vector covers an empty hint polynomial"
+source   = "ACVP-Server issue #436"
+who      = "BelenkyFortifyIQ"
+date     = "2026-02-10"
+ours     = "the verdict, the census, the mechanism"
+verified = "2026-08-12"
+
+[[item]]
+finding  = "ek vectors miss the modulus check they are labelled for"
+source   = "ACVP-Server issue #460"
+who      = "Arpan0995"
+date     = "2026-07-22"
+ours     = "the fix moved coverage; predicted at each pin first"
+verified = "2026-08-12"
+
+[[item]]
+finding  = "the accumulation defect, and the +416 delta"
+source   = "#460 thread, maintainer and reporter"
+who      = "celic, Arpan0995"
+date     = "2026-07-27"
+ours     = "the producer is unchanged at the tip"
+verified = "2026-08-12"
+
+[[item]]
+finding  = "the norm bound is unexercised, with its mechanism"
+source   = "ACVP-Server issue #462"
+who      = "Arpan0995"
+date     = "2026-07-27"
+ours     = "eleven states, and a corpus that kills it"
+verified = "2026-08-12"
+
+[[item]]
+finding  = "check-removed replay to identical outcomes"
+source   = "ACVP-Server issue #462"
+who      = "Arpan0995"
+date     = "2026-07-27"
+ours     = ""
+verified = "2026-08-12"
+
+[[item]]
+finding  = "the ablation method itself"
+source   = "#462 thread, five-step methodology, step 4"
+who      = "Arpan0995"
+date     = "2026-08-03"
+ours     = ""
+verified = "2026-08-12"
+
+[[item]]
+finding  = "a non-equivalence witness, three parameter sets"
+source   = "ACVP-Server pull request #464"
+who      = "Arpan0995"
+date     = "2026-08-04"
+ours     = ""
+verified = "2026-08-12"
+
+[[item]]
+finding  = "published vectors violating the norm bound"
+source   = "Project Wycheproof"
+who      = "C2SP"
+date     = "2026-03-20"
+ours     = "put to a mutant, same substrate, same run"
+verified = "2026-08-12"
+
+[[item]]
+finding  = "KATs miss what lies between; §7.2 and §7.3 named"
+source   = "Crucible, Symbolic Software"
+who      = "Symbolic Software"
+date     = "2026-03-23"
+ours     = "a measurement of the mandated set"
+verified = "2026-08-12"
+
+[[item]]
+finding  = "a programme missing an input class, module wrong on it"
+source   = "Mouha and Celi, CT-RSA 2020"
+who      = ""
+date     = "2020-01-01"
+ours     = "one standard later, decided per clause"
+verified = "2026-08-12"
+
+# What carries no prior entry above, and is therefore claimed. Kept in the same
+# file so the two halves cannot drift apart, and so that adding a row above
+# forces a look at whether a row below survives it.
+[[ours_only]]
+finding = "the differential: one mutant, two corpora, one run"
+where   = "sec:differential"
+
+[[ours_only]]
+finding = "coverage across eleven states, and how it moves"
+where   = "sec:drift"
+
+[[ours_only]]
+finding = "the strengthening direction"
+where   = "sec:strict"
+
+[[ours_only]]
+finding = "the instrument and its eighteen controls"
+where   = "sec:method"
