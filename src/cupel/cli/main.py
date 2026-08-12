@@ -1171,10 +1171,20 @@ def cmd_differential(args) -> int:
         print(f"cupel: {tree} not present; clone the pinned target first",
               file=sys.stderr)
         return 1
-    if native.kind(target) != "python":
-        print(f"cupel: {target} is compiled, and this path drives an interpreted "
-              f"substrate. Only py-acvp-pqc is wired up.", file=sys.stderr)
+    spec = native.TARGETS.get(target, {})
+    if "community_source" not in spec:
+        print(f"cupel: {target} has no community driver declared. See "
+              f"targets/native.py.", file=sys.stderr)
         return 1
+    # A compiled arm needs its harness built before anything can be replayed, and
+    # rebuilt after every edit, which is what makes this arm expensive rather
+    # than impossible. The build is the substrate's own target.
+    make_target = spec.get("community_make_target")
+
+    # Which corpus and which mutations, decided by the substrate rather than
+    # written down twice. A target measures the algorithm its mutations name.
+    prefix = "fips203" if target.startswith("mlkem") else "fips204"
+    algo = "ML-KEM" if prefix == "fips203" else "ML-DSA"
 
     corpora_dir = pinsmod.REPO / "data" / "corpora"
     pinfile = corpora_dir / "PINS.toml"
@@ -1197,10 +1207,10 @@ def cmd_differential(args) -> int:
             print(f"cupel: {entry['path']} has digest {got[:16]}, pinned as "
                   f"{entry['sha256'][:16]}", file=sys.stderr)
             return 3
-        if entry.get("algorithm") == "ML-DSA":
+        if entry.get("algorithm") == algo:
             files.append(entry)
     if not files:
-        print("cupel: no ML-DSA community files pinned", file=sys.stderr)
+        print(f"cupel: no {algo} community files pinned", file=sys.stderr)
         return 3
 
     lockpath = tree.parent / f".{target}.measure.lock"
@@ -1212,7 +1222,7 @@ def cmd_differential(args) -> int:
         return 2
 
     muts = [m for m in anchormod.load_for(target)
-            if m.cls != "dual_producer" and m.clause_id.startswith("fips204")]
+            if m.cls != "dual_producer" and m.clause_id.startswith(prefix)]
     drifted = [m.mutation_id for m in muts if anchormod.check(m, tree)]
     if drifted:
         print(f"cupel: {len(drifted)} anchor(s) drifted: {drifted}", file=sys.stderr)
@@ -1220,10 +1230,28 @@ def cmd_differential(args) -> int:
 
     native.install_driver(target)
 
+    def build():
+        """Rebuild a compiled arm's harness. A no-op on an interpreted one."""
+        if not make_target:
+            return
+        proc = subprocess.run(["make", make_target], cwd=tree,
+                              capture_output=True, text=True, timeout=3600)
+        if proc.returncode:
+            print(f"cupel: `make {make_target}` failed:\n"
+                  f"{proc.stderr.strip()[-600:]}", file=sys.stderr)
+            raise SystemExit(4)
+
     def replay(entry):
-        """One (accepted, raised) decision per case, keyed on tcId."""
+        """One (accepted, raised) decision per case, keyed on tcId.
+
+        The driver runs under this interpreter for both arms. On the compiled
+        arm it shells out to the substrate's binary; keeping the invocation
+        identical means the two arms differ in the driver and in nothing else,
+        which is the same discipline the differential itself rests on.
+        """
         proc = subprocess.run(
-            [str(native.interpreter(target)), "cupel_community.py",
+            [sys.executable if make_target else str(native.interpreter(target)),
+             "cupel_community.py",
              str((corpora_dir / entry["path"]).resolve()), entry["param_set"]],
             cwd=tree, capture_output=True, text=True, timeout=1800)
         if proc.returncode:
@@ -1241,6 +1269,7 @@ def cmd_differential(args) -> int:
         return out
 
     rows = []
+    build()
     for entry in files:
         before = replay(entry)
         print(f"\n  {entry['path']} ({entry['param_set']}): "
@@ -1248,9 +1277,11 @@ def cmd_differential(args) -> int:
         for m in muts:
             originals = anchormod.apply(m, tree)
             try:
+                build()
                 after = replay(entry)
             finally:
                 anchormod.restore(originals, tree)
+                build()
             flipped = [tc for tc in sorted(before)
                        if before[tc]["accepted"] != after.get(tc, {}).get("accepted")]
             # Direction matters for the same reason it does everywhere else. A
@@ -1293,8 +1324,20 @@ def cmd_differential(args) -> int:
             })
 
     lockfile.close()
-    jsonl.write(RESULTS / "differential.jsonl", rows)
-    print(f"\nwrote results/differential.jsonl ({len(rows)} rows)")
+
+    # Merge, do not replace. This file now carries two arms and a run measures
+    # one of them, so writing `rows` alone deleted the other arm's 24 records
+    # the first time this was tried. Rows for the target being measured are
+    # replaced wholesale, since a rerun supersedes them; every other target's
+    # rows are carried through untouched.
+    keep = [r for r in jsonl.read(RESULTS / "differential.jsonl")
+            if r.get("target") != target]
+    merged = sorted(keep + rows,
+                    key=lambda r: (r.get("target", ""), r.get("mutation_id", ""),
+                                   r.get("param_set", "")))
+    jsonl.write(RESULTS / "differential.jsonl", merged)
+    print(f"\nwrote results/differential.jsonl ({len(merged)} rows: "
+          f"{len(rows)} from {target}, {len(keep)} carried through)")
     return 0
 
 

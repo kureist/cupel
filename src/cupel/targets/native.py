@@ -41,6 +41,14 @@ HARNESS_FILES = ("prompt.json", "expectedResults.json")
 TARGETS = {
     "mlkem-native": {
         "kind": "make",
+        # The community driver for the compiled arm. It drives the substrate's
+        # own wycheproof binary, which is the tested part, while reading this
+        # project's digest-pinned corpus instead of the network fetch the
+        # substrate's own client does. See the driver's docstring for why the
+        # client itself cannot be reused.
+        "community_driver": "cupel_community.py",
+        "community_source": "mlkem_native_community.py",
+        "community_make_target": "wycheproof",
         "dirs": ("ML-KEM-keyGen-FIPS203", "ML-KEM-encapDecap-FIPS203",
                  "ML-KEM-encapDecap-FIPS203-tr1"),
         "make_target": "run_acvp",
