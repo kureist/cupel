@@ -1,0 +1,94 @@
+schema = "lexicon/1"
+
+# The paper's own vocabulary, as a declared input.
+#
+# WHAT THIS FIXES. Six words in this paper name things at four different layers,
+# and two of them were used as if they meant the same thing. A reader who sees a
+# COVERED cell in Figure 1 can conclude that the clause is tested, which is the
+# one inference the matrix does not license: covered is a static triage status
+# and exercised is a mutation verdict, and the paper's headline result is a
+# clause that is covered at every state while its mutant survives at every state.
+# The body carries the covered/exercised contrast at first use because that is
+# where the false inference is formed. This file carries the whole set.
+#
+# WHAT "CONTROLLED" MEANS HERE, AND WHAT IT DOES NOT. `token` names a literal
+# string that must occur in `file`, and the generator fails if one does not. That
+# is the whole of the machine checking: it binds a word to the artifact that
+# realises it, so renaming a status in the analysis breaks the build rather than
+# the paper's vocabulary. It cannot check a SENSE. Nothing here stops prose from
+# using `reach` in two ways; only rewriting does, and that was done by hand. A
+# term whose meaning lives only in prose declares `token = ""` and says so,
+# because claiming coverage this file does not have is the failure the rest of
+# the instrument exists to prevent.
+
+[[term]]
+term = "separate"
+layer = "case"
+definition = """
+One case, two builds, two verdicts: the case is accepted by one and rejected by
+the other. The primitive the other four are built from.
+"""
+site = "section 4"
+token = "killing_cases"
+file = "results/differential.jsonl"
+
+[[term]]
+term = "kill"
+layer = "corpus"
+definition = """
+A corpus kills a mutant when some case in it separates the mutant from the
+pristine build. The standard mutation-testing term, used here unchanged.
+"""
+site = "section 3.1"
+token = "KILLED"
+file = "results/verdicts.jsonl"
+
+[[term]]
+term = "detect"
+layer = "corpus"
+definition = """
+A clause is detected at a pin when its mutant is killed there. The same fact as
+a kill, read from the suite's side instead of the mutant's, and used where the
+sentence is about what the programme achieves.
+"""
+site = "section 6"
+token = ""
+file = ""
+
+[[term]]
+term = "exercise"
+layer = "mutation"
+definition = """
+A corpus exercises a clause when some case's verdict depends on the clause being
+enforced. Operationally, when removing the enforcement changes an outcome. This
+is the paper's question.
+"""
+site = "section 1"
+token = "exercised"
+file = "results/verdicts.jsonl"
+
+[[term]]
+term = "cover"
+layer = "matrix"
+definition = """
+A clause is covered at a pin when some applicable case violates it and violates
+nothing else the battery models. A static triage status computed without running
+an implementation, and it never implies exercised.
+"""
+site = "section 3.3"
+token = "COVERED"
+file = "results/columns.jsonl"
+
+[[term]]
+term = "reach"
+layer = "execution"
+definition = """
+A case reaches a check when execution arrives at that check, so a disposition
+member reaches the check it is aimed at when the case it builds puts that check
+in play. Never used of a corpus and a clause; that is exercise. Three sentences
+use it of a harness and a corpus, meaning the harness loaded the cases at all,
+which takes a corpus as its object and so cannot be read the other way.
+"""
+site = "section 5"
+token = ""
+file = ""

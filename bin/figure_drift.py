@@ -11,10 +11,15 @@ committed script regenerates it from committed data, and a hand-drawn figure is 
 number nobody can regenerate. Stdlib only, no matplotlib, consistent with the
 no-runtime-dependency rule: the output is TikZ that LaTeX renders at build time.
 
-Four states per cell, and the fourth is the one that matters. NOT_PRESENT means
-the vector directory or the disposition enum did not exist at that release, which
-is a different fact from ABSENT, meaning measured and empty. Drawing them the
-same way would claim a two-year gap in a vector set that did not exist.
+Four states per cell, of which this corpus exercises two. NOT_PRESENT means the
+vector directory or the disposition enum did not exist at that release, which is
+a different fact from ABSENT, meaning measured and empty; drawing them the same
+way would claim a two-year gap in a vector set that did not exist. The
+distinction stays defined because the analysis can produce it, and as of this
+corpus no cell does: all 154 are ABSENT or COVERED, and MASKED is likewise
+unexercised. The legend is therefore computed from the statuses present rather
+than listed, so a corpus that later contains one gets its swatch back without an
+edit here, and the figure never advertises a status the reader cannot find.
 
 Usage:
     bin/figure_drift.py                 write paper/usenix/figures/drift.tex
@@ -93,9 +98,15 @@ def build(cols: list[dict], tags: dict) -> str:
     # PRES-4: an in-figure legend, so a reader does not hold four greys in
     # working memory while crossing to the caption. ABSENT carries no letter, so
     # without a swatch a pale cell is indistinguishable from an unfilled one.
+    #
+    # Drawn from the statuses the cells actually carry. A legend entry for a
+    # status no cell has sends the reader hunting for a cell that is not there,
+    # and this corpus has neither MASKED nor NOT_PRESENT. Computed rather than
+    # shortened by hand so the entry returns by itself if a later corpus has one.
+    present = {c["status"] for c in cols}
     y = -1.15
     x = 0.0
-    for status in ("COVERED", "MASKED", "ABSENT", "NOT_PRESENT"):
+    for status in [s for s in STYLE if s in present]:
         style, mark = STYLE[status]
         out.append(rf"  \draw[{style}, draw=black!25, line width=0.3pt] "
                    rf"({x}, {y}) rectangle ({x + 1}, {y + 1});")

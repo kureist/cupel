@@ -1,0 +1,58 @@
+schema = "findings/1"
+
+# The five findings, numbered, with the route to the evidence for each.
+#
+# WHY THIS EXISTS. The contributions were numbered and the findings were not, so
+# a reader counting what the paper reports got a different total depending on
+# where they counted. One fresh reader following the paper's own navigation
+# reported four findings against three contributions, which is not a
+# disagreement about the results; it is the paper failing to say how many things
+# it found. Numbering them makes the count checkable and gives every caption,
+# abstract sentence and section opener something precise to point at.
+#
+# WHY IT IS A DECLARED INPUT. The section, appendix and control for each finding
+# are editorial facts about this manuscript, so no script can derive them. What a
+# script CAN do is refuse to render a row whose control is not in
+# results/controls.jsonl and whose result file is not on disk, which is what the
+# generator does. That keeps the routing honest without pretending the mapping
+# itself was measured.
+
+[[finding]]
+id = "F1"
+short = "The published vectors do not exercise three clauses that a community corpus does"
+section = "sec:differential"
+appendix = "app:cells"
+file = "results/differential.jsonl"
+control = "DIF-1"
+
+[[finding]]
+id = "F2"
+short = "Coverage moves in both directions across the series, and one detection window closes"
+section = "sec:drift"
+appendix = "app:census"
+file = "results/columns.jsonl"
+control = "PC-3"
+
+[[finding]]
+id = "F3"
+short = "The \\#460 fix traded coverage between two clauses instead of adding it"
+section = "sec:460"
+appendix = "app:460"
+file = "results/columns.jsonl"
+control = "PC-3"
+
+[[finding]]
+id = "F4"
+short = "A verifier refusing what the standard permits is invisible to the published vectors"
+section = "sec:strict"
+appendix = "app:margin"
+file = "results/z_margins.jsonl"
+control = "BND-1"
+
+[[finding]]
+id = "F5"
+short = "Nothing the specifications enumerate is aimed at three of the checks FIPS 203 mandates"
+section = "sec:enums"
+appendix = "app:mandate"
+file = "results/reconciliation.jsonl"
+control = "MAN-1"

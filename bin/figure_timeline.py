@@ -54,7 +54,17 @@ LANE = 0.42      # vertical distance between annotation lanes
 
 
 def _label(r) -> str:
-    return r.tag.replace("v1.1.0.", ".") if r.tag else r.id[3:]
+    """A tick's label: the tag a laboratory would recognise, or the date.
+
+    The tag alone loses the year. Eight of the eleven ticks read `.36` to `.43`
+    with nothing to anchor them while the three commit pins carried `26-07-24`,
+    so the figure asked the reader to supply the years from the text for exactly
+    the ticks it labelled most helpfully. Prefixing the tag with its own
+    two-digit year costs three characters and fixes the span in place.
+    """
+    if not r.tag:
+        return r.id[3:]
+    return f"{r.id[3:5]}/{r.tag.replace('v1.1.0.', '.')}"
 
 
 def _months(a: str, b: str) -> int:
