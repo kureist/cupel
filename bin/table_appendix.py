@@ -290,7 +290,12 @@ def priorart_table() -> str:
         r"\midrule",
     ]
     def tex(s: str) -> str:
-        # Issue numbers arrive as #468 and LaTeX reads # as a parameter marker.
+        # Issue numbers arrive with a leading hash and LaTeX reads it as a
+        # parameter marker. No worked example here: this comment used to carry a
+        # real issue number, and the one it happened to use was a filing of our
+        # own, so the review copy shipped the one identifier that resolves to the
+        # account that made it. The check in bin/anonymize.py now refuses any
+        # tracker number the prior-art table does not declare.
         return s.replace("#", r"\#")
 
     for r in items:

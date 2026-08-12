@@ -32,3 +32,8 @@ paper/
 *.local
 scratch/
 
+# TeX build residue. Two of these were tracked by accident and reached the
+# anonymised review copy, where one carried a local wall-clock timestamp and both
+# named main.tex, contradicting the rule directly above that manuscripts do not
+# live in this tree. Untracked 2026-08-13; they stay out.
+*.log

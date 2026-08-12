@@ -44,6 +44,7 @@ Exit codes: 0 clean, 2 bad usage, 4 residue found.
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import shutil
 import subprocess
@@ -55,6 +56,41 @@ REPO = Path(__file__).resolve().parent.parent
 
 ANON_NAME = "Anonymous Author(s)"
 ANON_NOTE = "Anonymised for double-blind review."
+
+# The name the review copy carries. It matches \toolname in the manuscript's
+# anonymous identity block, so the artifact and the paper agree on what the tool
+# is called, and it appears nowhere in the public repository, so searching it
+# finds nothing that leads back to an account.
+ANON_PROJECT = "acvpmeter"
+
+# One fixed timestamp for every exported file. Chosen for having no relation to
+# this project: mtimes carried through export gave a full working-hours profile,
+# and the tracked build logs put a local UTC offset beside it, which turns that
+# profile into local wall-clock time.
+FIXED_MTIME = 1000000000
+
+
+def project_name() -> str:
+    """The package name, discovered from `src/` and written down nowhere here.
+
+    The public name is identity in the sense that matters: one search of it lands
+    on the repository and, from there, on the archive record that carries a legal
+    name. So this file must not contain it, for the same reason it does not
+    contain the author's name. An earlier version of this tool hardcoded that and
+    then correctly refused to export itself.
+
+    Exactly one package is expected. Guessing between several would be a silent
+    choice about what gets renamed, and a partial rename is the failure this
+    whole file exists to prevent.
+    """
+    src = REPO / "src"
+    names = sorted(p.name for p in src.iterdir()
+                   if p.is_dir() and (p / "__init__.py").is_file()) if src.is_dir() else []
+    if len(names) != 1:
+        raise SystemExit(
+            f"anonymize: expected exactly one package under {src}, found {names}. "
+            f"Refusing to guess which one to rename.")
+    return names[0]
 
 # The identity is discovered, never written down here. An earlier version listed
 # the author's name and account as literal patterns, and then correctly refused
@@ -69,7 +105,12 @@ GENERIC = [
     (r"10\.5281/zenodo\.\d+", "archive DOI, resolves to a page naming the author"),
     (r"zenodo\.\d{6,}", "archive record id"),
     (r"users\.noreply\.github\.com", "commit email"),
-    (r"/home/[a-z0-9_-]+/", "an absolute path naming a local user"),
+    # The trailing slash used to be required, so `/home/<user>` at the end of a
+    # sentence, `~<user>/` and a Windows path all passed. A home path is worth
+    # catching in every form it is written in, since each one names the account.
+    (r"/home/[a-z0-9_-]+", "an absolute path naming a local user"),
+    (r"~[a-z0-9_-]+/", "a home shortcut naming a local user"),
+    (r"[A-Za-z]:\\+Users\\+[A-Za-z0-9_-]+", "a Windows path naming a local user"),
 ]
 
 # Tokens shorter than this are not searched for. Short family names are common and
@@ -120,13 +161,26 @@ def identity_tokens() -> set[str]:
     # Words that are identity in this repository and also ordinary English or
     # project vocabulary. Removing them would make every scan fail on itself.
     noise = {"com", "org", "net", "github", "users", "noreply", "gmail", "https",
-             "cupel", "name", "software", "author", "authors", "type", "title"}
+             "name", "software", "author", "authors", "type", "title"}
     return {tok for tok in found if tok.lower() not in noise}
 
 
 def residue_patterns() -> list[tuple[str, str]]:
     out = [(r"\b" + re.escape(tok) + r"\b", "an identity token found in this repository")
            for tok in sorted(identity_tokens())]
+    # The project name used to sit in the `noise` set above, which forbade the
+    # scanner from ever reporting it, and it survived 191 times across 49 exported
+    # files including the package directory and the README's first line. One
+    # search of it reaches the public repository and the archive record behind it,
+    # which is the same distance as the author's name and was the only one of the
+    # two the scan was told to ignore.
+    #
+    # No word boundary on the right: the name also occurs as `<name>_community`,
+    # `<name>-driver` and an upper-case environment-variable prefix, and a
+    # boundary would have passed every one of those.
+    out.append((r"\b" + re.escape(project_name()),
+                "the public project name, which searches to the repository and "
+                "to the archive record naming the author"))
     return out + GENERIC
 
 
@@ -136,7 +190,14 @@ def residue_patterns() -> list[tuple[str, str]]:
 BINARY_SUFFIXES = {".pdf", ".png", ".jpg", ".gz", ".zip", ".pyc"}
 
 SKIP_DIRS = {".git", "vendor", ".venv", "__pycache__", ".pytest_cache",
-             ".mypy_cache", "paper", "node_modules"}
+             ".mypy_cache", "paper", "node_modules",
+             # CI configuration is infrastructure and not evidence, and this
+             # repository's carries its own history in comments: a banned term
+             # reaching the public history, a force-push, a rewrite, a recreated
+             # repository. HISTORY-REWRITE.md was dropped below for saying
+             # exactly that, and dropping it while shipping the workflow that
+             # narrates the same events was a distinction with no effect.
+             ".github"}
 
 # Files that are tracked on purpose and must not reach a reviewer.
 #
@@ -153,6 +214,33 @@ SKIP_FILES = {
     "HISTORY-REWRITE.md": "names a public repository and a history rewrite",
     "build.log": "build residue from a failed run",
     "texput.log": "build residue from a failed run",
+
+    # The vocabulary firewall, and everything that explains it.
+    #
+    # This is the sharpest thing in the tree and it shipped for months. The
+    # scanner's own docstring states that its purpose is to keep this work from
+    # citing "a separate body of work", that the forbidden terms are unsalted
+    # sha256 over short natural-language strings, and that an audit recovered
+    # half of them from an ordinary word list in about a second. The digests
+    # themselves shipped beside it in `data/namecheck.toml`.
+    #
+    # So the review copy handed a reviewer the existence of a concealed second
+    # project, the admission that the terms naming it are cheap to recover, and
+    # the file to recover them from. The other project is itself an anonymous
+    # submission, and linking two anonymous submissions is the exact harm the
+    # firewall exists to prevent. It stays in the public repository, where it
+    # does its job; the review copy is the one place it is the leak.
+    "namecheck.py": "states that a separate body of work exists and must not be cited",
+    "namecheck.toml": "the forbidden terms, as digests its own tool calls cheap to reverse",
+    "test_namecheck.py": "exercises the firewall and describes what it protects",
+    "CONTRIBUTING.md": "its vocabulary section explains the firewall and why it exists",
+
+    # The anonymiser is a map of the anonymisation. It names where identity
+    # lives in this repository, what was stripped from the copy the reader is
+    # holding, and that an earlier version of itself leaked. A reviewer needs
+    # none of it to reproduce a result, and it tells anyone inclined to look
+    # exactly where to start.
+    "anonymize.py": "describes where identity lives and what was removed from this copy",
 }
 
 
@@ -215,7 +303,7 @@ def _rewrite_citation(dest: Path) -> list[str]:
         "  Results are only interpretable alongside the upstream state they were\n"
         "  measured against, so please report the pinned ACVP-Server release and\n"
         "  commit, which bin/regen.py prints at the top of every run.\n"
-        "title: cupel\n"
+        f"title: {ANON_PROJECT}\n"
         "type: software\n"
         "authors:\n"
         f"  - name: \"{ANON_NAME}\"\n",
@@ -225,6 +313,13 @@ def _rewrite_citation(dest: Path) -> list[str]:
 
 def _scrub_paths(dest: Path) -> list[str]:
     """Remove absolute paths that name a local user account."""
+    # The placeholders are bracketed so they do not match the patterns that
+    # produced them. Writing `~user/` here made this file fail its own scan, which
+    # is the correct behaviour from the scanner and the wrong text to leave for
+    # it to find.
+    subs = [(r"/home/[a-z0-9_-]+", "/path/to"),
+            (r"~[a-z0-9_-]+/", "~<user>/"),
+            (r"[A-Za-z]:\\+Users\\+[A-Za-z0-9_-]+", r"C:\\Users\\<user>")]
     changed = []
     for path in sorted(dest.rglob("*")):
         if not path.is_file() or path.suffix in BINARY_SUFFIXES:
@@ -233,11 +328,203 @@ def _scrub_paths(dest: Path) -> list[str]:
             text = path.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
             continue
-        new = re.sub(r"/home/[a-z0-9_-]+/", "/path/to/", text)
+        new = text
+        for pattern, replacement in subs:
+            new = re.sub(pattern, replacement, new)
         if new != text:
             path.write_text(new, encoding="utf-8")
             changed.append(f"{path.relative_to(dest)}: absolute path")
     return changed
+
+
+# Where a defect was found, without saying who found it.
+#
+# Eight comments recorded that a defect was caught by artifact evaluation. That
+# provenance is a real strength of this tree and it stays in the public
+# repository. In a review copy it reads as an Artifact Evaluation Committee
+# having seen this work before, which tells a double-blind reviewer they are
+# holding a resubmission. The defect and the fix survive here; only the
+# attribution goes.
+#
+# Written out one at a time rather than matched by pattern, because each sentence
+# joins differently and a clause cut by regex leaves prose worse than the
+# disclosure it removed. One case keeps its attribution in substance: the witness
+# values were confirmed by someone other than us, and "corroboration by a third
+# party" is the claim being made, so only the occasion is dropped.
+#
+# Applied before the package rename, so these read in the source repository's
+# spelling. Each must match exactly once: a comment reworded upstream fails the
+# export rather than quietly shipping with its attribution intact.
+PROVENANCE_SUBS = [
+    ("src/cupel/cli/main.py",
+     "release's rows. Artifact evaluation found exactly that: the README recipe",
+     "release's rows. That is what happened: the README recipe"),
+    ("src/cupel/cli/main.py",
+     "reproduce, which is the project's own rule broken at a gate. Found by\n"
+     "    artifact evaluation.",
+     "reproduce, which is the project's own rule broken at a gate."),
+    ("data/pins.toml",
+     "# instructions. Found by artifact evaluation.",
+     "# instructions."),
+    ("bin/selfcheck.py",
+     "file with one release's rows. Artifact evaluation found it by following the\n"
+     "    README recipe: `clauses disposition` truncated derivation_d3.jsonl,",
+     "file with one release's rows. The README recipe did exactly that:\n"
+     "    `clauses disposition` truncated derivation_d3.jsonl,"),
+    ("tests/unit/test_predicates.py",
+     "Artifact evaluation observed that the suite covered utilities and the vocabulary\n"
+     "firewall and nothing that produces a number in the paper.",
+     "The suite once covered utilities and tooling and nothing that produces a\n"
+     "number in the paper."),
+    ("README.md",
+     "Artifact evaluation found this undocumented: the order had to be reconstructed",
+     "This went undocumented: the order had to be reconstructed"),
+    ("witness/PROVENANCE.toml",
+     "# regenerates it from committed data. Artifact evaluation found that two of the",
+     "# regenerates it from committed data. Two of the"),
+    ("witness/PROVENANCE.toml",
+     "verifier rejecting and the mutant accepting, were independently confirmed during\n"
+     "artifact evaluation by decoding the committed signature and by linking a",
+     "verifier rejecting and the mutant accepting, were independently confirmed by\n"
+     "decoding the committed signature and by linking a"),
+]
+
+
+def _strip_provenance(dest: Path) -> list[str]:
+    """Remove the attribution from comments that record who caught a defect."""
+    changed = []
+    for rel, old, new in PROVENANCE_SUBS:
+        path = dest / rel
+        if not path.exists():
+            raise SystemExit(f"anonymize: {rel} is not in the export, so its "
+                             f"provenance rewrite cannot be applied")
+        text = path.read_text(encoding="utf-8")
+        n = text.count(old)
+        if n != 1:
+            raise SystemExit(
+                f"anonymize: expected exactly one match in {rel} for "
+                f"{old[:56]!r}, found {n}. The comment was reworded upstream; "
+                f"update the rewrite rather than dropping it, or the review copy "
+                f"ships the attribution.")
+        path.write_text(text.replace(old, new), encoding="utf-8")
+        changed.append(f"{rel}: attribution stripped from a provenance comment")
+    return changed
+
+
+def _rename_project(dest: Path, old: str, new: str) -> list[str]:
+    """Rename the package throughout the export, in contents and in path names.
+
+    Both halves are required and the second is the one that gets forgotten. A
+    rewrite of file contents alone leaves `src/<old>/` standing in the directory
+    listing, which is the first thing a reviewer sees and is enough on its own.
+
+    Case is preserved rather than flattened, because the name occurs as an
+    upper-case environment-variable prefix as well as in prose and in imports,
+    and a flattened rename would produce a tree that does not run.
+
+    Paths are renamed deepest first, so renaming a parent cannot invalidate a
+    child path that has not been visited yet.
+    """
+    def swap(text: str) -> str:
+        def repl(m: re.Match) -> str:
+            s = m.group(0)
+            if s.isupper():
+                return new.upper()
+            if s[0].isupper():
+                return new.capitalize()
+            return new
+        return re.sub(re.escape(old), repl, text, flags=re.IGNORECASE)
+
+    changed = []
+    for path in sorted(dest.rglob("*")):
+        if not path.is_file() or path.suffix in BINARY_SUFFIXES:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        renamed = swap(text)
+        if renamed != text:
+            path.write_text(renamed, encoding="utf-8")
+            changed.append(f"{path.relative_to(dest)}: project name in contents")
+
+    for path in sorted(dest.rglob("*"), key=lambda p: len(p.parts), reverse=True):
+        if old.lower() in path.name.lower():
+            target = path.with_name(swap(path.name))
+            path.rename(target)
+            changed.append(f"{path.relative_to(dest)}: renamed to {target.name}")
+    return changed
+
+
+def _normalise_metadata(dest: Path) -> list[str]:
+    """One timestamp and two modes for everything, so the tree carries no habits.
+
+    `shutil.copy2` preserved every mtime, which gave a working-hours profile over
+    the whole export. That is not an identity by itself, and beside a UTC offset
+    it becomes local wall-clock time for the person who made the commits.
+    """
+    n = 0
+    for path in sorted(dest.rglob("*"), key=lambda p: len(p.parts), reverse=True):
+        executable = path.is_dir() or (path.stat().st_mode & 0o111)
+        path.chmod(0o755 if executable else 0o644)
+        os.utime(path, (FIXED_MTIME, FIXED_MTIME))
+        n += 1
+    os.utime(dest, (FIXED_MTIME, FIXED_MTIME))
+    return [f"normalised mtime and mode on {n} path(s)"]
+
+
+# An upstream tracker number, excluding an HTML numeric entity: `&#8220;` is a
+# left quotation mark and matched this until the lookbehind was added.
+TRACKER_ID = re.compile(r"(?<!&)#(\d{2,5})\b")
+
+
+def declared_identifiers() -> set[str]:
+    """Tracker numbers `data/priorart.toml` accounts for, each with a reporter.
+
+    Every row there names who filed the thing it cites, and all of them are third
+    parties. A number in the tree that this does not cover is therefore either a
+    filing of ours or an undeclared citation, and both want a human to look.
+    """
+    path = REPO / "data" / "priorart.toml"
+    if not path.exists():
+        return set()
+    return set(TRACKER_ID.findall(path.read_text(encoding="utf-8")))
+
+
+def undeclared_identifiers(root: Path, files: list[Path]) -> list[tuple[str, str, str]]:
+    """Tracker numbers no declared input explains.
+
+    This closes a gap that a residue scan structurally cannot see. An issue
+    number is not identity: it is a public integer, and the project's own
+    reasoning is that citing someone else's costs nothing. Ours is different,
+    because the tracker prints the filing account in the issue header, and the
+    tree also ships the repository slug, so the two compose into a URL that ends
+    on an account and then on a name.
+
+    That is what happened. A comment in the prior-art generator used one of our
+    own filings as its worked example for escaping a LaTeX hash, and it was the
+    only occurrence in the export, unexplained by any data file. The manuscript
+    gate greps for exactly that number, and it was scoped to the rendered PDF, so
+    nothing looked at the artifact.
+
+    Allowlist rather than blocklist, deliberately. A blocklist would have to name
+    our filings in a file that ships, which is the leak again. This asks instead
+    which numbers a declared input accounts for, and reports the rest.
+    """
+    declared = declared_identifiers()
+    out = []
+    for path in files:
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        for m in TRACKER_ID.finditer(text):
+            if m.group(1) not in declared:
+                out.append((str(path.relative_to(root)),
+                            "an upstream tracker number data/priorart.toml does "
+                            "not declare, so nothing here says who filed it",
+                            m.group(0)))
+    return out
 
 
 def scan(root: Path) -> list[tuple[str, str, str]]:
@@ -257,13 +544,23 @@ def scan(root: Path) -> list[tuple[str, str, str]]:
     """
     root = root.resolve()
     patterns = residue_patterns()
-    hits = []
+    hits: list[tuple[str, str, str]] = []
+    scanned: list[Path] = []
     for path in sorted(root.rglob("*")):
         if not path.is_file():
             continue
         rel = path.relative_to(root)
         if any(part in SKIP_DIRS for part in rel.parts):
             continue
+
+        # The path is scanned as well as the contents. Nothing here ever looked
+        # at a name, so a package directory carrying the project name, or a file
+        # named after its author, was invisible to a scan that reported clean:
+        # the contents rewrite would pass and `src/<name>/` would ship anyway.
+        for pattern, why in patterns:
+            for m in re.finditer(pattern, str(rel), re.IGNORECASE):
+                hits.append((str(rel), why + ", in the path", m.group(0)))
+
         try:
             blob = path.read_bytes()
         except OSError:
@@ -302,7 +599,8 @@ def scan(root: Path) -> list[tuple[str, str, str]]:
                     if value:
                         hits.append((str(path.relative_to(root)),
                                      f"PDF {key.decode()} metadata", value[:120]))
-    return hits
+        scanned.append(path)
+    return hits + undeclared_identifiers(root, scanned)
 
 
 def audit() -> int:
@@ -366,26 +664,38 @@ def main() -> int:
     if not args.outdir:
         ap.error("give an OUTDIR, or --check DIR, or --audit")
     dest = Path(args.outdir).resolve()
+
+    # This guard runs BEFORE the delete, which is the only order that makes it a
+    # guard. It used to run after, so `anonymize.py <the repo> --force` deleted
+    # the repository and then printed its refusal to touch it.
+    if dest == REPO or REPO in dest.parents or dest in REPO.parents:
+        print("anonymize: refusing to write inside or above the repository "
+              "being anonymised", file=sys.stderr)
+        return 2
     if dest.exists():
         if not args.force:
-            print(f"cupel: {dest} exists; pass --force to overwrite", file=sys.stderr)
+            print(f"anonymize: {dest} exists; pass --force to overwrite",
+                  file=sys.stderr)
             return 2
         shutil.rmtree(dest)
-    if dest == REPO or REPO in dest.parents:
-        print("cupel: refusing to write inside the repository being anonymised",
-              file=sys.stderr)
-        return 2
     dest.mkdir(parents=True)
 
     n = _export(dest)
     print(f"exported {n} tracked file(s), without .git, vendor/ or caches")
-    changes = _rewrite_license(dest) + _rewrite_citation(dest) + _scrub_paths(dest)
-    for c in changes:
+    # Order matters. The rename runs after the two file rewrites, so the citation
+    # file it writes is renamed too, and before the metadata pass, so the files it
+    # touches still get one timestamp.
+    changes = (_rewrite_license(dest) + _rewrite_citation(dest) + _scrub_paths(dest)
+               + _strip_provenance(dest)
+               + _rename_project(dest, project_name(), ANON_PROJECT)
+               + _normalise_metadata(dest))
+    print(f"  {len(changes)} rewrite(s); showing the first 12")
+    for c in changes[:12]:
         print(f"  rewrote {c}")
 
     hits = scan(dest)
     if hits:
-        print(f"\ncupel: {len(hits)} residue hit(s); the copy is NOT anonymous",
+        print(f"\nanonymize: {len(hits)} residue hit(s); the copy is NOT anonymous",
               file=sys.stderr)
         for f, why, text in hits[:40]:
             print(f"  RESIDUE {f}: {why}: {text!r}", file=sys.stderr)
@@ -397,11 +707,25 @@ def main() -> int:
     print(f"\nresidue scan clean over {n} file(s) against "
           f"{len(residue_patterns())} pattern(s)")
     if args.tar:
-        tarball = dest.with_suffix(".tar.gz")
+        # Appending rather than replacing a suffix: `with_suffix` treats
+        # everything after the last dot as one, so an outdir named `mirror.v2`
+        # became `mirror.tar.gz` and silently overwrote a different archive.
+        tarball = dest.parent / (dest.name + ".tar.gz")
+
+        def _member(ti: tarfile.TarInfo) -> tarfile.TarInfo:
+            """Zero every per-member field that names this machine.
+
+            The archive used to carry `uname` and `gname` for the local account
+            on all 183 members, so the tarball named the user even though the
+            files inside it did not.
+            """
+            ti.uid = ti.gid = 0
+            ti.uname = ti.gname = ""
+            ti.mtime = FIXED_MTIME
+            return ti
+
         with tarfile.open(tarball, "w:gz") as tf:
-            tf.add(dest, arcname=dest.name)
-        # Scanning the archive as well, because the tar carries member names and
-        # a path that survived only in a filename would be invisible above.
+            tf.add(dest, arcname=ANON_PROJECT, filter=_member)
         print(f"wrote {tarball}")
     print("\nReminder, and this tool cannot check it: the paper, the artifact\n"
           "appendix and any submitted URL are outside this repository and carry\n"
