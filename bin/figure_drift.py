@@ -90,6 +90,21 @@ def build(cols: list[dict], tags: dict) -> str:
             if mark:
                 out.append(rf"  \node[font=\tiny, text=white] at "
                            rf"({xi + 0.5}, {yi + 0.5}) {{{mark}}};")
+    # PRES-4: an in-figure legend, so a reader does not hold four greys in
+    # working memory while crossing to the caption. ABSENT carries no letter, so
+    # without a swatch a pale cell is indistinguishable from an unfilled one.
+    y = -1.15
+    x = 0.0
+    for status in ("COVERED", "MASKED", "ABSENT", "NOT_PRESENT"):
+        style, mark = STYLE[status]
+        out.append(rf"  \draw[{style}, draw=black!25, line width=0.3pt] "
+                   rf"({x}, {y}) rectangle ({x + 1}, {y + 1});")
+        if mark:
+            out.append(rf"  \node[font=\tiny, text=white] at "
+                       rf"({x + 0.5}, {y + 0.5}) {{{mark}}};")
+        out.append(rf"  \node[anchor=west, font=\tiny] at "
+                   rf"({x + 1.15}, {y + 0.5}) {{\textsc{{{status.lower().replace('_', chr(92) + '_')}}}}};")
+        x += 4.0
     out.append(r"\end{tikzpicture}")
     return "\n".join(out) + "\n"
 
