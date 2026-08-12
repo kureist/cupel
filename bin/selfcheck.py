@@ -221,8 +221,20 @@ def _mut5():
     The rule: a sentinel may survive only where its release is marked void, and a
     void release is one whose verdicts are excluded from every coverage claim. A
     survivor at a release still counted is a failure.
+
+    That first rule alone is a tautology and review said so. The pipeline step
+    that observes a surviving sentinel is the step that writes `voided`, so
+    "every survivor sits at a voided release" holds by construction and this
+    control could not fail on the run it gates. The second half is what carries
+    it, and it is checked here rather than assumed: voiding is a property of a
+    (target, release) CELL, so every verdict in a voided cell must be voided and
+    no verdict outside one may be. A partially voided cell is the failure that
+    would actually hurt, because the live rows in it would feed coverage claims
+    built on a run whose harness we cannot show reached the corpus, and nothing
+    else in the instrument would notice.
     """
-    rows = [r for r in jsonl.read(RESULTS / "verdicts.jsonl") if r.get("is_sentinel")]
+    all_rows = list(jsonl.read(RESULTS / "verdicts.jsonl"))
+    rows = [r for r in all_rows if r.get("is_sentinel")]
     if not rows:
         return None, "no sentinel verdicts recorded"
     alive = [r for r in rows if r.get("exercised", {}).get("verdict") != "KILLED"]
@@ -231,12 +243,29 @@ def _mut5():
     def where(rs):
         return sorted({r.get("target", "?") + "@" + r.get("release", "?") for r in rs})
 
+    # The falsifiable half: voiding is per cell, so count how each cell voids.
+    cells: dict[tuple, list] = {}
+    for r in all_rows:
+        c = cells.setdefault((r.get("target"), r.get("release")), [0, 0])
+        c[0] += 1
+        if r.get("voided"):
+            c[1] += 1
+    split = sorted(f"{t}@{rel}" for (t, rel), (n, v) in cells.items() if 0 < v < n)
+    sentinel_cells = {(r.get("target"), r.get("release")) for r in alive}
+    stray = sorted(f"{t}@{rel}" for (t, rel), (n, v) in cells.items()
+                   if v == n and v and (t, rel) not in sentinel_cells)
+
     note = f"{len(alive)} of {len(rows)} sentinel runs survived"
     if alive and not unexplained:
         note += f", every one at a voided release: {where(alive)}"
     if unexplained:
         note += f"; {len(unexplained)} at releases NOT marked void: {where(unexplained)}"
-    return not unexplained, note
+    note += f"; {len(cells)} target-release cell(s), voiding all-or-nothing in each"
+    if split:
+        note += f"; PARTIALLY voided, live rows would feed coverage claims: {split}"
+    if stray:
+        note += f"; voided with no surviving sentinel to justify it: {stray}"
+    return not (unexplained or split or stray), note
 
 
 @control("WIT-1", "every witness violates exactly the clause it claims")
