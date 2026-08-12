@@ -866,22 +866,50 @@ def _ser2():
     # evaluation truncated boundary_margins.jsonl from 255 rows to 33 and this
     # control stayed green, which is the failure it exists to prevent. An
     # exemption now has to be earned by a file that has never covered the series.
+    # Per-file exemptions, each with the reason and the evidence. This list grew
+    # when the blanket lock-derived exemption below was scoped correctly: what
+    # had been excused silently for every file is now stated per file, which is
+    # the difference between a control that passes and a control that explains.
     EXEMPT = {
         "percase.jsonl": "per-case records exist only where a harness reports "
                          "them, which is three releases on one substrate",
+        "divergence.jsonl":
+            "built from the MLKEM manipulator sources, which data/vectors/"
+            "lock.toml records absent upstream at the four oldest pins",
+        "divergence_keys.jsonl":
+            "same inputs as divergence.jsonl, absent at the same four pins",
+        "z_margins.jsonl":
+            "selects cases labelled `modified signature - z`, a label the "
+            "corpus does not carry at the two oldest pins; the label "
+            "vocabulary there is the one §2 describes",
     }
-    # A release whose input the lock records as absent upstream cannot produce a
-    # row, and demanding one would be the SER-1 error in the other direction:
-    # inventing a measurement where there was nothing to measure. The exemption
-    # is derived from the lock rather than asserted here, so it holds only while
-    # the evidence does. This control's job is the releases that ARE fetchable
-    # and got dropped anyway.
+    # A release that fetched NOTHING cannot produce a row anywhere, and demanding
+    # one would be the SER-1 error in the other direction: inventing a
+    # measurement where there was nothing to measure.
+    #
+    # This used to read `if paths`, excusing a release for EVERY file as soon as
+    # any single input was absent there. Because the two `-tr1` directories do
+    # not exist upstream before v1.1.0.43, that excused seven of the eleven pins
+    # for every file in the repository. Artifact review demonstrated it three
+    # ways, the worst being 3372 of 5916 rows deleted from misattribution.jsonl
+    # with every control still green, after which regen printed four releases
+    # instead of eleven and said nothing. A control that green-lights that is
+    # worse than no control, because Appendix J tells a reader it is the part
+    # that survives someone reintroducing the truncating default.
+    #
+    # In practice every pinned release fetches something, so this set is empty
+    # and the exemption is inert. It stays because a future release that fetches
+    # nothing is a real possibility and the reasoning should be visible when it
+    # happens. Per-file shortfalls belong in EXEMPT above, with a written reason.
     lock_path = REPO / "data" / "vectors" / "lock.toml"
-    absent_at = {}
+    absent_at, fetched_at = {}, {}
     if lock_path.exists():
-        for row in tomllib.loads(lock_path.read_text(encoding="utf-8")).get("absent", []):
+        lock_doc = tomllib.loads(lock_path.read_text(encoding="utf-8"))
+        for row in lock_doc.get("absent", []):
             absent_at.setdefault(row["release"], set()).add(row["path"])
-    fully_absent = {rel for rel, paths in absent_at.items() if paths}
+        for row in lock_doc.get("entry", []):
+            fetched_at.setdefault(row["release"], set()).add(row["path"])
+    fully_absent = {rel for rel in absent_at if not fetched_at.get(rel)}
 
     checked, short = 0, []
     for path in sorted(RESULTS.glob("*.jsonl")) + sorted(
