@@ -727,6 +727,14 @@ def main() -> int:
         with tarfile.open(tarball, "w:gz") as tf:
             tf.add(dest, arcname=ANON_PROJECT, filter=_member)
         print(f"wrote {tarball}")
+    # The Open Science appendix states the review copy's size and file count, and
+    # a reviewer checks them against what they received. Those two numbers moved
+    # the moment this file's skip list grew, and the paper said 148 files and
+    # 20 MB against an export of 145 and 18. Printed here so the drift is visible
+    # at the moment it is caused.
+    total = sum(p.stat().st_size for p in dest.rglob("*") if p.is_file())
+    print(f"\nOpen Science appendix must say: {n} files, about "
+          f"{total / 1_000_000:.0f} MB. Check it against the manuscript.")
     print("\nReminder, and this tool cannot check it: the paper, the artifact\n"
           "appendix and any submitted URL are outside this repository and carry\n"
           "their own identity.")
