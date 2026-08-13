@@ -50,6 +50,8 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import time
+import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -637,6 +639,8 @@ def main() -> int:
                     help="check the residue patterns against this repository")
     ap.add_argument("--force", action="store_true", help="overwrite outdir")
     ap.add_argument("--tar", action="store_true", help="also write OUTDIR.tar.gz")
+    ap.add_argument("--zip", action="store_true",
+                    help="also write OUTDIR.zip, which is what the archival hosts take")
     args = ap.parse_args()
 
     if args.audit:
@@ -727,6 +731,33 @@ def main() -> int:
         with tarfile.open(tarball, "w:gz") as tf:
             tf.add(dest, arcname=ANON_PROJECT, filter=_member)
         print(f"wrote {tarball}")
+
+    if args.zip:
+        # Figshare and the other permanent hosts take a zip, so the archive that
+        # carries the second review URL is built here rather than by hand beside
+        # this tool. Hand-building it would put the one artefact a reviewer
+        # downloads outside the residue gate, which is the failure this file
+        # exists to prevent.
+        #
+        # ZipInfo does not carry a user name the way tar does, and it defaults to
+        # the file mtime, so every member is stamped with the same fixed time as
+        # the tree. `date_time` has no timezone field, which is why the timezone
+        # cannot leak here even though it could through the tarball.
+        zipname = dest.parent / (dest.name + ".zip")
+        stamp = time.gmtime(FIXED_MTIME)[:6]
+        n_members = 0
+        with zipfile.ZipFile(zipname, "w", zipfile.ZIP_DEFLATED) as zf:
+            for path in sorted(dest.rglob("*")):
+                if not path.is_file():
+                    continue
+                arc = Path(ANON_PROJECT) / path.relative_to(dest)
+                info = zipfile.ZipInfo(str(arc), date_time=stamp)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o644 << 16
+                zf.writestr(info, path.read_bytes())
+                n_members += 1
+        size = zipname.stat().st_size
+        print(f"wrote {zipname} ({n_members} members, {size / 1_000_000:.1f} MB)")
     # The Open Science appendix states the review copy's size and file count, and
     # a reviewer checks them against what they received. Those two numbers moved
     # the moment this file's skip list grew, and the paper said 148 files and
