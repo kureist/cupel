@@ -148,6 +148,7 @@ def numbers_tex(rows: list[dict], cols: list[dict], diff: list[dict]) -> str:
     for where a table came from should find every generated artifact in one
     place. The values come from the same result files regen reads.
     """
+    import json
     import re as _re
     import tomllib
     live = [r for r in rows if not r.get("voided")]
@@ -158,9 +159,13 @@ def numbers_tex(rows: list[dict], cols: list[dict], diff: list[dict]) -> str:
     pred = next((c for c in controls if c.get("control_id") == "PRED-1"), {})
     note = pred.get("note", "")
 
-    def grab(pattern: str, default: str = "0") -> str:
+    def grab(pattern: str, default: int = 0) -> int:
+        # An int and not the matched string: the word-form emission below
+        # keys on isinstance(int), and the PRED-1 counts arrived as strings,
+        # so \wPredContradicted was silently never emitted and the first
+        # build against it failed on an undefined control sequence.
         m = _re.search(pattern, note)
-        return m.group(1) if m else default
+        return int(m.group(1)) if m else default
 
     acvp: dict[str, list] = {}
     for r in live:
@@ -209,6 +214,57 @@ def numbers_tex(rows: list[dict], cols: list[dict], diff: list[dict]) -> str:
                 (REPO / "data" / "priorart.toml").read_text(encoding="utf-8")
             ).get("item", []) if not i.get("ours", "").strip()),
     }
+
+    # The 2026-08-21 sweep found eight wrong counts, and six of the eight were
+    # quantities no macro generated: the prose had nowhere to reach except its
+    # author's memory. Each of those quantities is generated below, from the
+    # same file the sweep verified it against.
+    newest = max(r["release"] for r in rows)
+    surv_newest = {r["mutation_id"] for r in live
+                   if r["release"] == newest and not r.get("is_sentinel")
+                   and r.get("exercised", {}).get("verdict") == "SURVIVED"}
+    mldsa_diff = {r["mutation_id"] for r in diff
+                  if r["mutation_id"].startswith("py-acvp-pqc:")}
+    hist = [r for r in jsonl.read(RESULTS / "reason_histogram.jsonl")
+            if r["release"] == max(x["release"] for x in
+                                   jsonl.read(RESULTS / "reason_histogram.jsonl"))]
+    wp_kem = json.loads(
+        (REPO / "data" / "corpora" / "wp_mlkem_768.json").read_text(encoding="utf-8"))
+    wp_kem_tests = [t for g in wp_kem["testGroups"] for t in g["tests"]]
+    vals.update({
+        # One anchor per mutation record, so the same rglob. Its own name
+        # because MUT-1's sentence says "anchors" and the record cue below
+        # missed it by that one word: the prose said 18 where the control
+        # reports 19.
+        "nMutationAnchors": vals["nMutationRecords"],
+        "nSubstrates": len(tomllib.loads(
+            (REPO / "data" / "pins.toml").read_text(encoding="utf-8")
+        ).get("targets", {})),
+        # Distinct non-sentinel records surviving at the newest pin, both
+        # directions. The prose said eleven; regen prints twelve by name.
+        "nSurvivingRecordsNewest": len(surv_newest),
+        # The differential's ML-DSA arm. Eight mutants, seven of them
+        # non-sentinel, which is the seven that was written unscoped at four
+        # sites while the table beside one of them printed nine.
+        "nDiffMldsaMutants": len(mldsa_diff),
+        "nDiffMldsaNonSentinel": len(mldsa_diff - sentinels),
+        # The community corpora, counted from the pinned files themselves.
+        # Each parameter set's case count repeats once per mutant, so key by
+        # parameter set before summing: 180 + 210 + 241.
+        "nWpMldsaCases": sum(
+            dict((r["param_set"], r["n_cases"]) for r in diff
+                 if r["mutation_id"].startswith("py-acvp-pqc:")).values()),
+        "nWpKemCases": len(wp_kem_tests),
+        "nWpKemLengthCases": sum(
+            1 for t in wp_kem_tests
+            if any("Length" in f for f in t.get("flags", []))),
+        # SLH-DSA's negative reason labels at the newest pin. The prose said
+        # seven, which is the histogram's full label count; the seventh label
+        # is the valid one.
+        "nSlhNegLabels": len({r["reason"] for r in hist
+                              if r["algorithm"] == "SLH-DSA"
+                              and not r["is_valid_label"]}),
+    })
     for t, rels in sorted(by_target.items()):
         key = "nWindow" + "".join(p.capitalize() for p in t.replace("-", " ").split())
         vals[key] = len(rels)
@@ -230,7 +286,7 @@ def numbers_tex(rows: list[dict], cols: list[dict], diff: list[dict]) -> str:
     # measured series, so they carry a stronger gate than this one. It checks that
     # the number is TRUE and not merely that a macro was used.
     cues = {
-        "nPins": r"pinned state|pinned release|pin(?:s|ned)\b",
+        "nPins": r"pin|state|release",
         # Deliberately "battery" and not "clause". Appendix N's mapped-clause
         # count is a different population that also happens to be 14, and the
         # body says so in as many words ("a different set from the 14 mapped
@@ -250,13 +306,27 @@ def numbers_tex(rows: list[dict], cols: list[dict], diff: list[dict]) -> str:
         "nPredUnscored": r"registered prediction|never predicted|unscored",
         "nControls": r"control",
         "nControlsPass": r"control",
-        "nControlsSkip": r"control|skip",
+        "nControlsSkip": r"skip|decline",
         "nDiffSurvivors": r"surviv",
         "nDiffNonSentinel": r"sentinel",
         "nMutationRecords": r"mutation record",
         "nVerdictCellsLive": r"verdict cell|live cell",
         "nPriorArtNoClaim": r"claim none|add nothing",
         "nClosestNormMargin": r"comes closer than|units to the norm",
+        "nMutationAnchors": r"anchor",
+        "nSubstrates": r"substrate",
+        "nSurvivingRecordsNewest": r"mutation record",
+        "nDiffMldsaMutants": r"ML-DSA mutant",
+        "nDiffMldsaNonSentinel": r"non-sentinel",
+        "nWpMldsaCases": r"ML-DSA cases|cases across the three",
+        "nWpKemCases": r"decapsulation cases",
+        "nWpKemLengthCases": r"community cases aimed|length-flagged",
+        "nSlhNegLabels": r"reason label",
+        # "claus" alone fired on four other value-3 populations, one of which
+        # (the clauses surviving at the newest pin) would have taken the wrong
+        # macro. The differential-span sentences all read "span three clauses"
+        # or "across three clauses", so the cue binds that shape.
+        "nDiffClauses": r"(?:across|span|spanning)\s+\w+\s+clauses",
     }
     out = [
         "% Generated by bin/table_appendix.py. Do not edit: regenerate.",
@@ -266,6 +336,22 @@ def numbers_tex(rows: list[dict], cols: list[dict], diff: list[dict]) -> str:
     ]
     for k, v in vals.items():
         out.append(rf"\newcommand{{\{k}}}{{{v}}}")
+    # Word forms, for the counts the prose spells out. The 2026-08-21 sweep
+    # found its errors in spelled numbers, which the digit macros cannot carry
+    # because the house style writes small counts as words. \wPins renders
+    # "eleven" and \WPins renders "Eleven" for a sentence start; both move
+    # with the digit form, and check_numbers.py refuses the bare word on a
+    # cued line the same way it refuses the bare numeral. Digit forms stay the
+    # ones \numexpr arithmetic uses.
+    words = ["zero", "one", "two", "three", "four", "five", "six", "seven",
+             "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+             "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
+             "nineteen", "twenty"]
+    for k, v in vals.items():
+        if isinstance(v, int) and 0 <= v <= 20:
+            w = words[v]
+            out.append(rf"\newcommand{{\w{k[1:]}}}{{{w}}}")
+            out.append(rf"\newcommand{{\W{k[1:]}}}{{{w.capitalize()}}}")
     out.append("%")
     for k, c in sorted(cues.items()):
         if k in vals:
