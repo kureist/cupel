@@ -199,21 +199,46 @@ def numbers_tex(rows: list[dict], cols: list[dict], diff: list[dict]) -> str:
         # while the table printed three, on page 2, directly above the table that
         # contradicted it. check_numbers.py could not see it because the caption
         # spelled the number out, and that gate only refuses numerals.
-        # The closest any valid ML-DSA verification case sits to the norm
-        # bound at the newest pin. The paper said 19 and the measurement is 14;
-        # check_numbers.py passed it because 19 occurs elsewhere in the corpus
-        # as the count of unmapped definitions, which is the documented
-        # weakness of matching short numerals against a large artifact.
-        "nClosestNormMargin": min(
+        # Two margins to the norm bound, from two populations, and they were
+        # once one macro. z_margins.jsonl measures the regenerated "modified
+        # signature - z" negatives (14 at ML-DSA-44 at the newest pin);
+        # boundary_margins.jsonl measures the valid cases the corpus puts to a
+        # verifier (22, 57 and 19). The 2026-08-21 sweep bound the sentence about
+        # valid verifier cases to the first population and replaced a correct 19
+        # with 14; the sentence stayed true and cited the wrong file. One macro
+        # per population, each with a cue that names its population, so the
+        # binding cannot be swapped again without the gate noticing.
+        "nClosestModZMargin": min(
             (r["closest_margin"] for r in jsonl.read(RESULTS / "z_margins.jsonl")
              if r["release"] == max(x["release"] for x in
                                     jsonl.read(RESULTS / "z_margins.jsonl"))),
+            default=0),
+        "nClosestValidMargin": min(
+            (r["closest_distance"] for r in jsonl.read(RESULTS / "boundary_margins.jsonl")
+             if r["clause_id"] == "fips204.alg08.z-inf-norm" and r.get("tests_a_verifier")
+             and r["release"] == max(x["release"] for x in
+                                     jsonl.read(RESULTS / "boundary_margins.jsonl"))),
             default=0),
         "nPriorArtNoClaim": sum(
             1 for i in tomllib.loads(
                 (REPO / "data" / "priorart.toml").read_text(encoding="utf-8")
             ).get("item", []) if not i.get("ours", "").strip()),
     }
+    # The mandate against the battery, as counts. mandated_checks.toml declares
+    # what the standards require of a validated function; the battery models a
+    # different set, larger in one direction (the three Algorithm 21 hint
+    # conditions, the FIPS 205 checks) and smaller in the other (the two
+    # umbrella checks every malformation reaches). The prose used to carry the
+    # two totals as literals and the reader had to subtract.
+    mandated = {c for fn in tomllib.loads(
+        (REPO / "data" / "clauses" / "mandated_checks.toml").read_text(encoding="utf-8")
+    ).get("function", []) for c in fn["clauses"]}
+    newest_cols = {c["clause_id"] for c in cols
+                   if c["release"] == max(x["release"] for x in cols)}
+    vals["nMandatedChecks"] = len(mandated)
+    vals["nMandatedModelled"] = len(mandated & newest_cols)
+    vals["nMandatedUnmodelled"] = len(mandated - newest_cols)
+    vals["nModelledBeyondMandate"] = vals["nModelledClauses"] - vals["nMandatedModelled"]
 
     # The 2026-08-21 sweep found eight wrong counts, and six of the eight were
     # quantities no macro generated: the prose had nowhere to reach except its
@@ -322,7 +347,10 @@ def numbers_tex(rows: list[dict], cols: list[dict], diff: list[dict]) -> str:
         "nMutationRecords": r"mutation record",
         "nVerdictCellsLive": r"verdict cell|live cell",
         "nPriorArtNoClaim": r"claim none|add nothing",
-        "nClosestNormMargin": r"comes closer than|units to the norm",
+        # One cue per population: the valid-verifier sentence says "verification
+        # case", the modified-z sentence says "regenerated cases".
+        "nClosestValidMargin": r"verification case|comes closer than|units to the norm",
+        "nClosestModZMargin": r"no closer to the bound than|regenerated cases",
         "nMutationAnchors": r"anchor",
         "nSubstrates": r"substrate",
         "nSurvivingRecordsNewest": r"mutation record",
@@ -708,6 +736,40 @@ def mandate_table(cols: list[dict], recon: list[dict], tags: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+def margins_valid_table() -> str:
+    """How far the valid ML-DSA verification cases sit from each clause boundary.
+
+    The "Where to spend a mutation" paragraph quotes the closest norm margin and
+    the fewest hints; this prints the whole population those two numbers come
+    from, per parameter set at the newest pin, so both are checkable from the
+    text and cannot be bound to the modified-z population again.
+    """
+    rows = list(jsonl.read(RESULTS / "boundary_margins.jsonl"))
+    newest = max(r["release"] for r in rows)
+    want = {"fips204.alg08.z-inf-norm": "distance of max$|z|$ to $\\gamma_1-\\beta$",
+            "fips204.alg21.hint-weight": "spare hints under $\\omega$",
+            "fips204.alg21.hint-decode": "fewest hints in a polynomial"}
+    sets = sorted({r["param_set"] for r in rows if r["release"] == newest
+                   and r["clause_id"] in want and r.get("tests_a_verifier")})
+    at = {(r["clause_id"], r["param_set"]): r for r in rows
+          if r["release"] == newest and r.get("tests_a_verifier")}
+    n = {at[k]["n_valid_cases"] for k in at if k[0] in want}
+    out = [
+        "% Generated by bin/table_appendix.py from results/boundary_margins.jsonl,",
+        f"% valid verifier cases (tests_a_verifier) at {newest}. Do not edit: regenerate.",
+        r"\begin{tabular}{@{}l" + "r" * len(sets) + "@{}}",
+        r"\toprule",
+        r"\tiny quantity & " + " & ".join(rf"\tiny {s}" for s in sets) + r" \\",
+        r"\midrule",
+    ]
+    for cid, label in want.items():
+        cells = [str(at[(cid, s)]["closest_distance"]) if (cid, s) in at else "n/a" for s in sets]
+        out.append(rf"\tiny {label} & " + " & ".join(rf"\tiny {c}" for c in cells) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}",
+            f"% {sorted(n)} valid verification cases per set"]
+    return "\n".join(out) + "\n"
+
+
 def predictions() -> dict[tuple[str, str], str]:
     """The registered per-release expectation from each mutation record.
 
@@ -848,7 +910,8 @@ def main() -> int:
               ("lexicon", lexicon_table()),
               ("counts", counts_table(rows, cols)),
               ("verdicts", verdict_table(rows, tags)),
-              ("isolated", isolated_table(cols, tags))]
+              ("isolated", isolated_table(cols, tags)),
+              ("margins_valid", margins_valid_table())]
     # The two body tables need files the appendix ones do not, and a missing one
     # should skip its table rather than take the whole run down: the appendix
     # tables are still correct and still wanted.
