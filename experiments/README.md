@@ -1,0 +1,37 @@
+# experiments/
+
+Evidence gathered after the USENIX Security '27 Cycle 1 submission (final PDF
+2026-08-22, artifact frozen 2026-08-28) and before the decision on 2026-12-03.
+
+## Rules
+
+1. Nothing under this directory is read by `bin/regen.py`, `bin/selfcheck.py`,
+   `bin/table_appendix.py` or the paper build. The canonical `results/`,
+   `witness/` and `data/` stay byte-identical to the submission (tag
+   `sec27-c1-submitted`) until a deliberate promotion.
+2. Each fill commits its `PREDICTIONS.md` before its `out/` directory exists.
+   A prediction written after the run is a description, not a prediction.
+3. Each fill ends with `python experiments/check_isolation.py`, then
+   `python bin/selfcheck.py` and `python bin/regen.py --headline`, and a clean
+   `git status` under the canonical directories.
+4. Every script that applies a mutation restores it in a `finally` and
+   rebuilds, and takes the same lock `cupel measure` takes.
+5. No em-dashes anywhere here; `check_isolation.py` refuses one.
+
+## Index
+
+| fill | question | status | outputs |
+|---|---|---|---|
+| F10 | were predictions registered before verdicts, within and across lineages? | planned | `F10-registration-order/out/` |
+| F1 | does the community corpus kill the mldsa-native mutants as it kills the Python ones? | planned | `F1-differential-mldsa-native/out/` |
+| F7 | why does the Python sentinel survive at the two oldest pins? | planned | `F7-voided-sentinels/out/` |
+| F2 | do the nine rejected hint-weight candidates separate the native mutant, and what witness exists? | planned | `F2-hint-weight-witness/out/` |
+| F3 | what does the matrix look like with the commitment hash as a column? | planned | `F3-commitment-hash-view/out/` |
+
+## Promotion
+
+Promotion moves an experiment's outputs into the canonical files through the
+regular commands (`cupel differential` without `--out`, `cupel matrix`, the
+witness constructor in `src/cupel/analysis/witness.py`) and regenerates every
+dependent surface. It is a reject-path or extension action; shepherding admits
+text changes only. The per-fill NOTE.md records what promotion would move.

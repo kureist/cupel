@@ -825,7 +825,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stdout", action="store_true")
+    ap.add_argument("--out", metavar="DIR",
+                    help="write the .tex files here instead of paper/usenix/figures")
     args = ap.parse_args()
+    global OUT
+    if args.out:
+        OUT = Path(args.out)
 
     rows = list(jsonl.read(RESULTS / "verdicts.jsonl"))
     cols = list(jsonl.read(RESULTS / "columns.jsonl"))
@@ -865,7 +870,7 @@ def main() -> int:
         else:
             OUT.mkdir(parents=True, exist_ok=True)
             (OUT / f"{name}.tex").write_text(tex, encoding="utf-8")
-            print(f"wrote paper/usenix/figures/{name}.tex")
+            print(f"wrote {(OUT / f'{name}.tex').relative_to(REPO) if OUT.is_relative_to(REPO) else OUT / f'{name}.tex'}")
 
     measured = {(r["mutation_id"], r["release"]) for r in rows}
     n_rel = len({r.id for r in pinsmod.releases()})

@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import os
 import tomllib
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
+# CUPEL_REPO points every reader at a copy of the tree, which is how a test can
+# perturb results/ or data/ without touching the canonical files.
+REPO = Path(os.environ.get("CUPEL_REPO") or Path(__file__).resolve().parents[3])
 PINS = REPO / "data" / "pins.toml"
 
 # The only vector file that carries the `reason` label naming what a negative

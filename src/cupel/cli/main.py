@@ -1325,6 +1325,18 @@ def cmd_differential(args) -> int:
 
     lockfile.close()
 
+    # An experiment writes beside the canonical file, never into it. The merge
+    # below is the one path that rewrites results/differential.jsonl, so --out
+    # returns before reaching it.
+    if getattr(args, "out", None):
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        ordered = sorted(rows, key=lambda r: (r.get("mutation_id", ""), r.get("param_set", "")))
+        jsonl.write(out, ordered)
+        print(f"\nwrote {out} ({len(ordered)} rows from {target}; "
+              f"results/differential.jsonl untouched)")
+        return 0
+
     # Merge, do not replace. This file now carries two arms and a run measures
     # one of them, so writing `rows` alone deleted the other arm's 24 records
     # the first time this was tried. Rows for the target being measured are
@@ -1732,6 +1744,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("differential",
                        help="replay each mutant against a pinned community corpus")
     p.add_argument("--target", default="py-acvp-pqc", help="a python-kind target name")
+    p.add_argument("--out", help="write this target's rows to PATH and leave "
+                                 "results/differential.jsonl untouched")
     p.set_defaults(func=cmd_differential)
 
     p = sub.add_parser("divergence",

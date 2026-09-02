@@ -17,12 +17,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(REPO / "src"))
+# The source tree is always this checkout; the data the controls read follows
+# CUPEL_REPO when set, so a test can run a control over a perturbed copy.
+HERE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(HERE / "src"))
+REPO = Path(os.environ.get("CUPEL_REPO") or HERE)
 
 from cupel.analysis import violation_matrix as vm  # noqa: E402
 from cupel.mutate import anchor as anchormod  # noqa: E402
@@ -1064,10 +1068,15 @@ def _bat1():
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--only", metavar="CID", help="run one control and write nothing")
     args = ap.parse_args()
 
     records, failed, skipped = [], 0, 0
-    for cid, title, fn in CONTROLS:
+    selected = [c for c in CONTROLS if not args.only or c[0] == args.only]
+    if args.only and not selected:
+        print(f"selfcheck: no control {args.only!r}", file=sys.stderr)
+        return 2
+    for cid, title, fn in selected:
         try:
             passed, note = fn()
         except Exception as exc:                     # a control that crashes is a failure
@@ -1086,6 +1095,11 @@ def main() -> int:
             print(f"  {cid:8s} {status:5s} {title}")
             print(f"           {note}")
 
+    if args.only:
+        # One control, for a test or a quick look; the committed file records
+        # the whole set and only a full run may rewrite it.
+        print(json.dumps(records, indent=2))
+        return 4 if failed else 0
     RESULTS.mkdir(parents=True, exist_ok=True)
     jsonl.write(RESULTS / "controls.jsonl", records)
     if args.json:
