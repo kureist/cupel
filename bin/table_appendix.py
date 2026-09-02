@@ -42,6 +42,7 @@ Exit codes: 0 ok, 3 nothing to draw.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -614,15 +615,40 @@ def counts_table(rows: list[dict], cols: list[dict]) -> str:
         if len(parts) >= 2:
             mutated_clauses.add(parts[1])
     controls = list(jsonl.read(RESULTS / "controls.jsonl"))
+    # Three denominators the body divides by that the first version of this
+    # table did not carry: the scored negative population behind every
+    # misattribution rate, the community cases behind the 127-of-166 sentence,
+    # and the witness candidates behind Appendix K.5's counts.
+    newest = max(c["release"] for c in cols)
+    scored: dict[str, int] = {}
+    for f in jsonl.read(RESULTS / "misattribution.jsonl"):
+        if f["release"] == newest and f["status"] in ("attributed", "misattributed"):
+            scored[f["algorithm"]] = scored.get(f["algorithm"], 0) + 1
+    flagged = 0
+    for path in sorted((REPO / "data" / "corpora").glob("wp_mldsa_*.json")):
+        for g in json.loads(path.read_text(encoding="utf-8")).get("testGroups", []):
+            flagged += sum(1 for t in g.get("tests", [])
+                           if "InfinityNormViolation" in t.get("flags", []))
+    norm_killing = sum(r["n_killing"] for r in jsonl.read(RESULTS / "differential.jsonl")
+                       if r["mutation_id"] == "py-acvp-pqc:fips204.alg08.z-inf-norm:neutralize")
+    direct = list(jsonl.read(REPO / "witness" / "direct.jsonl"))
+    validated = list(jsonl.read(REPO / "witness" / "validated.jsonl"))
 
     body = [
         ("pinned states of ACVP-Server", len({r.id for r in pinsmod.releases()}),
          "data/pins.toml"),
-        (f"of those, states with a usable verdict ({names})", windows,
+        (f"of those, with a usable verdict ({names})", windows,
          "verdicts.jsonl"),
         ("clauses the predicate battery models", len({c["clause_id"] for c in cols}),
          "columns.jsonl"),
         ("clause-release cells in the matrix", len(cols), "columns.jsonl"),
+        (f"scored negative cases, newest pin ({', '.join(sorted(scored))})",
+         ", ".join(str(scored[a]) for a in sorted(scored)), "misattribution.jsonl"),
+        ("community norm-bound cases, of which killing",
+         f"{flagged}, {norm_killing}", "differential.jsonl"),
+        ("witness candidates: built, isolating, run",
+         f"{len(direct)}, {sum(1 for w in direct if w.get('isolates_clause'))}, {len(validated)}",
+         "witness/"),
         ("clauses FIPS 203 and FIPS 204 mandate", len(mandated),
          "mandated\\_checks.toml"),
         ("of those, clauses carrying a mutation record",
