@@ -1,0 +1,540 @@
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 1, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 2, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 3, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 4, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 5, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 6, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 7, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 8, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 9, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 10, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 11, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 12, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 13, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 14, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 15, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 16, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 17, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 18, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 19, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 20, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 21, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 22, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 23, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 24, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 25, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 26, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 27, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 28, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 29, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 30, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 31, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 32, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 33, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 34, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 35, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 36, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 37, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 38, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 39, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 40, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 41, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 42, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 43, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 44, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 45, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 46, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 47, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 48, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 49, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 50, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 51, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 52, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 53, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 54, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 55, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 56, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 57, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 58, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 59, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 60, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 61, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 62, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 63, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 64, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 65, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 66, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 67, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 68, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 69, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 70, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 71, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 72, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 73, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 74, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 75, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 76, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 77, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 78, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 79, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 80, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 81, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 82, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 83, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 84, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 85, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 86, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 87, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 88, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 89, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 90, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 91, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 92, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 93, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 94, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 95, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 96, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 97, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 98, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 99, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 100, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 101, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 102, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 103, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 104, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 105, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 106, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 107, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 108, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 109, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 110, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 111, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 112, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 113, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 114, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 115, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 116, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 117, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 118, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 119, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 120, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 121, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 122, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 123, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 124, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 125, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 126, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 127, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 128, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 129, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 130, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 131, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 132, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 133, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 134, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 135, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 136, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 137, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 138, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 139, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 140, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 141, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 142, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 143, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 144, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 145, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 146, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 147, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 148, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 149, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 150, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 151, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 152, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 153, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 154, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 155, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 156, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 157, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 158, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 159, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 160, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 161, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 162, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 163, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 164, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 165, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 166, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 167, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 168, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 169, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 170, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 171, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 172, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 173, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 174, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 175, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 176, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 177, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 178, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 179, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 180, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 181, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 182, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 183, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 184, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 185, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 186, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 187, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 188, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 189, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 190, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 191, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 192, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 193, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 194, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 195, "tgId": 13}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 196, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 197, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 198, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 199, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 200, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 201, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 202, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 203, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 204, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 205, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 206, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 207, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 208, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 209, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 210, "tgId": 14}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 211, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 212, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 213, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 214, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 215, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 216, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 217, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 218, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 219, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 220, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 221, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 222, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 223, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 224, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 225, "tgId": 15}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 226, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 227, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 228, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 229, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 230, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 231, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 232, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 233, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 234, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 235, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 236, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 237, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 238, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 239, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 240, "tgId": 16}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 241, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 242, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 243, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 244, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 245, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 246, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 247, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 248, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 249, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 250, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 251, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 252, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 253, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 254, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 255, "tgId": 17}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 256, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 257, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 258, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 259, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 260, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 261, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 262, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 263, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 264, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 265, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 266, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 267, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 268, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 269, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 270, "tgId": 18}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 271, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 272, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 273, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 274, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 275, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 276, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 277, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 278, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 279, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 280, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 281, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 282, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 283, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 284, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 285, "tgId": 19}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 286, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 287, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 288, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 289, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 290, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 291, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 292, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 293, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 294, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 295, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 296, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 297, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 298, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 299, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": null, "tcId": 300, "tgId": 20}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 301, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 302, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 303, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 304, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 305, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 306, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 307, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 308, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 309, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 310, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 311, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 312, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 313, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 314, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 315, "tgId": 21}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 316, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 317, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 318, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 319, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 320, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 321, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 322, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 323, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 324, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 325, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 326, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 327, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 328, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 329, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": null, "tcId": 330, "tgId": 22}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 331, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 332, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 333, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 334, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 335, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 336, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 337, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 338, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 339, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 340, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 341, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 342, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 343, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 344, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 345, "tgId": 23}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 346, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 347, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 348, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 349, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 350, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 351, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 352, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 353, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 354, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 355, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 356, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 357, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 358, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 359, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigGen-FIPS204", "expected_pass": null, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": null, "tcId": 360, "tgId": 24}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "modified signature - z", "tcId": 1, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "modified message", "tcId": 2, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "modified message", "tcId": 3, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "modified signature - commitment", "tcId": 4, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "modified signature - z", "tcId": 5, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "valid signature and message - signature should verify successfully", "tcId": 6, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "valid signature and message - signature should verify successfully", "tcId": 7, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "modified signature - hint", "tcId": 8, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "modified signature - commitment", "tcId": 9, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "modified signature - commitment", "tcId": 10, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "valid signature and message - signature should verify successfully", "tcId": 11, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "modified signature - hint", "tcId": 12, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "modified signature - hint", "tcId": 13, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "modified signature - z", "tcId": 14, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-44", "reason": "modified message", "tcId": 15, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "valid signature and message - signature should verify successfully", "tcId": 16, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "modified signature - hint", "tcId": 17, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "valid signature and message - signature should verify successfully", "tcId": 18, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "modified signature - z", "tcId": 19, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "modified signature - hint", "tcId": 20, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "modified message", "tcId": 21, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "modified signature - commitment", "tcId": 22, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "modified message", "tcId": 23, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "modified signature - commitment", "tcId": 24, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "modified signature - z", "tcId": 25, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "modified signature - z", "tcId": 26, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "modified message", "tcId": 27, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "modified signature - commitment", "tcId": 28, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "modified signature - hint", "tcId": 29, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "prehash", "note": null, "param": "ML-DSA-44", "reason": "valid signature and message - signature should verify successfully", "tcId": 30, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "valid signature and message - signature should verify successfully", "tcId": 31, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "modified signature - hint", "tcId": 32, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "modified message", "tcId": 33, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "modified signature - z", "tcId": 34, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "valid signature and message - signature should verify successfully", "tcId": 35, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "modified signature - commitment", "tcId": 36, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "valid signature and message - signature should verify successfully", "tcId": 37, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "modified signature - commitment", "tcId": 38, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "modified signature - hint", "tcId": 39, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "modified signature - commitment", "tcId": 40, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "modified signature - z", "tcId": 41, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "modified signature - z", "tcId": 42, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "modified message", "tcId": 43, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "modified signature - hint", "tcId": 44, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-65", "reason": "modified message", "tcId": 45, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "modified signature - z", "tcId": 46, "tgId": 4}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "modified signature - z", "tcId": 47, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "valid signature and message - signature should verify successfully", "tcId": 48, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "valid signature and message - signature should verify successfully", "tcId": 49, "tgId": 4}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "modified signature - z", "tcId": 50, "tgId": 4}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "valid signature and message - signature should verify successfully", "tcId": 51, "tgId": 4}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "modified signature - commitment", "tcId": 52, "tgId": 4}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "modified message", "tcId": 53, "tgId": 4}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "modified message", "tcId": 54, "tgId": 4}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "modified signature - commitment", "tcId": 55, "tgId": 4}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "modified signature - hint", "tcId": 56, "tgId": 4}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "modified signature - commitment", "tcId": 57, "tgId": 4}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "modified signature - hint", "tcId": 58, "tgId": 4}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "modified signature - hint", "tcId": 59, "tgId": 4}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-65", "reason": "modified message", "tcId": 60, "tgId": 4}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "modified signature - hint", "tcId": 61, "tgId": 5}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "modified signature - z", "tcId": 62, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "valid signature and message - signature should verify successfully", "tcId": 63, "tgId": 5}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "modified signature - hint", "tcId": 64, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "valid signature and message - signature should verify successfully", "tcId": 65, "tgId": 5}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "modified signature - commitment", "tcId": 66, "tgId": 5}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "modified signature - commitment", "tcId": 67, "tgId": 5}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "modified signature - z", "tcId": 68, "tgId": 5}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "modified message", "tcId": 69, "tgId": 5}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "modified signature - commitment", "tcId": 70, "tgId": 5}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "modified signature - hint", "tcId": 71, "tgId": 5}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "modified message", "tcId": 72, "tgId": 5}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "valid signature and message - signature should verify successfully", "tcId": 73, "tgId": 5}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "modified message", "tcId": 74, "tgId": 5}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "external", "note": null, "param": "ML-DSA-87", "reason": "modified signature - z", "tcId": 75, "tgId": 5}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "modified signature - z", "tcId": 76, "tgId": 6}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "modified signature - hint", "tcId": 77, "tgId": 6}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "modified signature - commitment", "tcId": 78, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "valid signature and message - signature should verify successfully", "tcId": 79, "tgId": 6}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "modified signature - z", "tcId": 80, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "valid signature and message - signature should verify successfully", "tcId": 81, "tgId": 6}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "modified message", "tcId": 82, "tgId": 6}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "modified signature - hint", "tcId": 83, "tgId": 6}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "modified signature - commitment", "tcId": 84, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "valid signature and message - signature should verify successfully", "tcId": 85, "tgId": 6}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "modified message", "tcId": 86, "tgId": 6}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "modified signature - hint", "tcId": 87, "tgId": 6}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "modified signature - z", "tcId": 88, "tgId": 6}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "modified signature - commitment", "tcId": 89, "tgId": 6}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "prehash", "note": null, "param": "ML-DSA-87", "reason": "modified message", "tcId": 90, "tgId": 6}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "valid signature and message - signature should verify successfully", "tcId": 91, "tgId": 7}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "modified signature - commitment", "tcId": 92, "tgId": 7}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "modified signature - hint", "tcId": 93, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "valid signature and message - signature should verify successfully", "tcId": 94, "tgId": 7}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "modified signature - commitment", "tcId": 95, "tgId": 7}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "modified message", "tcId": 96, "tgId": 7}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "modified signature - hint", "tcId": 97, "tgId": 7}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "modified signature - z", "tcId": 98, "tgId": 7}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "modified message", "tcId": 99, "tgId": 7}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "modified signature - z", "tcId": 100, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "valid signature and message - signature should verify successfully", "tcId": 101, "tgId": 7}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "modified signature - hint", "tcId": 102, "tgId": 7}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "modified signature - z", "tcId": 103, "tgId": 7}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "modified signature - commitment", "tcId": 104, "tgId": 7}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-44", "reason": "modified message", "tcId": 105, "tgId": 7}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modified message", "tcId": 106, "tgId": 8}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modified message", "tcId": 107, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "valid signature and message - signature should verify successfully", "tcId": 108, "tgId": 8}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modified signature - commitment", "tcId": 109, "tgId": 8}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modified signature - z", "tcId": 110, "tgId": 8}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modified message", "tcId": 111, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "valid signature and message - signature should verify successfully", "tcId": 112, "tgId": 8}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modified signature - hint", "tcId": 113, "tgId": 8}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modified signature - z", "tcId": 114, "tgId": 8}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modified signature - commitment", "tcId": 115, "tgId": 8}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "valid signature and message - signature should verify successfully", "tcId": 116, "tgId": 8}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modified signature - hint", "tcId": 117, "tgId": 8}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modified signature - commitment", "tcId": 118, "tgId": 8}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modified signature - hint", "tcId": 119, "tgId": 8}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modified signature - z", "tcId": 120, "tgId": 8}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "modified message", "tcId": 121, "tgId": 9}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "modified signature - z", "tcId": 122, "tgId": 9}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "modified message", "tcId": 123, "tgId": 9}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "modified signature - commitment", "tcId": 124, "tgId": 9}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "modified signature - hint", "tcId": 125, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "valid signature and message - signature should verify successfully", "tcId": 126, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "valid signature and message - signature should verify successfully", "tcId": 127, "tgId": 9}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "modified message", "tcId": 128, "tgId": 9}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "modified signature - hint", "tcId": 129, "tgId": 9}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "modified signature - z", "tcId": 130, "tgId": 9}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "modified signature - commitment", "tcId": 131, "tgId": 9}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "modified signature - hint", "tcId": 132, "tgId": 9}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "modified signature - z", "tcId": 133, "tgId": 9}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "valid signature and message - signature should verify successfully", "tcId": 134, "tgId": 9}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-65", "reason": "modified signature - commitment", "tcId": 135, "tgId": 9}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modified signature - commitment", "tcId": 136, "tgId": 10}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modified signature - commitment", "tcId": 137, "tgId": 10}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modified signature - hint", "tcId": 138, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "valid signature and message - signature should verify successfully", "tcId": 139, "tgId": 10}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modified message", "tcId": 140, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "valid signature and message - signature should verify successfully", "tcId": 141, "tgId": 10}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "valid signature and message - signature should verify successfully", "tcId": 142, "tgId": 10}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modified message", "tcId": 143, "tgId": 10}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modified message", "tcId": 144, "tgId": 10}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modified signature - z", "tcId": 145, "tgId": 10}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modified signature - z", "tcId": 146, "tgId": 10}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modified signature - hint", "tcId": 147, "tgId": 10}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modified signature - commitment", "tcId": 148, "tgId": 10}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modified signature - hint", "tcId": 149, "tgId": 10}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modified signature - z", "tcId": 150, "tgId": 10}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "modified signature - z", "tcId": 151, "tgId": 11}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "modified message", "tcId": 152, "tgId": 11}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "modified signature - hint", "tcId": 153, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "valid signature and message - signature should verify successfully", "tcId": 154, "tgId": 11}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "modified signature - z", "tcId": 155, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "valid signature and message - signature should verify successfully", "tcId": 156, "tgId": 11}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "modified signature - commitment", "tcId": 157, "tgId": 11}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "modified signature - commitment", "tcId": 158, "tgId": 11}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "modified signature - hint", "tcId": 159, "tgId": 11}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "modified signature - commitment", "tcId": 160, "tgId": 11}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "valid signature and message - signature should verify successfully", "tcId": 161, "tgId": 11}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "modified signature - z", "tcId": 162, "tgId": 11}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "modified signature - hint", "tcId": 163, "tgId": 11}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "modified message", "tcId": 164, "tgId": 11}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "mu", "note": null, "param": "ML-DSA-87", "reason": "modified message", "tcId": 165, "tgId": 11}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modified signature - z", "tcId": 166, "tgId": 12}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modified signature - z", "tcId": 167, "tgId": 12}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modified signature - z", "tcId": 168, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "valid signature and message - signature should verify successfully", "tcId": 169, "tgId": 12}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modified signature - commitment", "tcId": 170, "tgId": 12}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modified message", "tcId": 171, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "valid signature and message - signature should verify successfully", "tcId": 172, "tgId": 12}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modified signature - commitment", "tcId": 173, "tgId": 12}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "valid signature and message - signature should verify successfully", "tcId": 174, "tgId": 12}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modified signature - hint", "tcId": 175, "tgId": 12}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modified message", "tcId": 176, "tgId": 12}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modified signature - hint", "tcId": 177, "tgId": 12}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modified signature - hint", "tcId": 178, "tgId": 12}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modified signature - commitment", "tcId": 179, "tgId": 12}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modified message", "tcId": 180, "tgId": 12}

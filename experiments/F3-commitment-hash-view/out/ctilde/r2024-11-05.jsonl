@@ -1,0 +1,45 @@
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "no modification", "tcId": 1, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "too many hints", "tcId": 2, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "too many hints", "tcId": 3, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modify signature", "tcId": 4, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "no modification", "tcId": 5, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "z too large", "tcId": 6, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modify signature", "tcId": 7, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modify signature", "tcId": 8, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "too many hints", "tcId": 9, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "z too large", "tcId": 10, "tgId": 1}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "no modification", "tcId": 11, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modify message", "tcId": 12, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "z too large", "tcId": 13, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modify message", "tcId": 14, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-44", "reason": "modify message", "tcId": 15, "tgId": 1}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "too many hints", "tcId": 16, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modify message", "tcId": 17, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modify signature", "tcId": 18, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "z too large", "tcId": 19, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "no modification", "tcId": 20, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "no modification", "tcId": 21, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modify message", "tcId": 22, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modify signature", "tcId": 23, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "too many hints", "tcId": 24, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "no modification", "tcId": 25, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "too many hints", "tcId": 26, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modify signature", "tcId": 27, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "z too large", "tcId": 28, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "modify message", "tcId": 29, "tgId": 2}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-65", "reason": "z too large", "tcId": 30, "tgId": 2}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "no modification", "tcId": 31, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modify message", "tcId": 32, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "too many hints", "tcId": 33, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modify message", "tcId": 34, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "z too large", "tcId": 35, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "z too large", "tcId": 36, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modify message", "tcId": 37, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "z too large", "tcId": 38, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modify signature", "tcId": 39, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modify signature", "tcId": 40, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "too many hints", "tcId": 41, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "no modification", "tcId": 42, "tgId": 3}
+{"ct_equal": true, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": true, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "no modification", "tcId": 43, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "modify signature", "tcId": 44, "tgId": 3}
+{"ct_equal": false, "dir": "ML-DSA-sigVer-FIPS204", "expected_pass": false, "framing": "internal", "note": null, "param": "ML-DSA-87", "reason": "too many hints", "tcId": 45, "tgId": 3}

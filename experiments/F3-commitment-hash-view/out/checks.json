@@ -1,0 +1,283 @@
+{
+ "pc1_equivalent": {
+  "n_valid_applicable": 6462,
+  "n_violated": 0,
+  "n_not_applicable": 0,
+  "not_applicable_notes": {},
+  "pass": true,
+  "failures": []
+ },
+ "positive": {
+  "n_named": 648,
+  "n_missed": 0,
+  "statuses_before": {
+   "unmapped-label": 90,
+   "attributed": 324,
+   "misattributed": 324,
+   "no-predicate": 648
+  },
+  "statuses_after": {
+   "unmapped-label": 90,
+   "attributed": 972,
+   "misattributed": 324
+  },
+  "misattributed_without_commitment": 7,
+  "pass": false
+ },
+ "columns": {
+  "existing_n_violating_unchanged": true,
+  "moved": [],
+  "commitment_status": {
+   "r2024-10-07": "COVERED",
+   "r2024-11-05": "COVERED",
+   "r2025-02-21": "COVERED",
+   "r2025-04-24": "COVERED",
+   "r2025-07-22": "COVERED",
+   "r2025-11-03": "COVERED",
+   "r2026-04-16": "COVERED",
+   "r2026-07-20": "COVERED",
+   "r2026-07-24": "COVERED",
+   "r2026-07-28": "COVERED",
+   "r2026-07-31": "COVERED"
+  },
+  "commitment_covered_everywhere": true,
+  "commitment_newest": {
+   "n_violating": 143,
+   "n_isolated": 108,
+   "n_applicable": 1260,
+   "co_violated_with": {
+    "fips204.alg21.hint-trailing-zeros": 20,
+    "fips204.alg21.hint-ordering": 15
+   }
+  },
+  "commitment_newest_isolated_ge_108": true,
+  "hint_status": {
+   "r2024-10-07": {
+    "fips204.alg21.hint-ordering": "MASKED",
+    "fips204.alg21.hint-trailing-zeros": "MASKED"
+   },
+   "r2024-11-05": {
+    "fips204.alg21.hint-ordering": "MASKED",
+    "fips204.alg21.hint-trailing-zeros": "MASKED"
+   },
+   "r2025-02-21": {
+    "fips204.alg21.hint-ordering": "MASKED",
+    "fips204.alg21.hint-trailing-zeros": "MASKED"
+   },
+   "r2025-04-24": {
+    "fips204.alg21.hint-ordering": "COVERED",
+    "fips204.alg21.hint-trailing-zeros": "COVERED"
+   },
+   "r2025-07-22": {
+    "fips204.alg21.hint-ordering": "COVERED",
+    "fips204.alg21.hint-trailing-zeros": "COVERED"
+   },
+   "r2025-11-03": {
+    "fips204.alg21.hint-ordering": "COVERED",
+    "fips204.alg21.hint-trailing-zeros": "COVERED"
+   },
+   "r2026-04-16": {
+    "fips204.alg21.hint-ordering": "COVERED",
+    "fips204.alg21.hint-trailing-zeros": "COVERED"
+   },
+   "r2026-07-20": {
+    "fips204.alg21.hint-ordering": "COVERED",
+    "fips204.alg21.hint-trailing-zeros": "COVERED"
+   },
+   "r2026-07-24": {
+    "fips204.alg21.hint-ordering": "COVERED",
+    "fips204.alg21.hint-trailing-zeros": "COVERED"
+   },
+   "r2026-07-28": {
+    "fips204.alg21.hint-ordering": "COVERED",
+    "fips204.alg21.hint-trailing-zeros": "COVERED"
+   },
+   "r2026-07-31": {
+    "fips204.alg21.hint-ordering": "COVERED",
+    "fips204.alg21.hint-trailing-zeros": "MASKED"
+   }
+  },
+  "p4_newest_ordering_covered_lt16": true,
+  "p4_newest_trailing_masked": true,
+  "p5_r2025-02-21_both_masked": true,
+  "p6_middle_both_covered": true,
+  "hint_weight_absent_everywhere": true
+ },
+ "oracle_consistency": {
+  "pairs": [
+   {
+    "release": "r2025-02-21",
+    "clause": "fips204.alg21.hint-ordering",
+    "status": "MASKED",
+    "killed_by": [],
+    "agree": true
+   },
+   {
+    "release": "r2025-02-21",
+    "clause": "fips204.alg21.hint-trailing-zeros",
+    "status": "MASKED",
+    "killed_by": [],
+    "agree": true
+   },
+   {
+    "release": "r2025-04-24",
+    "clause": "fips204.alg21.hint-ordering",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-ordering:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2025-04-24",
+    "clause": "fips204.alg21.hint-trailing-zeros",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-trailing-zeros:neutralize",
+     "py-acvp-pqc:fips204.alg21.hint-trailing-zeros:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2025-07-22",
+    "clause": "fips204.alg21.hint-ordering",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-ordering:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2025-07-22",
+    "clause": "fips204.alg21.hint-trailing-zeros",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-trailing-zeros:neutralize",
+     "py-acvp-pqc:fips204.alg21.hint-trailing-zeros:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2025-11-03",
+    "clause": "fips204.alg21.hint-ordering",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-ordering:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2025-11-03",
+    "clause": "fips204.alg21.hint-trailing-zeros",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-trailing-zeros:neutralize",
+     "py-acvp-pqc:fips204.alg21.hint-trailing-zeros:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2026-04-16",
+    "clause": "fips204.alg21.hint-ordering",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-ordering:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2026-04-16",
+    "clause": "fips204.alg21.hint-trailing-zeros",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-trailing-zeros:neutralize",
+     "py-acvp-pqc:fips204.alg21.hint-trailing-zeros:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2026-07-20",
+    "clause": "fips204.alg21.hint-ordering",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-ordering:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2026-07-20",
+    "clause": "fips204.alg21.hint-trailing-zeros",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-trailing-zeros:neutralize",
+     "py-acvp-pqc:fips204.alg21.hint-trailing-zeros:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2026-07-24",
+    "clause": "fips204.alg21.hint-ordering",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-ordering:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2026-07-24",
+    "clause": "fips204.alg21.hint-trailing-zeros",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-trailing-zeros:neutralize",
+     "py-acvp-pqc:fips204.alg21.hint-trailing-zeros:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2026-07-28",
+    "clause": "fips204.alg21.hint-ordering",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-ordering:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2026-07-28",
+    "clause": "fips204.alg21.hint-trailing-zeros",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-trailing-zeros:neutralize",
+     "py-acvp-pqc:fips204.alg21.hint-trailing-zeros:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2026-07-31",
+    "clause": "fips204.alg21.hint-ordering",
+    "status": "COVERED",
+    "killed_by": [
+     "mldsa-native:fips204.alg21.hint-ordering:neutralize"
+    ],
+    "agree": true
+   },
+   {
+    "release": "r2026-07-31",
+    "clause": "fips204.alg21.hint-trailing-zeros",
+    "status": "MASKED",
+    "killed_by": [],
+    "agree": true
+   }
+  ],
+  "disagreements": [],
+  "pass": true
+ },
+ "planted": {
+  "flip_ct_n": 9,
+  "flip_ct_all_violated": true,
+  "corrupt_framing_n": 9,
+  "corrupt_framing_all_violated": true,
+  "pass": true
+ },
+ "all_pass": false
+}
