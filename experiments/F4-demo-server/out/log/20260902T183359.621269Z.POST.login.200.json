@@ -1,0 +1,10 @@
+[
+  {
+    "acvVersion": "1.0"
+  },
+  {
+    "accessToken": "<redacted>",
+    "largeEndpointRequired": false,
+    "sizeConstraint": -1
+  }
+]

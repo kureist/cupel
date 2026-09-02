@@ -1,0 +1,17 @@
+[
+  {
+    "acvVersion": "1.0"
+  },
+  {
+    "url": "/acvp/v1/testSessions/765275",
+    "createdOn": "2026-09-02T18:36:10Z",
+    "expiresOn": "2026-10-02T18:36:10Z",
+    "vectorSetUrls": [
+      "/acvp/v1/testSessions/765275/vectorSets/4031522"
+    ],
+    "publishable": false,
+    "passed": false,
+    "isSample": true,
+    "accessToken": "<redacted>"
+  }
+]

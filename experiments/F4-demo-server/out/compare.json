@@ -1,0 +1,370 @@
+{
+ "pin": "r2026-07-31",
+ "sets": {
+  "ML-DSA-sigVer-FIPS204": {
+   "demo_groups": 12,
+   "demo_cases": 180,
+   "pinned_groups": 12,
+   "pinned_cases": 180,
+   "same_group_structure_and_counts": true,
+   "demo_negatives": 144,
+   "pinned_negatives": 144,
+   "demo_columns": {
+    "fips204.s3.6.2.sig-length": {
+     "status": "ABSENT",
+     "n_violating": 0,
+     "n_isolated": 0,
+     "n_applicable": 180
+    },
+    "fips204.alg08.z-inf-norm": {
+     "status": "ABSENT",
+     "n_violating": 0,
+     "n_isolated": 0,
+     "n_applicable": 180
+    },
+    "fips204.alg21.hint-weight": {
+     "status": "COVERED",
+     "n_violating": 1,
+     "n_isolated": 1,
+     "n_applicable": 180
+    },
+    "fips204.alg21.hint-ordering": {
+     "status": "COVERED",
+     "n_violating": 14,
+     "n_isolated": 14,
+     "n_applicable": 179
+    },
+    "fips204.alg21.hint-trailing-zeros": {
+     "status": "COVERED",
+     "n_violating": 21,
+     "n_isolated": 21,
+     "n_applicable": 179
+    }
+   },
+   "pinned_columns": {
+    "fips204.s3.6.2.sig-length": {
+     "status": "ABSENT",
+     "n_violating": 0,
+     "n_isolated": 0,
+     "n_applicable": 180
+    },
+    "fips204.alg08.z-inf-norm": {
+     "status": "ABSENT",
+     "n_violating": 0,
+     "n_isolated": 0,
+     "n_applicable": 180
+    },
+    "fips204.alg21.hint-weight": {
+     "status": "ABSENT",
+     "n_violating": 0,
+     "n_isolated": 0,
+     "n_applicable": 180
+    },
+    "fips204.alg21.hint-ordering": {
+     "status": "COVERED",
+     "n_violating": 16,
+     "n_isolated": 16,
+     "n_applicable": 180
+    },
+    "fips204.alg21.hint-trailing-zeros": {
+     "status": "COVERED",
+     "n_violating": 20,
+     "n_isolated": 20,
+     "n_applicable": 180
+    }
+   },
+   "status_differences": {
+    "fips204.alg21.hint-weight": [
+     "ABSENT",
+     "COVERED"
+    ]
+   },
+   "demo_shape": [
+    {
+     "parameterSet": "ML-DSA-44",
+     "signatureInterface": "external",
+     "preHash": "pure",
+     "externalMu": false,
+     "testType": "AFT",
+     "n": 15,
+     "n_negative": 12
+    },
+    {
+     "parameterSet": "ML-DSA-44",
+     "signatureInterface": "external",
+     "preHash": "preHash",
+     "externalMu": false,
+     "testType": "AFT",
+     "n": 15,
+     "n_negative": 12
+    },
+    {
+     "parameterSet": "ML-DSA-65",
+     "signatureInterface": "external",
+     "preHash": "pure",
+     "externalMu": false,
+     "testType": "AFT",
+     "n": 15,
+     "n_negative": 12
+    },
+    {
+     "parameterSet": "ML-DSA-65",
+     "signatureInterface": "external",
+     "preHash": "preHash",
+     "externalMu": false,
+     "testType": "AFT",
+     "n": 15,
+     "n_negative": 12
+    },
+    {
+     "parameterSet": "ML-DSA-87",
+     "signatureInterface": "external",
+     "preHash": "pure",
+     "externalMu": false,
+     "testType": "AFT",
+     "n": 15,
+     "n_negative": 12
+    },
+    {
+     "parameterSet": "ML-DSA-87",
+     "signatureInterface": "external",
+     "preHash": "preHash",
+     "externalMu": false,
+     "testType": "AFT",
+     "n": 15,
+     "n_negative": 12
+    },
+    {
+     "parameterSet": "ML-DSA-44",
+     "signatureInterface": "internal",
+     "preHash": "none",
+     "externalMu": true,
+     "testType": "AFT",
+     "n": 15,
+     "n_negative": 12
+    },
+    {
+     "parameterSet": "ML-DSA-44",
+     "signatureInterface": "internal",
+     "preHash": "none",
+     "externalMu": false,
+     "testType": "AFT",
+     "n": 15,
+     "n_negative": 12
+    },
+    {
+     "parameterSet": "ML-DSA-65",
+     "signatureInterface": "internal",
+     "preHash": "none",
+     "externalMu": true,
+     "testType": "AFT",
+     "n": 15,
+     "n_negative": 12
+    },
+    {
+     "parameterSet": "ML-DSA-65",
+     "signatureInterface": "internal",
+     "preHash": "none",
+     "externalMu": false,
+     "testType": "AFT",
+     "n": 15,
+     "n_negative": 12
+    },
+    {
+     "parameterSet": "ML-DSA-87",
+     "signatureInterface": "internal",
+     "preHash": "none",
+     "externalMu": true,
+     "testType": "AFT",
+     "n": 15,
+     "n_negative": 12
+    },
+    {
+     "parameterSet": "ML-DSA-87",
+     "signatureInterface": "internal",
+     "preHash": "none",
+     "externalMu": false,
+     "testType": "AFT",
+     "n": 15,
+     "n_negative": 12
+    }
+   ],
+   "commitment_view": {
+    "expected=False ct_equal=False": 144,
+    "expected=True ct_equal=True": 36
+   }
+  },
+  "ML-KEM-encapDecap-FIPS203": {
+   "demo_groups": 12,
+   "demo_cases": 165,
+   "pinned_groups": 12,
+   "pinned_cases": 165,
+   "same_group_structure_and_counts": true,
+   "demo_negatives": 30,
+   "pinned_negatives": 30,
+   "demo_columns": {
+    "fips203.s7.2.ek-length": {
+     "status": "ABSENT",
+     "n_violating": 0,
+     "n_isolated": 0,
+     "n_applicable": 105
+    },
+    "fips203.s7.2.ek-modulus": {
+     "status": "COVERED",
+     "n_violating": 15,
+     "n_isolated": 15,
+     "n_applicable": 105
+    },
+    "fips203.s7.3.dk-length": {
+     "status": "ABSENT",
+     "n_violating": 0,
+     "n_isolated": 0,
+     "n_applicable": 60
+    },
+    "fips203.s7.3.dk-hash": {
+     "status": "COVERED",
+     "n_violating": 15,
+     "n_isolated": 15,
+     "n_applicable": 60
+    },
+    "fips203.dk-embedded-ek-modulus": {
+     "status": "ABSENT",
+     "n_violating": 0,
+     "n_isolated": 0,
+     "n_applicable": 60
+    },
+    "fips203.s7.3.ct-length": {
+     "status": "ABSENT",
+     "n_violating": 0,
+     "n_isolated": 0,
+     "n_applicable": 30
+    }
+   },
+   "pinned_columns": {
+    "fips203.s7.2.ek-length": {
+     "status": "ABSENT",
+     "n_violating": 0,
+     "n_isolated": 0,
+     "n_applicable": 105
+    },
+    "fips203.s7.2.ek-modulus": {
+     "status": "COVERED",
+     "n_violating": 15,
+     "n_isolated": 15,
+     "n_applicable": 105
+    },
+    "fips203.s7.3.dk-length": {
+     "status": "ABSENT",
+     "n_violating": 0,
+     "n_isolated": 0,
+     "n_applicable": 60
+    },
+    "fips203.s7.3.dk-hash": {
+     "status": "COVERED",
+     "n_violating": 15,
+     "n_isolated": 15,
+     "n_applicable": 60
+    },
+    "fips203.dk-embedded-ek-modulus": {
+     "status": "ABSENT",
+     "n_violating": 0,
+     "n_isolated": 0,
+     "n_applicable": 60
+    },
+    "fips203.s7.3.ct-length": {
+     "status": "ABSENT",
+     "n_violating": 0,
+     "n_isolated": 0,
+     "n_applicable": 30
+    }
+   },
+   "status_differences": {},
+   "demo_shape": [
+    {
+     "parameterSet": "ML-KEM-512",
+     "function": "encapsulation",
+     "testType": "AFT",
+     "n": 25,
+     "n_negative": 0
+    },
+    {
+     "parameterSet": "ML-KEM-768",
+     "function": "encapsulation",
+     "testType": "AFT",
+     "n": 25,
+     "n_negative": 0
+    },
+    {
+     "parameterSet": "ML-KEM-1024",
+     "function": "encapsulation",
+     "testType": "AFT",
+     "n": 25,
+     "n_negative": 0
+    },
+    {
+     "parameterSet": "ML-KEM-512",
+     "function": "decapsulation",
+     "testType": "VAL",
+     "n": 10,
+     "n_negative": 0
+    },
+    {
+     "parameterSet": "ML-KEM-768",
+     "function": "decapsulation",
+     "testType": "VAL",
+     "n": 10,
+     "n_negative": 0
+    },
+    {
+     "parameterSet": "ML-KEM-1024",
+     "function": "decapsulation",
+     "testType": "VAL",
+     "n": 10,
+     "n_negative": 0
+    },
+    {
+     "parameterSet": "ML-KEM-512",
+     "function": "decapsulationKeyCheck",
+     "testType": "VAL",
+     "n": 10,
+     "n_negative": 5
+    },
+    {
+     "parameterSet": "ML-KEM-512",
+     "function": "encapsulationKeyCheck",
+     "testType": "VAL",
+     "n": 10,
+     "n_negative": 5
+    },
+    {
+     "parameterSet": "ML-KEM-768",
+     "function": "decapsulationKeyCheck",
+     "testType": "VAL",
+     "n": 10,
+     "n_negative": 5
+    },
+    {
+     "parameterSet": "ML-KEM-768",
+     "function": "encapsulationKeyCheck",
+     "testType": "VAL",
+     "n": 10,
+     "n_negative": 5
+    },
+    {
+     "parameterSet": "ML-KEM-1024",
+     "function": "decapsulationKeyCheck",
+     "testType": "VAL",
+     "n": 10,
+     "n_negative": 5
+    },
+    {
+     "parameterSet": "ML-KEM-1024",
+     "function": "encapsulationKeyCheck",
+     "testType": "VAL",
+     "n": 10,
+     "n_negative": 5
+    }
+   ]
+  }
+ }
+}
