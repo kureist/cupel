@@ -1,0 +1,15 @@
+{
+ "cases": 631,
+ "disagreements": [],
+ "refusals": {
+  "('ML-DSA-44', ('InvalidContext',))": 5,
+  "('ML-DSA-44', ('IncorrectSignatureLength',))": 3,
+  "('ML-DSA-44', ('IncorrectPublicKeyLength',))": 4,
+  "('ML-DSA-65', ('InvalidContext',))": 5,
+  "('ML-DSA-65', ('IncorrectSignatureLength',))": 3,
+  "('ML-DSA-65', ('IncorrectPublicKeyLength',))": 4,
+  "('ML-DSA-87', ('InvalidContext',))": 5,
+  "('ML-DSA-87', ('IncorrectSignatureLength',))": 3,
+  "('ML-DSA-87', ('IncorrectPublicKeyLength',))": 4
+ }
+}

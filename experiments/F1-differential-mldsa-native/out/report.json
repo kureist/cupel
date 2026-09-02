@@ -1,0 +1,2725 @@
+{
+ "summary": {
+  "rows": 21,
+  "killed": 20,
+  "survived": 1,
+  "malformed": 0,
+  "sentinel_killed_everywhere": true,
+  "never_killed_by_acvp_killed_by_community": [
+   "mldsa-native:fips204.alg08.z-inf-norm:neutralize",
+   "mldsa-native:fips204.alg08.z-inf-norm:strengthen",
+   "mldsa-native:fips204.alg21.hint-ordering:wrong-operator",
+   "mldsa-native:fips204.alg21.hint-weight:neutralize"
+  ],
+  "cross_arm_disagreements": [
+   {
+    "clause_id": "fips204.alg21.hint-weight",
+    "operator": "neutralize",
+    "param_set": "ML-DSA-44",
+    "python": "KILLED",
+    "native": "SURVIVED",
+    "agree": false,
+    "python_killers": 1,
+    "native_killers": 0,
+    "native_killing_cases": []
+   }
+  ]
+ },
+ "comparison": [
+  {
+   "clause_id": "fips204.alg08.commitment-hash",
+   "operator": "neutralize",
+   "param_set": "ML-DSA-44",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 41,
+   "native_killers": 40,
+   "native_killing_cases": [
+    {
+     "comment": "signature with a bit flip in c_tilde",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 8
+    },
+    {
+     "comment": "signature with a bit flip in z[0]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 9
+    },
+    {
+     "comment": "signature with a bit flip in z[1]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 10
+    },
+    {
+     "comment": "signature with a bit flip in z[2]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 11
+    },
+    {
+     "comment": "signature with a bit flip in z[3]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 12
+    },
+    {
+     "comment": "signature with a bit flip in hints",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 13
+    },
+    {
+     "comment": "challenge hash starts with null byte, catches strcmp-based comparison",
+     "flags": [],
+     "tc_id": 121
+    },
+    {
+     "comment": "invalid signature that calls use_hint(1, 0)",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 148
+    },
+    {
+     "comment": "signature where the 0-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 149
+    },
+    {
+     "comment": "signature where the 1-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 150
+    },
+    {
+     "comment": "signature where the 2-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 151
+    },
+    {
+     "comment": "signature where the 3-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 152
+    },
+    {
+     "comment": "signature where the 4-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 153
+    },
+    {
+     "comment": "signature where the 5-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 154
+    },
+    {
+     "comment": "signature where the 6-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 155
+    },
+    {
+     "comment": "signature where the 7-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 156
+    },
+    {
+     "comment": "signature where the 8-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 157
+    },
+    {
+     "comment": "signature where the 9-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 158
+    },
+    {
+     "comment": "signature where the 10-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 159
+    },
+    {
+     "comment": "signature where the 11-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 160
+    },
+    {
+     "comment": "signature where the 12-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 161
+    },
+    {
+     "comment": "signature where the 13-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 162
+    },
+    {
+     "comment": "signature where the 14-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 163
+    },
+    {
+     "comment": "signature where the 15-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 164
+    },
+    {
+     "comment": "signature where the 16-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 165
+    },
+    {
+     "comment": "signature where the 17-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 166
+    },
+    {
+     "comment": "signature where the 18-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 167
+    },
+    {
+     "comment": "signature where the 19-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 168
+    },
+    {
+     "comment": "signature where the 20-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 169
+    },
+    {
+     "comment": "signature where the 21-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 170
+    },
+    {
+     "comment": "signature where the 22-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 171
+    },
+    {
+     "comment": "signature where the 23-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 172
+    },
+    {
+     "comment": "signature where the 24-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 173
+    },
+    {
+     "comment": "signature where the 25-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 174
+    },
+    {
+     "comment": "signature where the 26-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 175
+    },
+    {
+     "comment": "signature where the 27-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 176
+    },
+    {
+     "comment": "signature where the 28-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 177
+    },
+    {
+     "comment": "signature where the 29-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 178
+    },
+    {
+     "comment": "signature where the 30-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 179
+    },
+    {
+     "comment": "signature where the 31-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 180
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg08.commitment-hash",
+   "operator": "neutralize",
+   "param_set": "ML-DSA-65",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 58,
+   "native_killers": 57,
+   "native_killing_cases": [
+    {
+     "comment": "signature with a bit flip in c_tilde",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 8
+    },
+    {
+     "comment": "signature with a bit flip in z[0]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 9
+    },
+    {
+     "comment": "signature with a bit flip in z[1]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 10
+    },
+    {
+     "comment": "signature with a bit flip in z[2]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 11
+    },
+    {
+     "comment": "signature with a bit flip in z[3]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 12
+    },
+    {
+     "comment": "signature with a bit flip in z[4]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 13
+    },
+    {
+     "comment": "signature with a bit flip in hints",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 14
+    },
+    {
+     "comment": "challenge hash starts with null byte, catches strcmp-based comparison",
+     "flags": [],
+     "tc_id": 134
+    },
+    {
+     "comment": "invalid signature that calls use_hint(1, 0)",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 162
+    },
+    {
+     "comment": "signature where the 0-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 163
+    },
+    {
+     "comment": "signature where the 1-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 164
+    },
+    {
+     "comment": "signature where the 2-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 165
+    },
+    {
+     "comment": "signature where the 3-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 166
+    },
+    {
+     "comment": "signature where the 4-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 167
+    },
+    {
+     "comment": "signature where the 5-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 168
+    },
+    {
+     "comment": "signature where the 6-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 169
+    },
+    {
+     "comment": "signature where the 7-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 170
+    },
+    {
+     "comment": "signature where the 8-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 171
+    },
+    {
+     "comment": "signature where the 9-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 172
+    },
+    {
+     "comment": "signature where the 10-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 173
+    },
+    {
+     "comment": "signature where the 11-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 174
+    },
+    {
+     "comment": "signature where the 12-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 175
+    },
+    {
+     "comment": "signature where the 13-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 176
+    },
+    {
+     "comment": "signature where the 14-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 177
+    },
+    {
+     "comment": "signature where the 15-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 178
+    },
+    {
+     "comment": "signature where the 16-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 179
+    },
+    {
+     "comment": "signature where the 17-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 180
+    },
+    {
+     "comment": "signature where the 18-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 181
+    },
+    {
+     "comment": "signature where the 19-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 182
+    },
+    {
+     "comment": "signature where the 20-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 183
+    },
+    {
+     "comment": "signature where the 21-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 184
+    },
+    {
+     "comment": "signature where the 22-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 185
+    },
+    {
+     "comment": "signature where the 23-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 186
+    },
+    {
+     "comment": "signature where the 24-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 187
+    },
+    {
+     "comment": "signature where the 25-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 188
+    },
+    {
+     "comment": "signature where the 26-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 189
+    },
+    {
+     "comment": "signature where the 27-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 190
+    },
+    {
+     "comment": "signature where the 28-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 191
+    },
+    {
+     "comment": "signature where the 29-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 192
+    },
+    {
+     "comment": "signature where the 30-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 193
+    },
+    {
+     "comment": "signature where the 31-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 194
+    },
+    {
+     "comment": "signature where the 32-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 195
+    },
+    {
+     "comment": "signature where the 33-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 196
+    },
+    {
+     "comment": "signature where the 34-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 197
+    },
+    {
+     "comment": "signature where the 35-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 198
+    },
+    {
+     "comment": "signature where the 36-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 199
+    },
+    {
+     "comment": "signature where the 37-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 200
+    },
+    {
+     "comment": "signature where the 38-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 201
+    },
+    {
+     "comment": "signature where the 39-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 202
+    },
+    {
+     "comment": "signature where the 40-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 203
+    },
+    {
+     "comment": "signature where the 41-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 204
+    },
+    {
+     "comment": "signature where the 42-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 205
+    },
+    {
+     "comment": "signature where the 43-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 206
+    },
+    {
+     "comment": "signature where the 44-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 207
+    },
+    {
+     "comment": "signature where the 45-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 208
+    },
+    {
+     "comment": "signature where the 46-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 209
+    },
+    {
+     "comment": "signature where the 47-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 210
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg08.commitment-hash",
+   "operator": "neutralize",
+   "param_set": "ML-DSA-87",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 77,
+   "native_killers": 76,
+   "native_killing_cases": [
+    {
+     "comment": "signature with a bit flip in c_tilde",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 8
+    },
+    {
+     "comment": "signature with a bit flip in z[0]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 9
+    },
+    {
+     "comment": "signature with a bit flip in z[1]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 10
+    },
+    {
+     "comment": "signature with a bit flip in z[2]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 11
+    },
+    {
+     "comment": "signature with a bit flip in z[3]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 12
+    },
+    {
+     "comment": "signature with a bit flip in z[4]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 13
+    },
+    {
+     "comment": "signature with a bit flip in z[5]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 14
+    },
+    {
+     "comment": "signature with a bit flip in z[6]",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 15
+    },
+    {
+     "comment": "signature with a bit flip in hints",
+     "flags": [
+      "ModifiedSignature"
+     ],
+     "tc_id": 16
+    },
+    {
+     "comment": "challenge hash starts with null byte, catches strcmp-based comparison",
+     "flags": [],
+     "tc_id": 147
+    },
+    {
+     "comment": "invalid signature that calls use_hint(1, 0)",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 175
+    },
+    {
+     "comment": "signature where the 0-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 176
+    },
+    {
+     "comment": "signature where the 1-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 177
+    },
+    {
+     "comment": "signature where the 2-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 178
+    },
+    {
+     "comment": "signature where the 3-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 179
+    },
+    {
+     "comment": "signature where the 4-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 180
+    },
+    {
+     "comment": "signature where the 5-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 181
+    },
+    {
+     "comment": "signature where the 6-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 182
+    },
+    {
+     "comment": "signature where the 7-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 183
+    },
+    {
+     "comment": "signature where the 8-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 184
+    },
+    {
+     "comment": "signature where the 9-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 185
+    },
+    {
+     "comment": "signature where the 10-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 186
+    },
+    {
+     "comment": "signature where the 11-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 187
+    },
+    {
+     "comment": "signature where the 12-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 188
+    },
+    {
+     "comment": "signature where the 13-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 189
+    },
+    {
+     "comment": "signature where the 14-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 190
+    },
+    {
+     "comment": "signature where the 15-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 191
+    },
+    {
+     "comment": "signature where the 16-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 192
+    },
+    {
+     "comment": "signature where the 17-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 193
+    },
+    {
+     "comment": "signature where the 18-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 194
+    },
+    {
+     "comment": "signature where the 19-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 195
+    },
+    {
+     "comment": "signature where the 20-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 196
+    },
+    {
+     "comment": "signature where the 21-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 197
+    },
+    {
+     "comment": "signature where the 22-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 198
+    },
+    {
+     "comment": "signature where the 23-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 199
+    },
+    {
+     "comment": "signature where the 24-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 200
+    },
+    {
+     "comment": "signature where the 25-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 201
+    },
+    {
+     "comment": "signature where the 26-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 202
+    },
+    {
+     "comment": "signature where the 27-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 203
+    },
+    {
+     "comment": "signature where the 28-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 204
+    },
+    {
+     "comment": "signature where the 29-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 205
+    },
+    {
+     "comment": "signature where the 30-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 206
+    },
+    {
+     "comment": "signature where the 31-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 207
+    },
+    {
+     "comment": "signature where the 32-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 208
+    },
+    {
+     "comment": "signature where the 33-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 209
+    },
+    {
+     "comment": "signature where the 34-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 210
+    },
+    {
+     "comment": "signature where the 35-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 211
+    },
+    {
+     "comment": "signature where the 36-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 212
+    },
+    {
+     "comment": "signature where the 37-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 213
+    },
+    {
+     "comment": "signature where the 38-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 214
+    },
+    {
+     "comment": "signature where the 39-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 215
+    },
+    {
+     "comment": "signature where the 40-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 216
+    },
+    {
+     "comment": "signature where the 41-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 217
+    },
+    {
+     "comment": "signature where the 42-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 218
+    },
+    {
+     "comment": "signature where the 43-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 219
+    },
+    {
+     "comment": "signature where the 44-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 220
+    },
+    {
+     "comment": "signature where the 45-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 221
+    },
+    {
+     "comment": "signature where the 46-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 222
+    },
+    {
+     "comment": "signature where the 47-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 223
+    },
+    {
+     "comment": "signature where the 48-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 224
+    },
+    {
+     "comment": "signature where the 49-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 225
+    },
+    {
+     "comment": "signature where the 50-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 226
+    },
+    {
+     "comment": "signature where the 51-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 227
+    },
+    {
+     "comment": "signature where the 52-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 228
+    },
+    {
+     "comment": "signature where the 53-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 229
+    },
+    {
+     "comment": "signature where the 54-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 230
+    },
+    {
+     "comment": "signature where the 55-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 231
+    },
+    {
+     "comment": "signature where the 56-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 232
+    },
+    {
+     "comment": "signature where the 57-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 233
+    },
+    {
+     "comment": "signature where the 58-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 234
+    },
+    {
+     "comment": "signature where the 59-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 235
+    },
+    {
+     "comment": "signature where the 60-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 236
+    },
+    {
+     "comment": "signature where the 61-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 237
+    },
+    {
+     "comment": "signature where the 62-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 238
+    },
+    {
+     "comment": "signature where the 63-th byte of c_tilde is invalid",
+     "flags": [
+      "BoundaryCondition",
+      "InvalidSignature",
+      "ZeroPublicKey"
+     ],
+     "tc_id": 239
+    },
+    {
+     "comment": "forgery wrongly accepted by a verifier that omits a reduction in the verification NTT path",
+     "flags": [
+      "MissingReduction"
+     ],
+     "tc_id": 241
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg08.z-inf-norm",
+   "operator": "neutralize",
+   "param_set": "ML-DSA-44",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 37,
+   "native_killers": 37,
+   "native_killing_cases": [
+    {
+     "comment": "violate index 249 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 81
+    },
+    {
+     "comment": "violate index 111 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 82
+    },
+    {
+     "comment": "violate index 153 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 83
+    },
+    {
+     "comment": "violate index 133 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 84
+    },
+    {
+     "comment": "violate index 214 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 85
+    },
+    {
+     "comment": "violate index 18 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 86
+    },
+    {
+     "comment": "violate index 250 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 87
+    },
+    {
+     "comment": "violate index 210 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 88
+    },
+    {
+     "comment": "violate index 19 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 89
+    },
+    {
+     "comment": "violate index 223 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 90
+    },
+    {
+     "comment": "violate index 396 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 91
+    },
+    {
+     "comment": "violate index 357 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 92
+    },
+    {
+     "comment": "violate index 428 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 94
+    },
+    {
+     "comment": "violate index 499 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 96
+    },
+    {
+     "comment": "violate index 388 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 97
+    },
+    {
+     "comment": "violate index 379 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 98
+    },
+    {
+     "comment": "violate index 465 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 99
+    },
+    {
+     "comment": "violate index 749 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 101
+    },
+    {
+     "comment": "violate index 618 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 102
+    },
+    {
+     "comment": "violate index 686 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 103
+    },
+    {
+     "comment": "violate index 763 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 104
+    },
+    {
+     "comment": "violate index 728 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 105
+    },
+    {
+     "comment": "violate index 542 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 106
+    },
+    {
+     "comment": "violate index 553 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 108
+    },
+    {
+     "comment": "violate index 767 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 109
+    },
+    {
+     "comment": "violate index 736 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 110
+    },
+    {
+     "comment": "violate index 851 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 111
+    },
+    {
+     "comment": "violate index 986 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 112
+    },
+    {
+     "comment": "violate index 1010 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 113
+    },
+    {
+     "comment": "violate index 793 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 114
+    },
+    {
+     "comment": "violate index 825 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 115
+    },
+    {
+     "comment": "violate index 768 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 116
+    },
+    {
+     "comment": "violate index 884 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 117
+    },
+    {
+     "comment": "violate index 1015 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 118
+    },
+    {
+     "comment": "violate index 966 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 120
+    },
+    {
+     "comment": "index 0 is exactly gamma1 - tau*eta",
+     "flags": [
+      "BoundaryCondition",
+      "InfinityNormViolation"
+     ],
+     "tc_id": 125
+    },
+    {
+     "comment": "index 255 is exactly -(gamma1 - tau*eta)",
+     "flags": [
+      "BoundaryCondition",
+      "InfinityNormViolation"
+     ],
+     "tc_id": 126
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg08.z-inf-norm",
+   "operator": "neutralize",
+   "param_set": "ML-DSA-65",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 41,
+   "native_killers": 41,
+   "native_killing_cases": [
+    {
+     "comment": "violate index 73 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 84
+    },
+    {
+     "comment": "violate index 47 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 85
+    },
+    {
+     "comment": "violate index 225 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 86
+    },
+    {
+     "comment": "violate index 94 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 87
+    },
+    {
+     "comment": "violate index 201 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 88
+    },
+    {
+     "comment": "violate index 1 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 90
+    },
+    {
+     "comment": "violate index 155 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 91
+    },
+    {
+     "comment": "violate index 76 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 92
+    },
+    {
+     "comment": "violate index 72 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 93
+    },
+    {
+     "comment": "violate index 411 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 94
+    },
+    {
+     "comment": "violate index 493 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 95
+    },
+    {
+     "comment": "violate index 390 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 97
+    },
+    {
+     "comment": "violate index 458 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 98
+    },
+    {
+     "comment": "violate index 260 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 99
+    },
+    {
+     "comment": "violate index 302 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 102
+    },
+    {
+     "comment": "violate index 469 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 103
+    },
+    {
+     "comment": "violate index 594 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 104
+    },
+    {
+     "comment": "violate index 554 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 106
+    },
+    {
+     "comment": "violate index 515 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 109
+    },
+    {
+     "comment": "violate index 645 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 110
+    },
+    {
+     "comment": "violate index 635 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 111
+    },
+    {
+     "comment": "violate index 524 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 112
+    },
+    {
+     "comment": "violate index 671 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 113
+    },
+    {
+     "comment": "violate index 876 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 114
+    },
+    {
+     "comment": "violate index 814 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 115
+    },
+    {
+     "comment": "violate index 859 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 116
+    },
+    {
+     "comment": "violate index 811 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 117
+    },
+    {
+     "comment": "violate index 955 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 118
+    },
+    {
+     "comment": "violate index 791 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 120
+    },
+    {
+     "comment": "violate index 955 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 121
+    },
+    {
+     "comment": "violate index 1000 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 122
+    },
+    {
+     "comment": "violate index 1061 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 124
+    },
+    {
+     "comment": "violate index 1035 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 125
+    },
+    {
+     "comment": "violate index 1087 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 126
+    },
+    {
+     "comment": "violate index 1161 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 127
+    },
+    {
+     "comment": "violate index 1164 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 128
+    },
+    {
+     "comment": "violate index 1253 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 129
+    },
+    {
+     "comment": "violate index 1099 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 130
+    },
+    {
+     "comment": "violate index 1050 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 131
+    },
+    {
+     "comment": "violate index 1155 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 132
+    },
+    {
+     "comment": "index 255 is exactly -(gamma1 - tau*eta)",
+     "flags": [
+      "BoundaryCondition",
+      "InfinityNormViolation"
+     ],
+     "tc_id": 139
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg08.z-inf-norm",
+   "operator": "neutralize",
+   "param_set": "ML-DSA-87",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 49,
+   "native_killers": 49,
+   "native_killing_cases": [
+    {
+     "comment": "violate index 40 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 79
+    },
+    {
+     "comment": "violate index 153 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 80
+    },
+    {
+     "comment": "violate index 210 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 81
+    },
+    {
+     "comment": "violate index 40 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 82
+    },
+    {
+     "comment": "violate index 245 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 83
+    },
+    {
+     "comment": "violate index 224 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 84
+    },
+    {
+     "comment": "violate index 12 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 85
+    },
+    {
+     "comment": "violate index 156 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 86
+    },
+    {
+     "comment": "violate index 299 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 87
+    },
+    {
+     "comment": "violate index 349 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 88
+    },
+    {
+     "comment": "violate index 472 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 89
+    },
+    {
+     "comment": "violate index 340 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 90
+    },
+    {
+     "comment": "violate index 466 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 91
+    },
+    {
+     "comment": "violate index 357 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 92
+    },
+    {
+     "comment": "violate index 503 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 93
+    },
+    {
+     "comment": "violate index 321 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 94
+    },
+    {
+     "comment": "violate index 472 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 95
+    },
+    {
+     "comment": "violate index 372 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 96
+    },
+    {
+     "comment": "violate index 661 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 98
+    },
+    {
+     "comment": "violate index 716 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 99
+    },
+    {
+     "comment": "violate index 589 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 101
+    },
+    {
+     "comment": "violate index 662 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 102
+    },
+    {
+     "comment": "violate index 753 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 105
+    },
+    {
+     "comment": "violate index 669 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 106
+    },
+    {
+     "comment": "violate index 943 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 108
+    },
+    {
+     "comment": "violate index 810 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 109
+    },
+    {
+     "comment": "violate index 983 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 110
+    },
+    {
+     "comment": "violate index 1227 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 117
+    },
+    {
+     "comment": "violate index 1133 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 118
+    },
+    {
+     "comment": "violate index 1253 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 119
+    },
+    {
+     "comment": "violate index 1034 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 121
+    },
+    {
+     "comment": "violate index 1260 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 123
+    },
+    {
+     "comment": "violate index 1032 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 125
+    },
+    {
+     "comment": "violate index 1158 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 126
+    },
+    {
+     "comment": "violate index 1440 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 127
+    },
+    {
+     "comment": "violate index 1373 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 130
+    },
+    {
+     "comment": "violate index 1327 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 131
+    },
+    {
+     "comment": "violate index 1502 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 132
+    },
+    {
+     "comment": "violate index 1362 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 134
+    },
+    {
+     "comment": "violate index 1610 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 138
+    },
+    {
+     "comment": "violate index 1593 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 140
+    },
+    {
+     "comment": "violate index 1740 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 141
+    },
+    {
+     "comment": "violate index 1646 in the negative direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 142
+    },
+    {
+     "comment": "violate index 1548 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 143
+    },
+    {
+     "comment": "violate index 1629 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 144
+    },
+    {
+     "comment": "violate index 1609 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 145
+    },
+    {
+     "comment": "violate index 1772 in the positive direction",
+     "flags": [
+      "InfinityNormViolation"
+     ],
+     "tc_id": 146
+    },
+    {
+     "comment": "index 0 is exactly gamma1 - tau*eta",
+     "flags": [
+      "BoundaryCondition",
+      "InfinityNormViolation"
+     ],
+     "tc_id": 151
+    },
+    {
+     "comment": "index 255 is exactly -(gamma1 - tau*eta)",
+     "flags": [
+      "BoundaryCondition",
+      "InfinityNormViolation"
+     ],
+     "tc_id": 152
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg08.z-inf-norm",
+   "operator": "strengthen",
+   "param_set": "ML-DSA-44",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 1,
+   "native_killers": 1,
+   "native_killing_cases": [
+    {
+     "comment": "z_max below the limit",
+     "flags": [
+      "BoundaryCondition",
+      "ValidSignature"
+     ],
+     "tc_id": 56
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg08.z-inf-norm",
+   "operator": "strengthen",
+   "param_set": "ML-DSA-65",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 1,
+   "native_killers": 1,
+   "native_killing_cases": [
+    {
+     "comment": "z_max below the limit",
+     "flags": [
+      "BoundaryCondition",
+      "ValidSignature"
+     ],
+     "tc_id": 61
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg08.z-inf-norm",
+   "operator": "strengthen",
+   "param_set": "ML-DSA-87",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 2,
+   "native_killers": 2,
+   "native_killing_cases": [
+    {
+     "comment": "z_max below the limit",
+     "flags": [
+      "BoundaryCondition",
+      "ValidSignature"
+     ],
+     "tc_id": 54
+    },
+    {
+     "comment": "valid signature wrongly rejected by a verifier that omits a reduction in the verification NTT path",
+     "flags": [
+      "MissingReduction"
+     ],
+     "tc_id": 240
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg21.hint-ordering",
+   "operator": "wrong-operator",
+   "param_set": "ML-DSA-44",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 1,
+   "native_killers": 1,
+   "native_killing_cases": [
+    {
+     "comment": "signature with a repeated hint",
+     "flags": [
+      "InvalidHintsEncoding"
+     ],
+     "tc_id": 18
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg21.hint-ordering",
+   "operator": "wrong-operator",
+   "param_set": "ML-DSA-65",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 1,
+   "native_killers": 1,
+   "native_killing_cases": [
+    {
+     "comment": "signature with a repeated hint",
+     "flags": [
+      "InvalidHintsEncoding"
+     ],
+     "tc_id": 19
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg21.hint-ordering",
+   "operator": "wrong-operator",
+   "param_set": "ML-DSA-87",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 1,
+   "native_killers": 1,
+   "native_killing_cases": [
+    {
+     "comment": "signature with a repeated hint",
+     "flags": [
+      "InvalidHintsEncoding"
+     ],
+     "tc_id": 21
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg21.hint-trailing-zeros",
+   "operator": "neutralize",
+   "param_set": "ML-DSA-44",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 1,
+   "native_killers": 1,
+   "native_killing_cases": [
+    {
+     "comment": "signature with non-zero padding in hints",
+     "flags": [
+      "InvalidHintsEncoding"
+     ],
+     "tc_id": 17
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg21.hint-trailing-zeros",
+   "operator": "neutralize",
+   "param_set": "ML-DSA-65",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 1,
+   "native_killers": 1,
+   "native_killing_cases": [
+    {
+     "comment": "signature with non-zero padding in hints",
+     "flags": [
+      "InvalidHintsEncoding"
+     ],
+     "tc_id": 18
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg21.hint-trailing-zeros",
+   "operator": "neutralize",
+   "param_set": "ML-DSA-87",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 1,
+   "native_killers": 1,
+   "native_killing_cases": [
+    {
+     "comment": "signature with non-zero padding in hints",
+     "flags": [
+      "InvalidHintsEncoding"
+     ],
+     "tc_id": 20
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg21.hint-weight",
+   "operator": "neutralize",
+   "param_set": "ML-DSA-44",
+   "python": "KILLED",
+   "native": "SURVIVED",
+   "agree": false,
+   "python_killers": 1,
+   "native_killers": 0,
+   "native_killing_cases": []
+  },
+  {
+   "clause_id": "fips204.alg21.hint-weight",
+   "operator": "neutralize",
+   "param_set": "ML-DSA-65",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 2,
+   "native_killers": 1,
+   "native_killing_cases": [
+    {
+     "comment": "invalid: signature with \u03c9+1 hints, encoded so the extra hint overlaps with limits[0]",
+     "flags": [
+      "InvalidHintsEncoding"
+     ],
+     "tc_id": 160
+    }
+   ]
+  },
+  {
+   "clause_id": "fips204.alg21.hint-weight",
+   "operator": "neutralize",
+   "param_set": "ML-DSA-87",
+   "python": "KILLED",
+   "native": "KILLED",
+   "agree": true,
+   "python_killers": 2,
+   "native_killers": 1,
+   "native_killing_cases": [
+    {
+     "comment": "invalid: signature with \u03c9+1 hints, encoded so the extra hint overlaps with limits[0]",
+     "flags": [
+      "InvalidHintsEncoding"
+     ],
+     "tc_id": 173
+    }
+   ]
+  }
+ ]
+}

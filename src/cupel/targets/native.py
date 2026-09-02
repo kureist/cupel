@@ -63,6 +63,13 @@ TARGETS = {
             "ML-DSA-65": "test/build/mldsa65/bin/acvp_mldsa65",
             "ML-DSA-87": "test/build/mldsa87/bin/acvp_mldsa87",
         },
+        # The community driver for this arm drives the same ACVP binaries the
+        # per-case replay drives, so the differential differs from the
+        # published-vector replay in its input and in nothing else. The make
+        # target is `acvp` for the same reason: no second binary to build.
+        "community_driver": "cupel_community.py",
+        "community_source": "mldsa_native_community.py",
+        "community_make_target": "acvp",
         "kind": "make",
         "dirs": ("ML-DSA-keyGen-FIPS204", "ML-DSA-sigGen-FIPS204",
                  "ML-DSA-sigGen-FIPS204-tr1", "ML-DSA-sigVer-FIPS204"),
