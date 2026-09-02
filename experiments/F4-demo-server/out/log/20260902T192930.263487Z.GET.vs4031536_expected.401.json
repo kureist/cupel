@@ -1,0 +1,8 @@
+[
+ {
+  "acvVersion": "1.0"
+ },
+ {
+  "error": "The provided JWT expired at 2026-09-02 19:18:16Z and is no longer valid. The JWT claims may be refreshed through the renewal process described in the specification."
+ }
+]
