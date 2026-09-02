@@ -1,0 +1,4 @@
+ML-DSA KeyGen cupel: PASS= 75  FAIL= 0
+ML-DSA SigGen cupel: PASS= 360  FAIL= 0
+ML-DSA SigVer cupel: PASS= 180  FAIL= 0
+cupel-driver: TOTAL FAIL = 0

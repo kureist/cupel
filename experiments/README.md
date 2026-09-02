@@ -24,7 +24,7 @@ Evidence gathered after the USENIX Security '27 Cycle 1 submission (final PDF
 |---|---|---|---|
 | F10 | were predictions registered before verdicts, within and across lineages? | done 2026-09-02: within a lineage always (166 before, 33 same commit, 0 after); the baseline pins' expected tables were transcribed after their verdicts (34 cells); Python registrations postdate native verdicts throughout | `F10-registration-order/out/` |
 | F1 | does the community corpus kill the mldsa-native mutants as it kills the Python ones? | done 2026-09-02: 20 of 21 rows killed, sentinel dead everywhere, zero malformed; hint-weight survives at ML-DSA-44 where the Python arm died, a decoder-structure difference; four native mutants the ACVP series never kills are killed by the community set | `F1-differential-mldsa-native/out/` |
-| F7 | why does the Python sentinel survive at the two oldest pins? | planned | `F7-voided-sentinels/out/` |
+| F7 | why does the Python sentinel survive at the two oldest pins? | done 2026-09-02: the vendored harness dispatches on `signatureInterface`, absent before v1.1.0.38, so it skips all 45 sigVer cases and exits 0 at both pins on both builds; the control pin kills the sentinel; `n_cases_replayed` is the census figure, not the run's | `F7-voided-sentinels/out/` |
 | F2 | do the nine rejected hint-weight candidates separate the native mutant, and what witness exists? | planned | `F2-hint-weight-witness/out/` |
 | F3 | what does the matrix look like with the commitment hash as a column? | planned | `F3-commitment-hash-view/out/` |
 

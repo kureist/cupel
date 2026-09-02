@@ -1,0 +1,181 @@
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - hint", "tc_id": 1}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - z", "tc_id": 2}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified message", "tc_id": 3}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - z", "tc_id": 4}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - hint", "tc_id": 5}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified message", "tc_id": 6}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-44", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 7}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-44", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 8}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - hint", "tc_id": 9}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - commitment", "tc_id": 10}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - commitment", "tc_id": 11}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-44", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 12}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - commitment", "tc_id": 13}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - z", "tc_id": 14}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified message", "tc_id": 15}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - z", "tc_id": 16}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - hint", "tc_id": 17}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-44", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 18}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - commitment", "tc_id": 19}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-44", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 20}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - commitment", "tc_id": 21}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - commitment", "tc_id": 22}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - z", "tc_id": 23}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-44", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 24}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - hint", "tc_id": 25}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified message", "tc_id": 26}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - hint", "tc_id": 27}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified message", "tc_id": 28}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - z", "tc_id": 29}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified message", "tc_id": 30}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - z", "tc_id": 31}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - z", "tc_id": 32}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-65", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 33}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - hint", "tc_id": 34}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified message", "tc_id": 35}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - hint", "tc_id": 36}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-65", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 37}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified message", "tc_id": 38}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - hint", "tc_id": 39}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - commitment", "tc_id": 40}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - z", "tc_id": 41}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-65", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 42}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified message", "tc_id": 43}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - commitment", "tc_id": 44}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - commitment", "tc_id": 45}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - commitment", "tc_id": 46}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified message", "tc_id": 47}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - commitment", "tc_id": 48}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - z", "tc_id": 49}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-65", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 50}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - commitment", "tc_id": 51}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - z", "tc_id": 52}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - hint", "tc_id": 53}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-65", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 54}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - hint", "tc_id": 55}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - z", "tc_id": 56}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - hint", "tc_id": 57}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified message", "tc_id": 58}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-65", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 59}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified message", "tc_id": 60}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - commitment", "tc_id": 61}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - hint", "tc_id": 62}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - z", "tc_id": 63}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified message", "tc_id": 64}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-87", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 65}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - hint", "tc_id": 66}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - z", "tc_id": 67}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - commitment", "tc_id": 68}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - z", "tc_id": 69}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-87", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 70}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - commitment", "tc_id": 71}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified message", "tc_id": 72}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-87", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 73}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified message", "tc_id": 74}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - hint", "tc_id": 75}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-87", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 76}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-87", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 77}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - hint", "tc_id": 78}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - z", "tc_id": 79}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - commitment", "tc_id": 80}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - hint", "tc_id": 81}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified message", "tc_id": 82}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - z", "tc_id": 83}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - z", "tc_id": 84}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified message", "tc_id": 85}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - commitment", "tc_id": 86}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - hint", "tc_id": 87}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-87", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 88}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - commitment", "tc_id": 89}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified message", "tc_id": 90}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified message", "tc_id": 91}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified message", "tc_id": 92}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - z", "tc_id": 93}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified message", "tc_id": 94}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - hint", "tc_id": 95}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - commitment", "tc_id": 96}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - z", "tc_id": 97}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-44", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 98}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - commitment", "tc_id": 99}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-44", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 100}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - hint", "tc_id": 101}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - commitment", "tc_id": 102}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - hint", "tc_id": 103}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - z", "tc_id": 104}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-44", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 105}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - z", "tc_id": 106}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-44", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 107}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - commitment", "tc_id": 108}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified message", "tc_id": 109}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-44", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 110}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - z", "tc_id": 111}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - commitment", "tc_id": 112}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - hint", "tc_id": 113}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified message", "tc_id": 114}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - hint", "tc_id": 115}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified message", "tc_id": 116}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - commitment", "tc_id": 117}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-44", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 118}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - hint", "tc_id": 119}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-44", "raised": null, "reason": "modified signature - z", "tc_id": 120}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified message", "tc_id": 121}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - commitment", "tc_id": 122}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - z", "tc_id": 123}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - hint", "tc_id": 124}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - commitment", "tc_id": 125}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - hint", "tc_id": 126}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified message", "tc_id": 127}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-65", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 128}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - commitment", "tc_id": 129}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - z", "tc_id": 130}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - z", "tc_id": 131}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-65", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 132}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified message", "tc_id": 133}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - hint", "tc_id": 134}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-65", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 135}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-65", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 136}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - z", "tc_id": 137}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-65", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 138}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - hint", "tc_id": 139}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - hint", "tc_id": 140}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - hint", "tc_id": 141}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified message", "tc_id": 142}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-65", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 143}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - commitment", "tc_id": 144}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - commitment", "tc_id": 145}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified message", "tc_id": 146}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - commitment", "tc_id": 147}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - z", "tc_id": 148}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified message", "tc_id": 149}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-65", "raised": null, "reason": "modified signature - z", "tc_id": 150}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-87", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 151}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - hint", "tc_id": 152}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - z", "tc_id": 153}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - hint", "tc_id": 154}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - z", "tc_id": 155}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified message", "tc_id": 156}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - commitment", "tc_id": 157}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - commitment", "tc_id": 158}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified message", "tc_id": 159}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-87", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 160}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - hint", "tc_id": 161}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - commitment", "tc_id": 162}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-87", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 163}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - z", "tc_id": 164}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified message", "tc_id": 165}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - hint", "tc_id": 166}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-87", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 167}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified message", "tc_id": 168}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - z", "tc_id": 169}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - commitment", "tc_id": 170}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - commitment", "tc_id": 171}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - z", "tc_id": 172}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - hint", "tc_id": 173}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified message", "tc_id": 174}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - hint", "tc_id": 175}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-87", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 176}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified message", "tc_id": 177}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - commitment", "tc_id": 178}
+cupel-percase: {"expected_pass": true, "observed_pass": true, "param_set": "ML-DSA-87", "raised": null, "reason": "valid signature and message - signature should verify successfully", "tc_id": 179}
+cupel-percase: {"expected_pass": false, "observed_pass": false, "param_set": "ML-DSA-87", "raised": null, "reason": "modified signature - z", "tc_id": 180}
+cupel-percase: {"n_cases": 180, "n_mismatches": 0, "n_skipped": 0, "summary": true}

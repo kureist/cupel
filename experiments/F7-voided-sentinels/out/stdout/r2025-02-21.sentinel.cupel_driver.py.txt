@@ -1,0 +1,325 @@
+ML-DSA KeyGen cupel: PASS= 75  FAIL= 0
+ML-DSA SigGen cupel: PASS= 360  FAIL= 0
+ML-DSA-44 SigVer/2 res ref= False
+ML-DSA-44 SigVer/2 res got= True
+ML-DSA-44 SigVer/2 modified signature - z
+ML-DSA-44 SigVer/3 res ref= False
+ML-DSA-44 SigVer/3 res got= True
+ML-DSA-44 SigVer/3 modified message
+ML-DSA-44 SigVer/4 res ref= False
+ML-DSA-44 SigVer/4 res got= True
+ML-DSA-44 SigVer/4 modified signature - z
+ML-DSA-44 SigVer/6 res ref= False
+ML-DSA-44 SigVer/6 res got= True
+ML-DSA-44 SigVer/6 modified message
+ML-DSA-44 SigVer/10 res ref= False
+ML-DSA-44 SigVer/10 res got= True
+ML-DSA-44 SigVer/10 modified signature - commitment
+ML-DSA-44 SigVer/11 res ref= False
+ML-DSA-44 SigVer/11 res got= True
+ML-DSA-44 SigVer/11 modified signature - commitment
+ML-DSA-44 SigVer/13 res ref= False
+ML-DSA-44 SigVer/13 res got= True
+ML-DSA-44 SigVer/13 modified signature - commitment
+ML-DSA-44 SigVer/14 res ref= False
+ML-DSA-44 SigVer/14 res got= True
+ML-DSA-44 SigVer/14 modified signature - z
+ML-DSA-44 SigVer/15 res ref= False
+ML-DSA-44 SigVer/15 res got= True
+ML-DSA-44 SigVer/15 modified message
+ML-DSA-44 SigVer/16 res ref= False
+ML-DSA-44 SigVer/16 res got= True
+ML-DSA-44 SigVer/16 modified signature - z
+ML-DSA-44 SigVer/19 res ref= False
+ML-DSA-44 SigVer/19 res got= True
+ML-DSA-44 SigVer/19 modified signature - commitment
+ML-DSA-44 SigVer/21 res ref= False
+ML-DSA-44 SigVer/21 res got= True
+ML-DSA-44 SigVer/21 modified signature - commitment
+ML-DSA-44 SigVer/22 res ref= False
+ML-DSA-44 SigVer/22 res got= True
+ML-DSA-44 SigVer/22 modified signature - commitment
+ML-DSA-44 SigVer/23 res ref= False
+ML-DSA-44 SigVer/23 res got= True
+ML-DSA-44 SigVer/23 modified signature - z
+ML-DSA-44 SigVer/26 res ref= False
+ML-DSA-44 SigVer/26 res got= True
+ML-DSA-44 SigVer/26 modified message
+ML-DSA-44 SigVer/28 res ref= False
+ML-DSA-44 SigVer/28 res got= True
+ML-DSA-44 SigVer/28 modified message
+ML-DSA-44 SigVer/29 res ref= False
+ML-DSA-44 SigVer/29 res got= True
+ML-DSA-44 SigVer/29 modified signature - z
+ML-DSA-44 SigVer/30 res ref= False
+ML-DSA-44 SigVer/30 res got= True
+ML-DSA-44 SigVer/30 modified message
+ML-DSA-65 SigVer/31 res ref= False
+ML-DSA-65 SigVer/31 res got= True
+ML-DSA-65 SigVer/31 modified signature - z
+ML-DSA-65 SigVer/32 res ref= False
+ML-DSA-65 SigVer/32 res got= True
+ML-DSA-65 SigVer/32 modified signature - z
+ML-DSA-65 SigVer/35 res ref= False
+ML-DSA-65 SigVer/35 res got= True
+ML-DSA-65 SigVer/35 modified message
+ML-DSA-65 SigVer/38 res ref= False
+ML-DSA-65 SigVer/38 res got= True
+ML-DSA-65 SigVer/38 modified message
+ML-DSA-65 SigVer/40 res ref= False
+ML-DSA-65 SigVer/40 res got= True
+ML-DSA-65 SigVer/40 modified signature - commitment
+ML-DSA-65 SigVer/41 res ref= False
+ML-DSA-65 SigVer/41 res got= True
+ML-DSA-65 SigVer/41 modified signature - z
+ML-DSA-65 SigVer/43 res ref= False
+ML-DSA-65 SigVer/43 res got= True
+ML-DSA-65 SigVer/43 modified message
+ML-DSA-65 SigVer/44 res ref= False
+ML-DSA-65 SigVer/44 res got= True
+ML-DSA-65 SigVer/44 modified signature - commitment
+ML-DSA-65 SigVer/45 res ref= False
+ML-DSA-65 SigVer/45 res got= True
+ML-DSA-65 SigVer/45 modified signature - commitment
+ML-DSA-65 SigVer/46 res ref= False
+ML-DSA-65 SigVer/46 res got= True
+ML-DSA-65 SigVer/46 modified signature - commitment
+ML-DSA-65 SigVer/47 res ref= False
+ML-DSA-65 SigVer/47 res got= True
+ML-DSA-65 SigVer/47 modified message
+ML-DSA-65 SigVer/48 res ref= False
+ML-DSA-65 SigVer/48 res got= True
+ML-DSA-65 SigVer/48 modified signature - commitment
+ML-DSA-65 SigVer/49 res ref= False
+ML-DSA-65 SigVer/49 res got= True
+ML-DSA-65 SigVer/49 modified signature - z
+ML-DSA-65 SigVer/51 res ref= False
+ML-DSA-65 SigVer/51 res got= True
+ML-DSA-65 SigVer/51 modified signature - commitment
+ML-DSA-65 SigVer/52 res ref= False
+ML-DSA-65 SigVer/52 res got= True
+ML-DSA-65 SigVer/52 modified signature - z
+ML-DSA-65 SigVer/56 res ref= False
+ML-DSA-65 SigVer/56 res got= True
+ML-DSA-65 SigVer/56 modified signature - z
+ML-DSA-65 SigVer/58 res ref= False
+ML-DSA-65 SigVer/58 res got= True
+ML-DSA-65 SigVer/58 modified message
+ML-DSA-65 SigVer/60 res ref= False
+ML-DSA-65 SigVer/60 res got= True
+ML-DSA-65 SigVer/60 modified message
+ML-DSA-87 SigVer/61 res ref= False
+ML-DSA-87 SigVer/61 res got= True
+ML-DSA-87 SigVer/61 modified signature - commitment
+ML-DSA-87 SigVer/63 res ref= False
+ML-DSA-87 SigVer/63 res got= True
+ML-DSA-87 SigVer/63 modified signature - z
+ML-DSA-87 SigVer/64 res ref= False
+ML-DSA-87 SigVer/64 res got= True
+ML-DSA-87 SigVer/64 modified message
+ML-DSA-87 SigVer/67 res ref= False
+ML-DSA-87 SigVer/67 res got= True
+ML-DSA-87 SigVer/67 modified signature - z
+ML-DSA-87 SigVer/68 res ref= False
+ML-DSA-87 SigVer/68 res got= True
+ML-DSA-87 SigVer/68 modified signature - commitment
+ML-DSA-87 SigVer/69 res ref= False
+ML-DSA-87 SigVer/69 res got= True
+ML-DSA-87 SigVer/69 modified signature - z
+ML-DSA-87 SigVer/71 res ref= False
+ML-DSA-87 SigVer/71 res got= True
+ML-DSA-87 SigVer/71 modified signature - commitment
+ML-DSA-87 SigVer/72 res ref= False
+ML-DSA-87 SigVer/72 res got= True
+ML-DSA-87 SigVer/72 modified message
+ML-DSA-87 SigVer/74 res ref= False
+ML-DSA-87 SigVer/74 res got= True
+ML-DSA-87 SigVer/74 modified message
+ML-DSA-87 SigVer/79 res ref= False
+ML-DSA-87 SigVer/79 res got= True
+ML-DSA-87 SigVer/79 modified signature - z
+ML-DSA-87 SigVer/80 res ref= False
+ML-DSA-87 SigVer/80 res got= True
+ML-DSA-87 SigVer/80 modified signature - commitment
+ML-DSA-87 SigVer/82 res ref= False
+ML-DSA-87 SigVer/82 res got= True
+ML-DSA-87 SigVer/82 modified message
+ML-DSA-87 SigVer/83 res ref= False
+ML-DSA-87 SigVer/83 res got= True
+ML-DSA-87 SigVer/83 modified signature - z
+ML-DSA-87 SigVer/84 res ref= False
+ML-DSA-87 SigVer/84 res got= True
+ML-DSA-87 SigVer/84 modified signature - z
+ML-DSA-87 SigVer/85 res ref= False
+ML-DSA-87 SigVer/85 res got= True
+ML-DSA-87 SigVer/85 modified message
+ML-DSA-87 SigVer/86 res ref= False
+ML-DSA-87 SigVer/86 res got= True
+ML-DSA-87 SigVer/86 modified signature - commitment
+ML-DSA-87 SigVer/89 res ref= False
+ML-DSA-87 SigVer/89 res got= True
+ML-DSA-87 SigVer/89 modified signature - commitment
+ML-DSA-87 SigVer/90 res ref= False
+ML-DSA-87 SigVer/90 res got= True
+ML-DSA-87 SigVer/90 modified message
+ML-DSA-44 SigVer/91 res ref= False
+ML-DSA-44 SigVer/91 res got= True
+ML-DSA-44 SigVer/91 modified message
+ML-DSA-44 SigVer/92 res ref= False
+ML-DSA-44 SigVer/92 res got= True
+ML-DSA-44 SigVer/92 modified message
+ML-DSA-44 SigVer/93 res ref= False
+ML-DSA-44 SigVer/93 res got= True
+ML-DSA-44 SigVer/93 modified signature - z
+ML-DSA-44 SigVer/94 res ref= False
+ML-DSA-44 SigVer/94 res got= True
+ML-DSA-44 SigVer/94 modified message
+ML-DSA-44 SigVer/96 res ref= False
+ML-DSA-44 SigVer/96 res got= True
+ML-DSA-44 SigVer/96 modified signature - commitment
+ML-DSA-44 SigVer/97 res ref= False
+ML-DSA-44 SigVer/97 res got= True
+ML-DSA-44 SigVer/97 modified signature - z
+ML-DSA-44 SigVer/99 res ref= False
+ML-DSA-44 SigVer/99 res got= True
+ML-DSA-44 SigVer/99 modified signature - commitment
+ML-DSA-44 SigVer/102 res ref= False
+ML-DSA-44 SigVer/102 res got= True
+ML-DSA-44 SigVer/102 modified signature - commitment
+ML-DSA-44 SigVer/104 res ref= False
+ML-DSA-44 SigVer/104 res got= True
+ML-DSA-44 SigVer/104 modified signature - z
+ML-DSA-44 SigVer/106 res ref= False
+ML-DSA-44 SigVer/106 res got= True
+ML-DSA-44 SigVer/106 modified signature - z
+ML-DSA-44 SigVer/108 res ref= False
+ML-DSA-44 SigVer/108 res got= True
+ML-DSA-44 SigVer/108 modified signature - commitment
+ML-DSA-44 SigVer/109 res ref= False
+ML-DSA-44 SigVer/109 res got= True
+ML-DSA-44 SigVer/109 modified message
+ML-DSA-44 SigVer/111 res ref= False
+ML-DSA-44 SigVer/111 res got= True
+ML-DSA-44 SigVer/111 modified signature - z
+ML-DSA-44 SigVer/112 res ref= False
+ML-DSA-44 SigVer/112 res got= True
+ML-DSA-44 SigVer/112 modified signature - commitment
+ML-DSA-44 SigVer/114 res ref= False
+ML-DSA-44 SigVer/114 res got= True
+ML-DSA-44 SigVer/114 modified message
+ML-DSA-44 SigVer/116 res ref= False
+ML-DSA-44 SigVer/116 res got= True
+ML-DSA-44 SigVer/116 modified message
+ML-DSA-44 SigVer/117 res ref= False
+ML-DSA-44 SigVer/117 res got= True
+ML-DSA-44 SigVer/117 modified signature - commitment
+ML-DSA-44 SigVer/120 res ref= False
+ML-DSA-44 SigVer/120 res got= True
+ML-DSA-44 SigVer/120 modified signature - z
+ML-DSA-65 SigVer/121 res ref= False
+ML-DSA-65 SigVer/121 res got= True
+ML-DSA-65 SigVer/121 modified message
+ML-DSA-65 SigVer/122 res ref= False
+ML-DSA-65 SigVer/122 res got= True
+ML-DSA-65 SigVer/122 modified signature - commitment
+ML-DSA-65 SigVer/123 res ref= False
+ML-DSA-65 SigVer/123 res got= True
+ML-DSA-65 SigVer/123 modified signature - z
+ML-DSA-65 SigVer/125 res ref= False
+ML-DSA-65 SigVer/125 res got= True
+ML-DSA-65 SigVer/125 modified signature - commitment
+ML-DSA-65 SigVer/127 res ref= False
+ML-DSA-65 SigVer/127 res got= True
+ML-DSA-65 SigVer/127 modified message
+ML-DSA-65 SigVer/129 res ref= False
+ML-DSA-65 SigVer/129 res got= True
+ML-DSA-65 SigVer/129 modified signature - commitment
+ML-DSA-65 SigVer/130 res ref= False
+ML-DSA-65 SigVer/130 res got= True
+ML-DSA-65 SigVer/130 modified signature - z
+ML-DSA-65 SigVer/131 res ref= False
+ML-DSA-65 SigVer/131 res got= True
+ML-DSA-65 SigVer/131 modified signature - z
+ML-DSA-65 SigVer/133 res ref= False
+ML-DSA-65 SigVer/133 res got= True
+ML-DSA-65 SigVer/133 modified message
+ML-DSA-65 SigVer/137 res ref= False
+ML-DSA-65 SigVer/137 res got= True
+ML-DSA-65 SigVer/137 modified signature - z
+ML-DSA-65 SigVer/142 res ref= False
+ML-DSA-65 SigVer/142 res got= True
+ML-DSA-65 SigVer/142 modified message
+ML-DSA-65 SigVer/144 res ref= False
+ML-DSA-65 SigVer/144 res got= True
+ML-DSA-65 SigVer/144 modified signature - commitment
+ML-DSA-65 SigVer/145 res ref= False
+ML-DSA-65 SigVer/145 res got= True
+ML-DSA-65 SigVer/145 modified signature - commitment
+ML-DSA-65 SigVer/146 res ref= False
+ML-DSA-65 SigVer/146 res got= True
+ML-DSA-65 SigVer/146 modified message
+ML-DSA-65 SigVer/147 res ref= False
+ML-DSA-65 SigVer/147 res got= True
+ML-DSA-65 SigVer/147 modified signature - commitment
+ML-DSA-65 SigVer/148 res ref= False
+ML-DSA-65 SigVer/148 res got= True
+ML-DSA-65 SigVer/148 modified signature - z
+ML-DSA-65 SigVer/149 res ref= False
+ML-DSA-65 SigVer/149 res got= True
+ML-DSA-65 SigVer/149 modified message
+ML-DSA-65 SigVer/150 res ref= False
+ML-DSA-65 SigVer/150 res got= True
+ML-DSA-65 SigVer/150 modified signature - z
+ML-DSA-87 SigVer/153 res ref= False
+ML-DSA-87 SigVer/153 res got= True
+ML-DSA-87 SigVer/153 modified signature - z
+ML-DSA-87 SigVer/156 res ref= False
+ML-DSA-87 SigVer/156 res got= True
+ML-DSA-87 SigVer/156 modified message
+ML-DSA-87 SigVer/157 res ref= False
+ML-DSA-87 SigVer/157 res got= True
+ML-DSA-87 SigVer/157 modified signature - commitment
+ML-DSA-87 SigVer/158 res ref= False
+ML-DSA-87 SigVer/158 res got= True
+ML-DSA-87 SigVer/158 modified signature - commitment
+ML-DSA-87 SigVer/159 res ref= False
+ML-DSA-87 SigVer/159 res got= True
+ML-DSA-87 SigVer/159 modified message
+ML-DSA-87 SigVer/162 res ref= False
+ML-DSA-87 SigVer/162 res got= True
+ML-DSA-87 SigVer/162 modified signature - commitment
+ML-DSA-87 SigVer/164 res ref= False
+ML-DSA-87 SigVer/164 res got= True
+ML-DSA-87 SigVer/164 modified signature - z
+ML-DSA-87 SigVer/165 res ref= False
+ML-DSA-87 SigVer/165 res got= True
+ML-DSA-87 SigVer/165 modified message
+ML-DSA-87 SigVer/168 res ref= False
+ML-DSA-87 SigVer/168 res got= True
+ML-DSA-87 SigVer/168 modified message
+ML-DSA-87 SigVer/169 res ref= False
+ML-DSA-87 SigVer/169 res got= True
+ML-DSA-87 SigVer/169 modified signature - z
+ML-DSA-87 SigVer/170 res ref= False
+ML-DSA-87 SigVer/170 res got= True
+ML-DSA-87 SigVer/170 modified signature - commitment
+ML-DSA-87 SigVer/171 res ref= False
+ML-DSA-87 SigVer/171 res got= True
+ML-DSA-87 SigVer/171 modified signature - commitment
+ML-DSA-87 SigVer/172 res ref= False
+ML-DSA-87 SigVer/172 res got= True
+ML-DSA-87 SigVer/172 modified signature - z
+ML-DSA-87 SigVer/174 res ref= False
+ML-DSA-87 SigVer/174 res got= True
+ML-DSA-87 SigVer/174 modified message
+ML-DSA-87 SigVer/177 res ref= False
+ML-DSA-87 SigVer/177 res got= True
+ML-DSA-87 SigVer/177 modified message
+ML-DSA-87 SigVer/178 res ref= False
+ML-DSA-87 SigVer/178 res got= True
+ML-DSA-87 SigVer/178 modified signature - commitment
+ML-DSA-87 SigVer/180 res ref= False
+ML-DSA-87 SigVer/180 res got= True
+ML-DSA-87 SigVer/180 modified signature - z
+ML-DSA SigVer cupel: PASS= 73  FAIL= 107
+cupel-driver: TOTAL FAIL = 107
