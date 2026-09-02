@@ -22,7 +22,7 @@ Evidence gathered after the USENIX Security '27 Cycle 1 submission (final PDF
 
 | fill | question | status | outputs |
 |---|---|---|---|
-| F10 | were predictions registered before verdicts, within and across lineages? | planned | `F10-registration-order/out/` |
+| F10 | were predictions registered before verdicts, within and across lineages? | done 2026-09-02: within a lineage always (166 before, 33 same commit, 0 after); the baseline pins' expected tables were transcribed after their verdicts (34 cells); Python registrations postdate native verdicts throughout | `F10-registration-order/out/` |
 | F1 | does the community corpus kill the mldsa-native mutants as it kills the Python ones? | planned | `F1-differential-mldsa-native/out/` |
 | F7 | why does the Python sentinel survive at the two oldest pins? | planned | `F7-voided-sentinels/out/` |
 | F2 | do the nine rejected hint-weight candidates separate the native mutant, and what witness exists? | planned | `F2-hint-weight-witness/out/` |

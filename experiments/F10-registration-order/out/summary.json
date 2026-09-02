@@ -1,0 +1,147 @@
+{
+ "cells": 199,
+ "cross_lineage_blind": [
+  "mldsa-native:fips204.alg08.commitment-hash:neutralize",
+  "mldsa-native:fips204.alg08.z-inf-norm:neutralize",
+  "mldsa-native:fips204.alg08.z-inf-norm:producer",
+  "mldsa-native:fips204.alg21.hint-ordering:neutralize",
+  "mldsa-native:fips204.alg21.hint-trailing-zeros:neutralize",
+  "mldsa-native:fips204.alg21.hint-weight:neutralize"
+ ],
+ "cross_lineage_no_other_verdict": [
+  "mlkem-native:fips203.s7.2.ek-modulus:neutralize",
+  "mlkem-native:fips203.s7.2.ek-modulus:strengthen",
+  "mlkem-native:fips203.s7.3.dk-hash:neutralize",
+  "py-acvp-pqc:fips204.alg21.hint-decode:strengthen"
+ ],
+ "cross_lineage_not_blind": [
+  {
+   "blind_of_other_lineage": false,
+   "clause_id": "fips204.alg08.z-inf-norm",
+   "hours_registered_after_other_verdict": 7.63,
+   "lineage": "native",
+   "mutation_id": "mldsa-native:fips204.alg08.z-inf-norm:strengthen",
+   "other_first_verdict_at": "2026-08-11T09:56:26+08:00",
+   "other_first_verdict_commit": "f3ee8a9",
+   "other_lineage": "python",
+   "prose_at": "2026-08-11T17:34:17+08:00",
+   "prose_commit": "d7975a9"
+  },
+  {
+   "blind_of_other_lineage": false,
+   "clause_id": "fips204.alg21.hint-ordering",
+   "hours_registered_after_other_verdict": 36.41,
+   "lineage": "native",
+   "mutation_id": "mldsa-native:fips204.alg21.hint-ordering:wrong-operator",
+   "other_first_verdict_at": "2026-08-11T10:31:16+08:00",
+   "other_first_verdict_commit": "4a2e3a1",
+   "other_lineage": "python",
+   "prose_at": "2026-08-12T22:55:44+08:00",
+   "prose_commit": "664e156"
+  },
+  {
+   "blind_of_other_lineage": false,
+   "clause_id": "fips204.alg08.commitment-hash",
+   "hours_registered_after_other_verdict": 15.44,
+   "lineage": "python",
+   "mutation_id": "py-acvp-pqc:fips204.alg08.commitment-hash:neutralize",
+   "other_first_verdict_at": "2026-08-10T18:29:52+08:00",
+   "other_first_verdict_commit": "4e3c3da",
+   "other_lineage": "native",
+   "prose_at": "2026-08-11T09:56:26+08:00",
+   "prose_commit": "f3ee8a9"
+  },
+  {
+   "blind_of_other_lineage": false,
+   "clause_id": "fips204.alg08.z-inf-norm",
+   "hours_registered_after_other_verdict": 15.44,
+   "lineage": "python",
+   "mutation_id": "py-acvp-pqc:fips204.alg08.z-inf-norm:neutralize",
+   "other_first_verdict_at": "2026-08-10T18:29:52+08:00",
+   "other_first_verdict_commit": "4e3c3da",
+   "other_lineage": "native",
+   "prose_at": "2026-08-11T09:56:26+08:00",
+   "prose_commit": "f3ee8a9"
+  },
+  {
+   "blind_of_other_lineage": false,
+   "clause_id": "fips204.alg08.z-inf-norm",
+   "hours_registered_after_other_verdict": 16.02,
+   "lineage": "python",
+   "mutation_id": "py-acvp-pqc:fips204.alg08.z-inf-norm:strengthen",
+   "other_first_verdict_at": "2026-08-10T18:29:52+08:00",
+   "other_first_verdict_commit": "4e3c3da",
+   "other_lineage": "native",
+   "prose_at": "2026-08-11T10:31:16+08:00",
+   "prose_commit": "4a2e3a1"
+  },
+  {
+   "blind_of_other_lineage": false,
+   "clause_id": "fips204.alg08.z-inf-norm",
+   "hours_registered_after_other_verdict": 16.02,
+   "lineage": "python",
+   "mutation_id": "py-acvp-pqc:fips204.alg08.z-inf-norm:wrong-constant",
+   "other_first_verdict_at": "2026-08-10T18:29:52+08:00",
+   "other_first_verdict_commit": "4e3c3da",
+   "other_lineage": "native",
+   "prose_at": "2026-08-11T10:31:16+08:00",
+   "prose_commit": "4a2e3a1"
+  },
+  {
+   "blind_of_other_lineage": false,
+   "clause_id": "fips204.alg21.hint-ordering",
+   "hours_registered_after_other_verdict": 15.81,
+   "lineage": "python",
+   "mutation_id": "py-acvp-pqc:fips204.alg21.hint-ordering:wrong-operator",
+   "other_first_verdict_at": "2026-08-10T18:42:40+08:00",
+   "other_first_verdict_commit": "cf09f3d",
+   "other_lineage": "native",
+   "prose_at": "2026-08-11T10:31:16+08:00",
+   "prose_commit": "4a2e3a1"
+  },
+  {
+   "blind_of_other_lineage": false,
+   "clause_id": "fips204.alg21.hint-trailing-zeros",
+   "hours_registered_after_other_verdict": 17.42,
+   "lineage": "python",
+   "mutation_id": "py-acvp-pqc:fips204.alg21.hint-trailing-zeros:neutralize",
+   "other_first_verdict_at": "2026-08-10T18:42:40+08:00",
+   "other_first_verdict_commit": "cf09f3d",
+   "other_lineage": "native",
+   "prose_at": "2026-08-11T12:07:55+08:00",
+   "prose_commit": "ef0a058"
+  },
+  {
+   "blind_of_other_lineage": false,
+   "clause_id": "fips204.alg21.hint-weight",
+   "hours_registered_after_other_verdict": 17.42,
+   "lineage": "python",
+   "mutation_id": "py-acvp-pqc:fips204.alg21.hint-weight:neutralize",
+   "other_first_verdict_at": "2026-08-10T18:42:40+08:00",
+   "other_first_verdict_commit": "cf09f3d",
+   "other_lineage": "native",
+   "prose_at": "2026-08-11T12:07:55+08:00",
+   "prose_commit": "ef0a058"
+  }
+ ],
+ "limits": {
+  "author_equals_committer_date": 100,
+  "commits_touching_mutations": 20,
+  "commits_walked": 100,
+  "history_rewrite_note": true,
+  "signed_commits": 0,
+  "zenodo_anchor_commits": [
+   "95402ce"
+  ]
+ },
+ "prose_order": {
+  "prose_before_verdict": 166,
+  "same_commit": 33
+ },
+ "table_order": {
+  "no_table": 42,
+  "prose_before_verdict": 111,
+  "same_commit": 12,
+  "verdict_before_prose": 34
+ }
+}
