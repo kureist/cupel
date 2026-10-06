@@ -2,7 +2,8 @@
 
 Run 2026-09-02 on branch `revision`, `vendor/py-acvp-pqc` at its pin, offline.
 `run_ctilde.py` flattens every ML-DSA sigGen and sigVer case at all eleven pins
-(8,010 cases) and runs `ctilde_vendored.py` under the substrate's own
+(7,830 cases; this note said 8,010 until 2026-10-07, an addition error, while the
+per-pin output files always held 7,830 rows) and runs `ctilde_vendored.py` under the substrate's own
 interpreter, one process per pin, 24 seconds wall. `build_view.py` binds the
 resulting table into a `Predicate` for `fips204.alg08.commitment-hash`, extends
 `vm.BATTERIES["ML-DSA"]` in memory, replicates `cmd_matrix` release by release
