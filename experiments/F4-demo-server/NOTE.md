@@ -74,3 +74,14 @@ stands for the reproducible record. The server exposes no build identifier;
 the build inference rests on predictions 3 and 6. Prompts carry no reason
 labels, so misattribution cannot be scored on the live set. The C ML-DSA path
 covers the external pure interface only, as in the paper.
+
+## Added 2026-10-07: why the tightened norm check died on the live draw
+
+Item 5 above records the tightened norm check as KILLED on both lineages with one
+valid case rejected, and did not say which case or why. It is ML-DSA-87, group 5,
+tcId 73, an external pure case whose largest response coefficient sits exactly one
+unit inside the bound (distance 1 from gamma1 - beta). At every published state the
+nearest valid verification case sits at least 19 units away
+(`results/boundary_margins.jsonl`). So the strict norm verdict, like the hint-weight
+violation, moved with one random draw. `bin/experiment_tables.py` recomputes the
+distance from the pulled session as `nDemoClosestValidMargin`.
