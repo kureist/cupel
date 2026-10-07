@@ -353,7 +353,7 @@ def numbers_tex(rows: list[dict], cols: list[dict], diff: list[dict]) -> str:
         "nClosestValidMargin": r"verification case|comes closer than|units to the norm",
         "nClosestModZMargin": r"no closer to the bound than|regenerated cases",
         "nMutationAnchors": r"anchor",
-        "nSubstrates": r"substrate",
+        "nSubstrates": r"substrate|implementations",
         "nSurvivingRecordsNewest": r"mutation record",
         "nDiffMldsaMutants": r"ML-DSA mutant",
         "nDiffMldsaNonSentinel": r"non-sentinel",
@@ -639,19 +639,19 @@ def counts_table(rows: list[dict], cols: list[dict]) -> str:
          "data/pins.toml"),
         (f"of those, with a usable verdict ({names})", windows,
          "verdicts.jsonl"),
-        ("clauses the predicate battery models", len({c["clause_id"] for c in cols}),
+        ("checks the violation matrix models", len({c["clause_id"] for c in cols}),
          "columns.jsonl"),
-        ("clause-release cells in the matrix", len(cols), "columns.jsonl"),
-        (f"scored negative cases, newest pin ({', '.join(sorted(scored))})",
+        ("check-release cells in the matrix", len(cols), "columns.jsonl"),
+        (f"scored negative cases, newest state ({', '.join(sorted(scored))})",
          ", ".join(str(scored[a]) for a in sorted(scored)), "misattribution.jsonl"),
         ("community norm-bound cases, of which killing",
          f"{flagged}, {norm_killing}", "differential.jsonl"),
         ("witness candidates: built, isolating, run",
          f"{len(direct)}, {sum(1 for w in direct if w.get('isolates_clause'))}, {len(validated)}",
          "witness/"),
-        ("clauses FIPS 203 and FIPS 204 mandate", len(mandated),
+        ("checks FIPS 203 and FIPS 204 mandate", len(mandated),
          "mandated\\_checks.toml"),
-        ("of those, clauses carrying a mutation record",
+        ("of those, checks carrying a mutation record",
          len(mutated_clauses & set(mandated)), "data/mutations/"),
         ("mutation records, distinct mutants",
          f"{len(recs)}, {len({r['mutation_id'] for r in rows})}",
@@ -716,7 +716,7 @@ def mandate_table(cols: list[dict], recon: list[dict], tags: dict) -> str:
         f"% Column status is at {newest}. Do not edit: regenerate.",
         r"\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{1.05in}l@{}}",
         r"\toprule",
-        r"\tiny alg. & \tiny mandated clause"
+        r"\tiny alg. & \tiny mandated check"
         r" & \tiny negative members aimed at it & \tiny column \\",
     ]
     last_algo = None
@@ -828,7 +828,7 @@ def verdict_table(rows: list[dict], tags: dict) -> str:
         "% Do not edit: regenerate.",
         r"\begin{tabular}{@{}ll" + "c" * len(releases) + r"l@{}}",
         r"\toprule",
-        rf"\tiny substrate & \tiny mutation & {head} & \tiny dir \\",
+        rf"\tiny implementation & \tiny mutation & {head} & \tiny dir \\",
         r"\midrule",
     ]
     last_target = None
@@ -887,7 +887,7 @@ def isolated_table(cols: list[dict], tags: dict) -> str:
         "% Do not edit: regenerate.",
         r"\begin{tabular}{@{}l" + "r" * len(releases) + r"@{}}",
         r"\toprule",
-        rf"\tiny clause & {head} \\",
+        rf"\tiny check & {head} \\",
         r"\midrule",
     ]
     for clause in clauses:

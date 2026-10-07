@@ -21,74 +21,33 @@ schema = "lexicon/1"
 # because claiming coverage this file does not have is the failure the rest of
 # the instrument exists to prevent.
 
-[[term]]
-term = "separate"
-layer = "case"
-definition = """
-One case, two builds, two verdicts: the case is accepted by one and rejected by
-the other. The primitive the other four are built from.
-"""
-site = "section 1"
-token = "killing_cases"
-file = "results/differential.jsonl"
+# Reduced on 2026-10-07 to one core term for each kind of statement, after a
+# review found six near-synonyms (separate, kill, detect, exercise, cover, reach)
+# in the earlier table. The paper's prose now uses only these two as terms;
+# KILLED and SURVIVED survive as verdict labels inside the detect row.
 
 [[term]]
-term = "kill"
-layer = "corpus"
+term = "covered"
+layer = "static: the triage of the vectors"
 definition = """
-A corpus kills a mutant when some case in it separates the mutant from the
-pristine build. The standard mutation-testing term, used here unchanged.
-"""
-site = "section 3.2"
-token = "KILLED"
-file = "results/verdicts.jsonl"
-
-[[term]]
-term = "detect"
-layer = "corpus"
-definition = """
-A clause is detected at a pin when its mutant is killed there. The same fact as
-a kill, read from the suite's side instead of the mutant's, and used where the
-sentence is about what the programme achieves.
-"""
-site = "section 1"
-token = ""
-file = ""
-
-[[term]]
-term = "exercise"
-layer = "mutation"
-definition = """
-A corpus exercises a clause when some case's verdict depends on the clause being
-enforced. Operationally, when removing the enforcement changes an outcome. This
-is the paper's question.
-"""
-site = "section 1"
-token = "exercised"
-file = "results/verdicts.jsonl"
-
-[[term]]
-term = "cover"
-layer = "matrix"
-definition = """
-A clause is covered at a pin when some applicable case violates it and violates
-nothing else the battery models. A static triage status computed without running
-an implementation, and it never implies exercised.
+A check is covered at a state when some case violates it and no other modelled
+check. Absent (no case violates it) and masked (every violating case also
+violates another modelled check) are the other two statuses. Computed from the
+vectors alone, so covered never implies detected.
 """
 site = "section 3.3"
 token = "COVERED"
 file = "results/columns.jsonl"
 
 [[term]]
-term = "reach"
-layer = "execution"
+term = "detected"
+layer = "dynamic: replaying the vectors"
 definition = """
-A case reaches a check when execution arrives at that check, so a disposition
-member reaches the check it is aimed at when the case it builds puts that check
-in play. Never used of a corpus and a clause; that is exercise. Three sentences
-use it of a harness and a corpus, meaning the harness loaded the cases at all,
-which takes a corpus as its object and so cannot be read the other way.
+The vectors detect a fault when some case gets different verdicts from the
+original build and the build with that fault. The fault's mutant is then marked
+KILLED, and otherwise SURVIVED; the paper uses those two words only as verdict
+labels.
 """
-site = "section 4.2"
-token = ""
-file = ""
+site = "section 3.2"
+token = "KILLED"
+file = "results/verdicts.jsonl"
