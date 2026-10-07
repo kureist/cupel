@@ -493,6 +493,31 @@ def declared_identifiers() -> set[str]:
     return set(TRACKER_ID.findall(path.read_text(encoding="utf-8")))
 
 
+def _redact_experiment_trackers(dest: Path) -> list[str]:
+    """Withhold undeclared tracker numbers in the review-window notes.
+
+    The notes under experiments/ record the upstream state at the time each
+    fill was registered, and that record names our own filings and the pull
+    request implementing one of them. The scan below exists so that a human
+    looks at every such number; for these files the human looked, and the
+    right export is the note with the number withheld. The repository keeps
+    the note as registered. Scoped to experiments/ so that a number anywhere
+    else still stops the export.
+    """
+    declared = declared_identifiers()
+    changes = []
+    base = dest / "experiments"
+    if not base.is_dir():
+        return changes
+    for path in sorted(base.rglob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        new = TRACKER_ID.sub(lambda m: m.group(0) if m.group(1) in declared else "#[withheld]", text)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+            changes.append(f"rewrote {path.relative_to(dest)}: undeclared tracker number withheld")
+    return changes
+
+
 def undeclared_identifiers(root: Path, files: list[Path]) -> list[tuple[str, str, str]]:
     """Tracker numbers no declared input explains.
 
@@ -691,6 +716,7 @@ def main() -> int:
     # touches still get one timestamp.
     changes = (_rewrite_license(dest) + _rewrite_citation(dest) + _scrub_paths(dest)
                + _strip_provenance(dest)
+               + _redact_experiment_trackers(dest)
                + _rename_project(dest, project_name(), ANON_PROJECT)
                + _normalise_metadata(dest))
     print(f"  {len(changes)} rewrite(s); showing the first 12")
