@@ -28,7 +28,7 @@ definition = """
 One case, two builds, two verdicts: the case is accepted by one and rejected by
 the other. The primitive the other four are built from.
 """
-site = "section 4"
+site = "section 1"
 token = "killing_cases"
 file = "results/differential.jsonl"
 
@@ -39,7 +39,7 @@ definition = """
 A corpus kills a mutant when some case in it separates the mutant from the
 pristine build. The standard mutation-testing term, used here unchanged.
 """
-site = "section 3.1"
+site = "section 3.2"
 token = "KILLED"
 file = "results/verdicts.jsonl"
 
@@ -51,7 +51,7 @@ A clause is detected at a pin when its mutant is killed there. The same fact as
 a kill, read from the suite's side instead of the mutant's, and used where the
 sentence is about what the programme achieves.
 """
-site = "section 6"
+site = "section 1"
 token = ""
 file = ""
 
@@ -89,6 +89,6 @@ in play. Never used of a corpus and a clause; that is exercise. Three sentences
 use it of a harness and a corpus, meaning the harness loaded the cases at all,
 which takes a corpus as its object and so cannot be read the other way.
 """
-site = "section 5"
+site = "section 4.2"
 token = ""
 file = ""
