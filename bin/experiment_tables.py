@@ -19,15 +19,20 @@ nothing under results/, witness/ or data/.
 from __future__ import annotations
 
 import argparse
+import ast
+import glob
+import io
 import json
 import sys
+import tokenize
+import tomllib
 from collections import Counter, defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from cupel.predicates import mldsa  # noqa: E402
+from cupel.predicates import mldsa, mlkem, slhdsa  # noqa: E402
 
 RESULTS = REPO / "results"
 EXP = REPO / "experiments"
@@ -178,6 +183,69 @@ def numbers() -> tuple[dict, dict]:
     return vals, cues
 
 
+def code_lines(src: str, lo: int = 1, hi: int | None = None) -> set[int]:
+    """Lines in [lo, hi] that hold code: no blank, comment-only or docstring line."""
+    doc: set[int] = set()
+    for node in ast.walk(ast.parse(src)):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef)) and node.body:
+            b = node.body[0]
+            if isinstance(b, ast.Expr) and isinstance(getattr(b, "value", None), ast.Constant) \
+                    and isinstance(b.value.value, str):
+                doc.update(range(b.lineno, b.end_lineno + 1))
+    skip = (tokenize.COMMENT, tokenize.NL, tokenize.NEWLINE, tokenize.INDENT,
+            tokenize.DEDENT, tokenize.ENDMARKER)
+    lines = set()
+    for tok in tokenize.generate_tokens(io.StringIO(src).readline):
+        if tok.type not in skip:
+            lines.update(l for l in range(tok.start[0], tok.end[0] + 1) if l not in doc)
+    return {l for l in lines if lo <= l <= (hi or 10**9)}
+
+
+def effort(vals: dict, cues: dict) -> None:
+    """The manual work per check and per implementation, measured on the instrument.
+
+    A reviewer asked how much manual effort the method needs for a new standard.
+    The manual parts are a predicate per check, a mutation edit per fault and a
+    driver per implementation; their sizes are counted here so the answer is a
+    measurement of this instrument and not an estimate.
+    """
+    sizes = []
+    for mod in (mldsa, mlkem, slhdsa):
+        src = Path(mod.__file__).read_text(encoding="utf-8")
+        spans = {n.name: (n.lineno, n.end_lineno) for n in ast.parse(src).body
+                 if isinstance(n, ast.FunctionDef)}
+        for pred in mod.PREDICATES:
+            lo, hi = spans[pred.fn.__name__]
+            sizes.append(len(code_lines(src, lo, hi)))
+    vals["nPredicateLinesMin"] = min(sizes)
+    vals["nPredicateLinesMax"] = max(sizes)
+    cues["nPredicateLinesMin"] = r"lines of code"
+    cues["nPredicateLinesMax"] = r"lines of code"
+
+    one = biggest = 0
+    for f in sorted(glob.glob(str(REPO / "data" / "mutations" / "*" / "*.toml"))):
+        rec = tomllib.loads(Path(f).read_text(encoding="utf-8"))
+        n = max(len([l for l in e.get(k, "").splitlines() if l.strip()])
+                for e in rec.get("edit", []) for k in ("anchor", "replacement"))
+        one += n == 1
+        biggest = max(biggest, n)
+    vals["nEditOneLine"] = one
+    vals["nEditMaxLines"] = biggest
+    cues["nEditOneLine"] = r"change one line"
+    cues["nEditMaxLines"] = r"lines"
+
+    drivers = [f for f in glob.glob(str(REPO / "src" / "cupel" / "targets" / "drivers" / "*.py"))
+               if not f.endswith("__init__.py")] + [str(REPO / "src" / "cupel" / "targets" / "native.py")]
+    dl = [len(code_lines(Path(f).read_text(encoding="utf-8"))) for f in drivers]
+    vals["nDriverLinesMin"] = min(dl)
+    vals["nDriverLinesMax"] = max(dl)
+    cues["nDriverLinesMin"] = r"lines of code"
+    cues["nDriverLinesMax"] = r"lines of code"
+
+    vals["nSlhdsaLines"] = len(code_lines(Path(slhdsa.__file__).read_text(encoding="utf-8")))
+    cues["nSlhdsaLines"] = r"lines of code"
+
+
 def r_dir(mutation_id: str) -> str:
     return "strict" if mutation_id.endswith(":strengthen") else "permissive"
 
@@ -314,6 +382,7 @@ def main() -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     vals, cues = numbers()
+    effort(vals, cues)
     (out / "numbers_exp.tex").write_text(numbers_tex(vals, cues), encoding="utf-8")
     (out / "verdict_matrix.tex").write_text(verdict_matrix(), encoding="utf-8")
     print(f"wrote {out / 'numbers_exp.tex'} ({len(vals)} values) and {out / 'verdict_matrix.tex'}")
