@@ -148,6 +148,26 @@ def numbers() -> tuple[dict, dict]:
     vals["nDemoClosestValidMargin"] = closest
     cues["nDemoClosestValidMargin"] = r"unit inside the bound|one unit"
 
+    # The deletion rule: with the commitment check modelled (F3's extended
+    # columns for ML-DSA, the canonical columns for ML-KEM), a deletion is
+    # predicted KILLED exactly when its check is COVERED. Count how many of the
+    # measured deletion verdicts that predicts.
+    ext = {(c["release"], c["clause_id"]): c["status"]
+           for c in jsonl(EXP / "F3-commitment-hash-view" / "out" / "columns.ext.jsonl")}
+    canon = {(c["release"], c["clause_id"]): c["status"] for c in jsonl(RESULTS / "columns.jsonl")}
+    n = agree = 0
+    for r in live_verdicts():
+        if not r["mutation_id"].endswith(":neutralize"):
+            continue
+        clause = r["mutation_id"].split(":")[1]
+        st = (ext if clause.startswith("fips204") else canon).get((r["release"], clause))
+        n += 1
+        agree += (("KILLED" if st == "COVERED" else "SURVIVED") == r["exercised"]["verdict"])
+    vals["nDeletionVerdicts"] = n
+    vals["nDeletionPredicted"] = agree
+    cues["nDeletionPredicted"] = r"deletion verdicts"
+    cues["nDeletionVerdicts"] = r"deletion verdicts"
+
     # F10, registration order.
     rows = list(jsonl(EXP / "F10-registration-order" / "out" / "chronology.jsonl"))
     po = Counter(r.get("prose_order") for r in rows)

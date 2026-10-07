@@ -70,7 +70,27 @@ def _label(release_id: str, tags: dict) -> str:
     return tag.replace("v1.1.0.", ".") if tag else _short(release_id)
 
 
-def build(cols: list[dict], tags: dict) -> str:
+# Plain names, for a manuscript that names checks in words. Optional, so the
+# default figure keeps its clause ids.
+PLAIN = {
+    "fips203.s7.2.ek-length": "ek length",
+    "fips203.s7.2.ek-modulus": "ek modulus",
+    "fips203.s7.3.dk-length": "dk length",
+    "fips203.s7.3.dk-hash": "dk hash",
+    "fips203.s7.3.ct-length": "ciphertext length",
+    "fips203.dk-embedded-ek-modulus": "embedded ek modulus",
+    "fips204.s3.6.2.sig-length": "signature length",
+    "fips204.alg08.z-inf-norm": "norm bound",
+    "fips204.alg21.hint-weight": "hint weight",
+    "fips204.alg21.hint-ordering": "hint ordering",
+    "fips204.alg21.hint-trailing-zeros": "hint padding",
+    "fips205.alg20.sig-length": "SLH-DSA signature length",
+    "fips205.alg24.ctx-length": "SLH-DSA context length",
+    "fips205.s3.1.pk-length": "SLH-DSA key length",
+}
+
+
+def build(cols: list[dict], tags: dict, plain: bool = False) -> str:
     releases = sorted({c["release"] for c in cols})
     clauses = sorted({c["clause_id"] for c in cols})
     at = {(c["release"], c["clause_id"]): c["status"] for c in cols}
@@ -85,8 +105,12 @@ def build(cols: list[dict], tags: dict) -> str:
                    rf"({xi + 0.5}, {len(clauses) + 0.15}) {{{_label(rel, tags)}}};")
     for yi, clause in enumerate(reversed(clauses)):
         short = clause.split(".", 1)[1] if "." in clause else clause
-        out.append(rf"  \node[anchor=east, font=\tiny\ttfamily] at "
-                   rf"(-0.15, {yi + 0.5}) {{{short.replace('_', r'\_')}}};")
+        if plain:
+            out.append(rf"  \node[anchor=east, font=\tiny] at "
+                       rf"(-0.15, {yi + 0.5}) {{{PLAIN.get(clause, short)}}};")
+        else:
+            out.append(rf"  \node[anchor=east, font=\tiny\ttfamily] at "
+                       rf"(-0.15, {yi + 0.5}) {{{short.replace('_', r'\_')}}};")
         for xi, rel in enumerate(releases):
             style, mark = STYLE.get(at.get((rel, clause), "NOT_PRESENT"),
                                     STYLE["NOT_PRESENT"])
@@ -144,7 +168,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stdout", action="store_true")
+    ap.add_argument("--out", metavar="PATH", help="write here instead of paper/usenix/figures/drift.tex")
+    ap.add_argument("--plain", action="store_true", help="name checks in words instead of clause ids")
     args = ap.parse_args()
+    global OUT
+    if args.out:
+        OUT = Path(args.out).resolve()
 
     cols = list(jsonl.read(RESULTS / "columns.jsonl"))
     if not cols:
@@ -152,7 +181,7 @@ def main() -> int:
               file=sys.stderr)
         return 3
     tags = {r.id: r.tag for r in pinsmod.releases()}
-    tex = build(cols, tags)
+    tex = build(cols, tags, plain=args.plain)
 
     if args.stdout:
         print(tex, end="")
