@@ -33,7 +33,7 @@ abstract: >-
   gates the headline so it refuses to print when its preconditions do not hold.
 type: software
 license: "MIT"
-repository-code: "https://github.com/KurathSec/cupel"
+repository-code: "https://github.com/kureist/cupel"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.21880235"
