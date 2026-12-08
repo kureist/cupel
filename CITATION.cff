@@ -4,11 +4,9 @@
 # takes both from the release itself, and a hand-maintained copy here would only
 # drift.
 #
-# Two DOIs, and the order matters. The concept DOI resolves to whatever the
-# newest release is and is what a paper should cite. The version DOI pins a
-# reader to v0.1.0 and stops being the right citation the moment there is a
-# v0.2.0. The version DOI was reserved before upload so it could appear inside
-# the archived files; the concept DOI is issued at publication.
+# The concept DOI resolves to whatever the newest release is and is what a
+# paper should cite. Each version DOI pins a reader to one release; each was
+# reserved before upload so it could appear inside the archived files.
 #
 # NOTE for anyone editing this file: bin/namecheck.py scans it. Keep the
 # vocabulary to what this project measures.
@@ -41,6 +39,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.21880236"
     description: "Version DOI for v0.1.0"
+  - type: doi
+    value: "10.5281/zenodo.24982482"
+    description: "Version DOI for v0.2.0"
 authors:
   - given-names: "Yuxiang"
     family-names: "Ji"

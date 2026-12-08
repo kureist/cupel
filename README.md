@@ -182,6 +182,12 @@ python -m cupel percase --target mldsa-native --release all # results/percase.js
 python -m cupel percase --target py-acvp-pqc --release all
 ```
 
+`bin/spine.sh` runs every command above except the fetch, `measure` and
+`percase`, and fails if any regenerated file differs from the committed one by
+a byte. CI runs it as the `regen-diff` job. Derivation D4 reads the two ACVP
+specifications kept in `data/specs/`, since the site that served them no longer
+serves those revisions.
+
 `mldsa-native` used to be measured at the newest pin alone, which left the
 per-release table reporting two of its three rows from a single substrate while
 looking like a comparison across three. Both `measure` and `percase` merge on the
