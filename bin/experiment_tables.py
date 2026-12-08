@@ -160,18 +160,44 @@ def numbers() -> tuple[dict, dict]:
     ext = {(c["release"], c["clause_id"]): c["status"]
            for c in jsonl(EXP / "F3-commitment-hash-view" / "out" / "columns.ext.jsonl")}
     canon = {(c["release"], c["clause_id"]): c["status"] for c in jsonl(RESULTS / "columns.jsonl")}
-    n = agree = 0
+    #
+    # Most of those verdicts cannot fail and so say nothing about the model: a
+    # sentinel is chosen to die, and a deletion of a check that no case violates
+    # (ABSENT) survives under any model. The model is tested only by the rest,
+    # the deletions of a check some case violates, and there the count is given
+    # with the commitment check and without it.
+    n = agree = sentinel = absent = tested = tested_agree = tested_before = 0
     for r in live_verdicts():
         if not r["mutation_id"].endswith(":neutralize"):
             continue
         clause = r["mutation_id"].split(":")[1]
         st = (ext if clause.startswith("fips204") else canon).get((r["release"], clause))
+        before = canon.get((r["release"], clause))
+        verdict = r["exercised"]["verdict"]
+        ok = ("KILLED" if st == "COVERED" else "SURVIVED") == verdict
         n += 1
-        agree += (("KILLED" if st == "COVERED" else "SURVIVED") == r["exercised"]["verdict"])
+        agree += ok
+        if r["is_sentinel"]:
+            sentinel += 1
+        elif st == "ABSENT":
+            absent += 1
+            assert ok, "a deletion of a check no case violates was detected"
+        else:
+            tested += 1
+            tested_agree += ok
+            tested_before += (("KILLED" if before == "COVERED" else "SURVIVED") == verdict)
+    assert sentinel + absent + tested == n
+    assert agree == sentinel + absent + tested_agree
     vals["nDeletionVerdicts"] = n
     vals["nDeletionPredicted"] = agree
-    cues["nDeletionPredicted"] = r"deletion verdicts"
-    cues["nDeletionVerdicts"] = r"deletion verdicts"
+    vals["nDeletionSentinel"] = sentinel
+    vals["nDeletionAbsent"] = absent
+    vals["nDeletionTested"] = tested
+    vals["nDeletionTestedAgreed"] = tested_agree
+    vals["nDeletionTestedBefore"] = tested_before
+    for k in ("nDeletionPredicted", "nDeletionVerdicts", "nDeletionSentinel", "nDeletionAbsent",
+              "nDeletionTested", "nDeletionTestedAgreed", "nDeletionTestedBefore"):
+        cues[k] = r"deletion verdicts|deletions"
 
     # F10, registration order.
     rows = list(jsonl(EXP / "F10-registration-order" / "out" / "chronology.jsonl"))
