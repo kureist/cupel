@@ -135,3 +135,31 @@ jobs:
             echo "with controls absent, --headline exited $code, expected 3"
             exit 1
           fi
+
+  # The analysis outputs are committed, so a change to the code that would
+  # change them has to show up here and not in a reader's rerun. This job fetches
+  # the pinned vector data and the pinned targets, reruns every command of the
+  # analysis (bin/spine.sh), and fails on any byte of difference from the
+  # committed files. The mutation runs are not part of it: they build the
+  # compiled targets and take most of an hour.
+  regen-diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e .
+      - name: Pinned vector data, cached by the lock files
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/cupel
+          key: cupel-vectors-${{ hashFiles('data/pins.toml', 'data/vectors/**') }}
+      - name: Fetch the pinned vector data (hash-verified)
+        run: python -m cupel vectors fetch --release all --disposition
+      - name: Clone the pinned targets
+        run: python -m cupel targets clone
+      - name: Regenerate and compare
+        run: sh bin/spine.sh
+

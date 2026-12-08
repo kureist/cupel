@@ -253,6 +253,7 @@ def cmd_clauses_mandate(args) -> int:
     measured nowhere, which in a project whose rule is that a number does not
     exist until a script regenerates it was the wrong place to have a gap.
     """
+    import hashlib
     import urllib.request
 
     from ..clauses import derive_mandate as d4
@@ -262,17 +263,27 @@ def cmd_clauses_mandate(args) -> int:
     if not spec:
         print("cupel: no algorithm_specs pinned", file=sys.stderr)
         return 1
-    cache = pinsmod.REPO / ".cache" / "specs"
-    cache.mkdir(parents=True, exist_ok=True)
+    # The documents are kept in data/specs/: the site serves only its newest
+    # revision, so the bytes this derivation read cannot be fetched again.
+    # A file that is missing is fetched, and either way it must match its pin.
+    store = pinsmod.REPO / "data" / "specs"
+    store.mkdir(parents=True, exist_ok=True)
+    pinned = spec.get("sha256", {})
 
     rows = []
     for name in spec["files"]:
-        local = cache / name
+        local = store / name
         if not local.exists():
             url = f"{spec['base']}/{name}"
             print(f"  fetching {url}")
             with urllib.request.urlopen(url, timeout=60) as r:
                 local.write_bytes(r.read())
+        if name in pinned:
+            got = hashlib.sha256(local.read_bytes()).hexdigest()
+            if got != pinned[name]:
+                print(f"cupel: {local.relative_to(pinsmod.REPO)} has sha256 {got}, "
+                      f"pinned {pinned[name]}", file=sys.stderr)
+                return 2
         raw = local.read_text(encoding="utf-8", errors="replace")
         rows += d4.parse(raw, name)
 

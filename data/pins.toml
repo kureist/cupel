@@ -253,6 +253,9 @@ files = [
   "draft-celi-acvp-ml-dsa.html",
   "draft-celi-acvp-ml-kem.html",
 ]
+# The bytes read on 2026-08-11, kept in data/specs/ (see its README): the site
+# now serves a later revision and keeps no history of earlier ones.
+sha256 = { "draft-celi-acvp-ml-dsa.html" = "f42f0b31f20dbdefe05dc505c34018cf8e650f96ca55c1b6f68ad7dcc712e9b4", "draft-celi-acvp-ml-kem.html" = "275c30b9c0269a0fe9fb7fdaed9083fb647b98642c18d7ffa98bf8b55865918b" }
 
 # The producers behind those enums. A disposition names a failure mode; a
 # manipulator constructs it, and whether the two agree is a question about the
